@@ -1,7 +1,7 @@
 {
- "v": 158,
- "note": "New Today screen: your day is built around the 5 prayers. The prayer row is on top, then the part of the day you're in now, and the rest folds away. You can switch back to Path or List from the route menu.",
- "note_ar": "شكل جديد للرئيسية: يومك متقسّم حوالين الصلوات الخمسة. صف الصلاة فوق، وبعده الجزء اللي إنت فيه دلوقتي، والباقي متطبّق. تقدر ترجع للمسار أو القائمة من قائمة شكل المسار.",
+ "v": 159,
+ "note": "Awards colors now match your theme: the level badge and the weekly quest card follow the dark, light or cream colors. Arabic day counts read correctly.",
+ "note_ar": "ألوان الجوائز بقت ماشية مع الثيم: شارة المستوى وكارت مهمة الأسبوع بياخدوا ألوان الداكن أو الفاتح أو الكريمي. وعدد الأيام بقى مظبوط («يوم واحد»، «يومين»).",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",

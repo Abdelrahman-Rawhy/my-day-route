@@ -946,7 +946,7 @@ html.light .dp-n.up{--nc:#e3e6ef;--ns:#c6cbd8;color:#7a8299}
 .g-badge{position:relative;flex:none;width:68px;height:68px;border-radius:22px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#f5b628,#f97316);box-shadow:0 6px 0 #b45309,0 10px 20px rgba(0,0,0,.3)}
 .g-badge svg{position:absolute;top:-14px;color:#fde68a;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.g-badge b{font-size:26px;font-weight:900}
 .g-lt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.g-lt small{font-size:12px;color:var(--mu)}.g-lt b{font-size:17px;font-weight:900}.g-lt b span{color:#fbbf24}
-.g-badge{background:linear-gradient(135deg,#B45309,#9A3412)!important;box-shadow:0 6px 0 #7C2D12,0 10px 20px rgba(0,0,0,.18)!important}html.light .g-lt b span{color:var(--gold)}
+.g-badge{background:var(--grad)!important;box-shadow:0 6px 0 rgba(30,16,80,.55),0 10px 20px rgba(0,0,0,.25)!important}html.light .g-badge{box-shadow:0 6px 0 rgba(40,24,110,.35),0 10px 20px rgba(0,0,0,.12)!important}html.cream .g-badge{box-shadow:0 6px 0 #4A2E12,0 10px 20px rgba(0,0,0,.15)!important}html.light .g-lt b span{color:var(--gold)}
 .td-pri button{color:var(--tx)!important}.td-pri button svg{color:var(--pc)}html.light .td-pri button.on{background:var(--s2)}
 html.light .dz-big small{color:var(--mu)!important;-webkit-text-fill-color:var(--mu)!important;background:none!important}
 .g-xp,.gq-bar{height:9px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.g-xp i,.gq-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#22d3ee,#7c5cff)}
@@ -960,7 +960,7 @@ html[dir=rtl] .g-xp i,html[dir=rtl] .gq-bar i{margin-left:auto;background:linear
 .gq-cl{flex:none;min-height:42px!important;padding:0 16px!important;background:linear-gradient(135deg,#22c55e,#16a34a)!important;animation:qPulse 1.4s ease-in-out infinite}
 @keyframes qPulse{50%{transform:scale(1.06)}}
 .gq-ok{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#22c55e;color:#fff}
-.g-wk{margin-top:10px;padding:12px 14px 2px;border-radius:18px;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.35)}.g-wk>small{font-size:12px;font-weight:800;color:#fbbf24}.g-wk .gq{border-top:0}
+.g-wk{margin-top:10px;padding:12px 14px 2px;border-radius:18px;background:rgba(124,92,255,.10);border:1.5px dashed rgba(124,92,255,.5)}.g-wk>small{font-size:12px;font-weight:800;color:#C4B5FD}html.light .g-wk>small{color:#5B3FD6}html.cream .g-wk>small{color:var(--gold)}.g-wk .gq{border-top:0}
 .g-stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
 .gs{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:64px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--bd);opacity:.55}
 .gs b{font-size:15px;font-weight:900}.gs span{font-size:12px}
@@ -2104,7 +2104,7 @@ function hpEditW(d){const H=LF().he;if(d==null)d=new Date().getDay();window._hpD
 function hpReadW(){return {t:document.getElementById('hpT').value.trim(),ex:document.getElementById('hpEx').value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,20)}}
 function hpSaveW(close){const H=LF().he,v=hpReadW();if(v.t||v.ex.length)H.plan.w[window._hpD]=v;else delete H.plan.w[window._hpD];save();if(close){closeAsk();lifeDraw();toast(lL('الخطة اتحفظت','Plan saved'),'check')}}
 function hpSwW(d){hpSaveW(0);hpEditW(d)}
-function hpCopyW(){hpSaveW(0);const H=LF().he,src=H.plan.w[window._hpD];if(!src){toast(lL('اكتب تمارين اليوم ده الأول','Write this day first'),'alert');return}let n=0;for(let d=0;d<7;d++)if(!H.plan.w[d]){H.plan.w[d]=JSON.parse(JSON.stringify(src));n++}save();toast(lL('اتنسخ لـ '+n+' أيام','Copied to '+n+' days'),'check');hpEditW(window._hpD)}
+function hpCopyW(){hpSaveW(0);const H=LF().he,src=H.plan.w[window._hpD];if(!src){toast(lL('اكتب تمارين اليوم ده الأول','Write this day first'),'alert');return}let n=0;for(let d=0;d<7;d++)if(!H.plan.w[d]){H.plan.w[d]=JSON.parse(JSON.stringify(src));n++}save();toast(lL('اتنسخ لـ '+arDays(n),'Copied to '+n+(n===1?' day':' days')),'check');hpEditW(window._hpD)}
 function hpEditM(d){const H=LF().he,M=H.plan.m;if(d==null)d=new Date().getDay();window._hpM=d;const p=(M.all?M[7]:M[d])||{},P=document.getElementById('askPanel');
  P.innerHTML=`<h3>${lL('خطة الأكل','Meal plan')}</h3><label class="hp-all"><input type="checkbox" class="sw" id="hpAll" ${M.all?'checked':''} onchange="hpAllTog()"> <span>${lL('نفس الأكل كل يوم','Same meals every day')}</span></label>${M.all?'':hpDayChips(d,'hpSwM')}
  ${HP_M().map(([k,n])=>`<label>${n}</label><input id="hpM_${k}" maxlength="80" value="${esc(p[k]||'')}" placeholder="${lL('اكتب الوجبة','Write the meal')}">`).join('')}
@@ -3083,7 +3083,7 @@ function delTask(id,ok){const t0=S.tasks.find(t=>t.id===id);if(!t0||t0.prayer)re
 function drawIcons(el,arr,sel,cb){const c=document.getElementById(el);c.innerHTML=arr.map(i=>`<button data-k="${i}" class="${i===sel?'sel':''}">${ic(i,22)}</button>`).join('');
  c.querySelectorAll('button').forEach(b=>b.onclick=()=>{c.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');b.innerHTML=ic(b.dataset.k,22,'draw');cb(b.dataset.k)})}
 function openReward(c){document.getElementById('rName').value='';document.getElementById('rCost').value=c||ptsAvg();rCostHint();pickRIcon='gift';drawIcons('rIconPick',REWARD_ICONS,pickRIcon,v=>pickRIcon=v);document.getElementById('rewardSheet').classList.add('on')}
-function rCostHint(){const e=document.getElementById('rCostH'),v=+document.getElementById('rCost').value||0,a=ptsAvg();if(!e)return;const d=Math.max(1,Math.round(v/a*2)/2);e.textContent=dzL('≈ '+d+(d===1?' يوم':' أيام')+' من يومك العادي ('+a+' نقطة)','≈ '+d+' day'+(d===1?'':'s')+' of your usual day ('+a+' points)')}
+function rCostHint(){const e=document.getElementById('rCostH'),v=+document.getElementById('rCost').value||0,a=ptsAvg();if(!e)return;const d=Math.max(1,Math.round(v/a*2)/2);e.textContent=dzL('≈ '+arDays(d)+' من يومك العادي ('+a+' نقطة)','≈ '+d+' day'+(d===1?'':'s')+' of your usual day ('+a+' points)')}
 function saveReward(){const name=document.getElementById('rName').value.trim(),cost=Math.max(1,+document.getElementById('rCost').value||100);if(!name){toast('Name your prize','gift');return}
  S.rewards.push({id:uid(),icon:pickRIcon,name,cost});save();render();closeSheets()}
 function setName(){document.getElementById('nameIn').value=S.name;document.getElementById('nameSheet').classList.add('on')}
@@ -3831,6 +3831,7 @@ function pathTap(id){if(window._lpFired)return;const t=S.tasks.find(x=>x.id===id
  P.innerHTML=`<div class="dp-pop"><span class="ico ${col(taskIcon(t))}">${ic(taskIcon(t),26)}</span><h3>${esc(tName(t))}</h3><div class="sub">${fmt(effTime(t))} · +${t.pts} ${ar?'نقطة':'pts'}</div><div class="dp-mot">${ic('sparkles',16)}<span>${esc(motivFor(t,i))}</span></div></div>
  <div class="row"><button class="btn ghost" onclick="closeAsk();openStep('${id}')">${ic('clipboard',16)}${ar?'التفاصيل':'Details'}</button><button class="btn" onclick="closeAsk();${t.prayer&&!d?`openOpts('${id}')`:`toggle('${id}')`}">${d?(ar?'رجّعها':'Undo'):t.prayer?(ar?'سجّل الصلاة':'Log prayer'):(ar?'تمّت ✓':'Done ✓')}</button></div>`;
  document.getElementById('askSheet').classList.add('on')}
+function arDays(n){n=+n;return n===1?'يوم واحد':n===2?'يومين':(n>=3&&n<=10&&n%1===0)?n+' أيام':n+' يوم'}
 function setRouteView(v){S.routeView=v;save();render();setTimeout(drawPathLine,60)}
 // ===== v158 DAY VIEW: Today built around the 5 prayers (S.routeView==='day', default via S.dvMig) =====
 const DV_K=['fajr','dhuhr','asr','maghrib','isha'];
@@ -3944,7 +3945,7 @@ function renderGame(){const el=document.getElementById('gameHub');if(!el)return;
  const rows=leagueRows();
  el.innerHTML=`<div class="g-lv"><div class="g-badge">${ic('crown',26)}<b>${n(P.lv)}</b></div><div class="g-lt"><small>${GL('المستوى','Level')} ${n(P.lv)}</small><b>${T.adv} · <span>${T.faith}</span></b><div class="g-xp"><i style="width:${P.pct}%"></i></div><small>⁦${n(P.cur)}/${n(P.need)}⁩ ${GL('للمستوى الجاي','to next level')}</small></div><div class="g-sh" title="shields">🛡️<b>${n(G.shields||0)}</b></div></div>
  <div class="card g-card"><h3><span class="ico c-amber">${ic('target',18)}</span><span class="sp">${GL('مهام النهارده','Today’s quests')}</span></h3>${qs.map(q=>qRow(q,false)).join('')}
-  <div class="g-wk"><small>${GL('مهمة الأسبوع · فاضل ','Weekly quest · ')}${n(Math.max(0,daysLeft))} ${GL('أيام','days left')}</small>${qRow(wq,true)}</div></div>
+  <div class="g-wk"><small>${daysLeft<=0?GL('مهمة الأسبوع · النهارده آخر يوم','Weekly quest · last day'):GL('مهمة الأسبوع · فاضل '+arDays(daysLeft),'Weekly quest · '+daysLeft+(daysLeft===1?' day left':' days left'))}</small>${qRow(wq,true)}</div></div>
  ${si?`<div class="card g-card g-season ${si.ram?'ram':''}"><h3><span class="ico c-violet">${ic('map',18)}</span><span class="sp">${GL('موسم ','Season · ')}${si.name}${si.ram?' ✨':''}</span><small>${n(si.xp)} ${GL('نقطة','pts')}</small></h3>
   <div class="g-stages">${Array.from({length:10},(_,i)=>{const s=i+1,on=si.stage>=s,r=STAGE_R(s);return `<div class="gs ${on?'on':''} ${si.stage+1===s?'nx':''}"><b>${n(s)}</b><span>${r==='shield'?'🛡️':r==='crown'?'👑':'+٢٥'.replace('٢٥',ar?'٢٥':'25')}</span></div>`}).join('')}</div>
   <small class="g-note">${si.stage>=10?GL('خلّصت الموسم! 👑','Season complete! 👑'):GL('المرحلة الجاية بعد ','Next stage in ')+n(150*(si.stage+1)-si.xp)+GL(' نقطة',' pts')}</small></div>`:''}
@@ -5067,7 +5068,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=158;
+const APP_VERSION=159;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
