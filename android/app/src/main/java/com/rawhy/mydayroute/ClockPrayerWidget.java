@@ -26,6 +26,7 @@ public class ClockPrayerWidget extends AppWidgetProvider {
         rv.setTextColor(R.id.wcp_n, c);
         rv.setTextColor(R.id.wcp_c, soft);
         rv.setTextViewTextSize(R.id.wcp_t, android.util.TypedValue.COMPLEX_UNIT_SP, v.ids.contains(1) ? 64 : 44);
+        if (data.optBoolean("rtl")) { String pat = WidgetArt.arDatePattern(true); rv.setCharSequence(R.id.wcp_d, "setFormat12Hour", pat); rv.setCharSequence(R.id.wcp_d, "setFormat24Hour", pat); }
         rv.setOnClickPendingIntent(R.id.w_root, WidgetKit.open(ctx, "prayers", 2610));
         long now = System.currentTimeMillis(), at = 0;
         String name = "", tt = "";
@@ -50,7 +51,8 @@ public class ClockPrayerWidget extends AppWidgetProvider {
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
         JSONObject data = WidgetKit.data(ctx);
         for (int id : ids) { final int wid = id; mgr.updateAppWidget(id, RouteWidgetBase.responsive(VARIANTS, v -> build(ctx, v, data, wid), mgr, id)); }
-        DayWidget.scheduleNext(ctx, ClockPrayerWidget.class, 2611, nextPrayerAt(data));
+        long np = nextPrayerAt(data), mid = WidgetArt.nextMidnight();
+        DayWidget.scheduleNext(ctx, ClockPrayerWidget.class, 2611, np > 0 ? Math.min(np, mid) : mid);
     }
 
     static long nextPrayerAt(JSONObject data) {

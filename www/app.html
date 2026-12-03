@@ -5777,7 +5777,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=180;
+const APP_VERSION=181;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6245,7 +6245,7 @@ setInterval(()=>{const el=document.getElementById('cds');if(!el||!el._p||documen
  const a=document.getElementById('cdP');if(a)a.textContent=hms(el._p.t-now);const b=document.getElementById('cdT');if(b&&el._f)b.textContent=hms(el._f.at-now)},1000);
 // ---- Android home screen widgets ----
 async function applyWidgetChecks(){if(!WIDGET||!WIDGET.getPending)return;try{const r=await WIDGET.getPending();const L=JSON.parse(r.data||'[]');if(!L.length)return;
- const rec=dayRec();let n=0,pts=0;for(const x of L){if(x.k==='task'){const it=TD().items.find(y=>y.id===x.id);if(it&&it.status!=='done')tdToggle(it.id);continue}if(x.k==='habit'){const g=(S.goals||[]).find(y=>y.id===x.id);if(g){g.log=g.log||{};const kk=x.day||today();g.log[kk]=(g.log[kk]||0)+1;S.points+=3;S.earned+=3}save();continue}const t=S.tasks.find(k=>k.id===x.id);if(!t||rec.done.includes(t.id)||x.day!==today())continue;rec.done.push(t.id);S.points+=t.pts;S.earned+=t.pts;rec.pts=(rec.pts||0)+t.pts;n++;pts+=t.pts}
+ const rec=dayRec();let n=0,pts=0;for(const x of L){if(x.k==='tsb'){if(x.day===today()){rec.tasbih=(rec.tasbih||0)+1;if(Math.floor(rec.tasbih/100)>(rec.tzP||0)&&(rec.tzP||0)<10){rec.tzP=Math.floor(rec.tasbih/100);S.points+=5;S.earned+=5;rec.pts=(rec.pts||0)+5}}save();continue}if(x.k==='task'){const it=TD().items.find(y=>y.id===x.id);if(it&&it.status!=='done')tdToggle(it.id);continue}if(x.k==='habit'){const g=(S.goals||[]).find(y=>y.id===x.id);if(g){g.log=g.log||{};const kk=x.day||today();g.log[kk]=(g.log[kk]||0)+1;S.points+=3;S.earned+=3}save();continue}const t=S.tasks.find(k=>k.id===x.id);if(!t||rec.done.includes(t.id)||x.day!==today())continue;rec.done.push(t.id);S.points+=t.pts;S.earned+=t.pts;rec.pts=(rec.pts||0)+t.pts;n++;pts+=t.pts}
  if(n){if(pctOf(today())>=100){S.points+=50;S.earned+=50;rec.pts+=50;pts+=50}save();render();burst(60);toast(n+' step'+(n>1?'s':'')+' checked from the widget  +'+pts,'check');checkBadges()}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){applyWidgetChecks().then(()=>{renderTasks&&renderTasks();pushWidget()})}});
 const WIDGET=IS_NATIVE?(CAP.Plugins&&CAP.Plugins.WidgetBridge)||(CAP.registerPlugin&&CAP.registerPlugin('WidgetBridge')):null;

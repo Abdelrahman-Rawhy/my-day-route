@@ -40,7 +40,7 @@ public class HabitsWidget extends AppWidgetProvider {
             if (h == null) { rv.setViewVisibility(CARDS[i][0], View.INVISIBLE); continue; }
             rv.setViewVisibility(CARDS[i][0], View.VISIBLE);
             int c = h.optInt("c"), tg = Math.max(1, h.optInt("tg", 1));
-            rv.setTextViewText(CARDS[i][1], c >= tg ? "✅" : h.optString("e", "✅"));
+            rv.setImageViewBitmap(CARDS[i][1], WidgetArt.ring(ctx, 46, tg > 0 ? c / (float) tg : 0f, 0xFF8D72FF, h.optString("e", "✅"), c >= tg));
             rv.setTextViewText(CARDS[i][2], h.optString("n"));
             rv.setTextViewText(CARDS[i][3], WidgetKit.num(data, c) + " / " + WidgetKit.num(data, tg) + " " + h.optString("u"));
             rv.setTextColor(CARDS[i][3], c >= tg ? 0xFF34D399 : 0xB3FFFFFF);

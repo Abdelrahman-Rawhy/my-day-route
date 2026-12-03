@@ -32,6 +32,7 @@ public class ClockWidget extends AppWidgetProvider {
         rv.setTextColor(R.id.wc_h, c);
         rv.setTextColor(R.id.wc_m, c);
         rv.setTextColor(R.id.wc_d, (c & 0x00FFFFFF) | 0xCC000000);
+        if (data.optBoolean("rtl")) { String pat = WidgetArt.arDatePattern(false); rv.setCharSequence(R.id.wc_d, "setFormat12Hour", pat); rv.setCharSequence(R.id.wc_d, "setFormat24Hour", pat); }
         rv.setOnClickPendingIntent(R.id.w_root, WidgetKit.open(ctx, "today", 2600));
         return rv;
     }
@@ -40,6 +41,7 @@ public class ClockWidget extends AppWidgetProvider {
     public void onUpdate(Context ctx, AppWidgetManager mgr, int[] ids) {
         JSONObject data = WidgetKit.data(ctx);
         for (int id : ids) { final int wid = id; mgr.updateAppWidget(id, RouteWidgetBase.responsive(VARIANTS, v -> build(ctx, v, data, wid), mgr, id)); }
+        DayWidget.scheduleNext(ctx, ClockWidget.class, 2601, WidgetArt.nextMidnight());
     }
 
     @Override

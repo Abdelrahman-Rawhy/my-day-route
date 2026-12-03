@@ -18,6 +18,17 @@ public class VerseWidget extends AppWidgetProvider {
         new RouteWidgetBase.Variant(R.layout.widget_vod, 300f, 260f, 24),
     };
 
+    static final String[][] DHIKR = {
+        { "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، سُبْحَانَ اللَّهِ الْعَظِيمِ", "كلمتان خفيفتان على اللسان، ثقيلتان في الميزان (متفق عليه)" },
+        { "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "كنز من كنوز الجنة (متفق عليه)" },
+        { "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ", "أحب الكلام إلى الله (رواه مسلم)" },
+        { "أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ", "كان النبي ﷺ يقولها أكثر من سبعين مرة في اليوم (رواه البخاري)" },
+        { "اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ", "من صلّى عليّ صلاة صلّى الله عليه بها عشرًا (رواه مسلم)" },
+        { "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ", "متفق عليه" },
+        { "حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ", "سورة التوبة 129" },
+        { "رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا", "رواه أبو داود" },
+    };
+
     private RemoteViews build(Context ctx, RouteWidgetBase.Variant v, JSONObject data, int wid) {
         RemoteViews rv = new RemoteViews(ctx.getPackageName(), R.layout.widget_vod);
         WidgetKit.applyStyle(ctx, rv, R.id.w_root, data, false, wid);
@@ -30,12 +41,21 @@ public class VerseWidget extends AppWidgetProvider {
         }
         if (txt.length() == 0) { txt = RouteWidgetBase.L(data, "vodOpen", "Open Yawmi to load the verse of the day"); ref = ""; }
         rv.setTextViewText(R.id.wv_l, RouteWidgetBase.L(data, "vod", "Verse of the day"));
-        rv.setTextViewText(R.id.wv_t, "﴿" + txt + "﴾");
+        rv.setTextViewText(R.id.wv_t, "\u2067﴿" + txt + "﴾\u2069");
         rv.setTextViewText(R.id.wv_r, ref);
         rv.setTextViewTextSize(R.id.wv_t, TypedValue.COMPLEX_UNIT_SP, v.ids.iterator().next());
         rv.setTextColor(R.id.wv_t, c);
         rv.setTextColor(R.id.wv_l, soft);
         rv.setTextColor(R.id.wv_r, soft);
+        // v181: the widget fades between the verse and a dhikr of the day every 12 seconds (ViewFlipper)
+        String[] dk = DHIKR[Calendar.getInstance().get(Calendar.DAY_OF_YEAR) % DHIKR.length];
+        rv.setTextViewText(R.id.wv_l2, RouteWidgetBase.L(data, "dhikrDay", data.optBoolean("rtl") ? "ذكر اليوم" : "Dhikr of the day"));
+        rv.setTextViewText(R.id.wv_t2, dk[0]);
+        rv.setTextViewText(R.id.wv_r2, dk[1]);
+        rv.setTextViewTextSize(R.id.wv_t2, TypedValue.COMPLEX_UNIT_SP, v.ids.iterator().next());
+        rv.setTextColor(R.id.wv_t2, c);
+        rv.setTextColor(R.id.wv_l2, soft);
+        rv.setTextColor(R.id.wv_r2, soft);
         rv.setOnClickPendingIntent(R.id.w_root, WidgetKit.open(ctx, "vod", 2630));
         return rv;
     }

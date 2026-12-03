@@ -1,7 +1,7 @@
 {
- "v": 180,
- "note": "New Khatma, like the Ayah app: choose your khatma once (by number of days, juz a day or pages a day, from the start or from your page). Every day your portion is ready with the surah names; tap «I finished this portion». Missed days add up and show in red, with «Finished all» to catch up. Progress fills by itself, and reading in the Mushaf counts too. No more slider or ± buttons (correcting your page is in the menu).",
- "note_ar": "الختمة الجديدة زي تطبيق آية: اختار ختمتك مرة واحدة (بعدد الأيام أو الأجزاء في اليوم أو الصفحات، من الأول أو من صفحتك). كل يوم وردك جاهز بأسماء السور، تدوس «خلّصت الورد ده». الأيام اللي تفوتك بتتراكم وتظهر بالأحمر، وفيه «خلّصت كل المتأخر». التقدم بيتملى لوحده، والقراية في المصحف بتتحسب كمان. مفيش شريط ولا زراير ± (تصحيح مكانك في القائمة).",
+ "v": 181,
+ "note": "Home screen widgets: digits are Western like the app, clock widgets show the date in Arabic, Faith and Habits widgets have drawn progress rings, you can count tasbih right from the Faith widget (tap ＋), the verse widget fades to a dhikr of the day, and the route widget shows the next prayer after you finish. Needs the new app update (it installs by itself).",
+ "note_ar": "الويدجت: الأرقام بقت إنجليزي زي التطبيق، ويدجت الساعة بتكتب التاريخ بالعربي، ويدجت الإيمانيات والعادات فيها دواير تقدّم مرسومة، تقدر تسبّح من ويدجت الإيمانيات على طول (اضغط ＋)، ويدجت آية اليوم بيتبدّل بهدوء مع ذكر اليوم، وويدجت المسار بيوريك الصلاة الجاية بعد ما تخلص. محتاج تحديث التطبيق الجديد (بيتثبت لوحده).",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",

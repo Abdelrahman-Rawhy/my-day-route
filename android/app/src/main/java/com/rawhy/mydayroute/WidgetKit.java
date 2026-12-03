@@ -132,12 +132,16 @@ public final class WidgetKit {
         }
     }
 
-    /** Digits in the app's language (Arabic-Indic when the app is in Arabic). */
+    /** v181: Western digits everywhere, like the app (Arabic-Indic «٠» alone looks like a dot). */
     static String num(JSONObject data, long n) {
-        String s = String.valueOf(n);
-        if (!data.optBoolean("rtl")) return s;
-        StringBuilder b = new StringBuilder();
-        for (char ch : s.toCharArray()) b.append(ch >= '0' && ch <= '9' ? (char) ('٠' + (ch - '0')) : ch);
+        return String.valueOf(n);
+    }
+
+    /** Turns any Arabic-Indic digits in text from the app into Western digits. */
+    static String latin(String s) {
+        if (s == null) return "";
+        StringBuilder b = new StringBuilder(s.length());
+        for (char ch : s.toCharArray()) b.append(ch >= '\u0660' && ch <= '\u0669' ? (char) ('0' + (ch - '\u0660')) : ch);
         return b.toString();
     }
 

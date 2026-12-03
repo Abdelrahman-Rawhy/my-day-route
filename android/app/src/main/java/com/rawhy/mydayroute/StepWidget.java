@@ -104,7 +104,7 @@ public class StepWidget extends AppWidgetProvider {
 
         RouteWidgetBase.text(v, var, R.id.w_s_progress, done + "/" + total);
         if (var.has(R.id.w_s_bar)) v.setProgressBar(R.id.w_s_bar, Math.max(1, total), done, false);
-        RouteWidgetBase.text(v, var, R.id.w_s_uplabel, L(data, "upNext", "UP NEXT"));
+        RouteWidgetBase.text(v, var, R.id.w_s_uplabel, left.length == 0 && total > 0 ? L(data, "nextPrayer", data.optBoolean("rtl") ? "الصلاة الجاية" : "Next prayer") : L(data, "upNext", "UP NEXT"));
         if (left.length > 0) {
             JSONObject cur = left[0];
             long t = cur.optLong("t");
@@ -136,8 +136,9 @@ public class StepWidget extends AppWidgetProvider {
                     v.setTextViewText(ROWS[i][2], RouteWidgetBase.timeOf(left[k], tf));
                 } else if (i == 0 && left.length <= 1) {
                     v.setViewVisibility(ROWS[i][0], android.view.View.VISIBLE);
-                    v.setTextViewText(ROWS[i][1], left.length == 1 ? L(data, "last", "Last step of the day") : L(data, "rest", "MashaAllah, rest well"));
-                    v.setTextViewText(ROWS[i][2], "");
+                    String[] np = left.length == 0 ? nextPrayer(data) : null;
+                    v.setTextViewText(ROWS[i][1], left.length == 1 ? L(data, "last", "Last step of the day") : np != null ? np[0] : L(data, "openApp", "Open the app"));
+                    v.setTextViewText(ROWS[i][2], np != null ? np[1] : "");
                 } else {
                     v.setViewVisibility(ROWS[i][0], android.view.View.INVISIBLE);
                 }
@@ -150,6 +151,18 @@ public class StepWidget extends AppWidgetProvider {
         }
         v.setDisplayedChild(R.id.w_flip, celebrate ? 1 : 0);
         return v;
+    }
+
+    /** v181: after the route is done, the empty «up next» row shows the next prayer instead of repeating «rest well». */
+    static String[] nextPrayer(JSONObject data) {
+        long now = System.currentTimeMillis();
+        org.json.JSONArray pd = WidgetKit.todayKey().equals(data.optString("day")) ? data.optJSONArray("pday") : null;
+        if (pd != null) for (int i = 0; i < pd.length(); i++) {
+            JSONObject p = pd.optJSONObject(i);
+            if (p != null && p.optLong("t") > now) return new String[] { p.optString("n"), p.optString("tt") };
+        }
+        if (data.optLong("fajrTom") > now) return new String[] { RouteWidgetBase.L(data, "fajr", "Fajr"), data.optString("fajrTomTT") };
+        return null;
     }
 
     @Override

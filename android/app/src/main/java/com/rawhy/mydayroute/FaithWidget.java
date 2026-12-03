@@ -21,6 +21,7 @@ public class FaithWidget extends AppWidgetProvider {
         new RouteWidgetBase.Variant(R.layout.widget_faith, 200f, 230f, 3),
     };
     private static final String[] LINKS = { "adhkar", "mushaf", "tasbih" };
+    static final String TSB = "com.rawhy.mydayroute.WIDGET_TASBIH";
 
     private RemoteViews build(Context ctx, RouteWidgetBase.Variant v, JSONObject data, int wid) {
         int rows = v.ids.iterator().next();
@@ -40,7 +41,7 @@ public class FaithWidget extends AppWidgetProvider {
             if (i == 0) {
                 int d = adk == null ? 0 : adk.optInt("d"), t = adk == null ? 0 : adk.optInt("t");
                 boolean ok = adk != null && t > 0 && d >= t;
-                rv.setTextViewText(r[1], ok ? "✅" : "📿");
+                rv.setImageViewBitmap(r[1], WidgetArt.ring(ctx, 44, t > 0 ? d / (float) t : 0f, 0xFF22D3EE, "📿", ok));
                 rv.setTextViewText(r[2], adk == null ? l.optString("adk", "Adhkar") : adk.optString("n"));
                 rv.setProgressBar(r[3], 1000, t > 0 ? d * 1000 / t : 0, false);
                 rv.setTextViewText(r[4], ok ? l.optString("done", "Done ✓") : l.optString("adk", "Adhkar"));
@@ -49,18 +50,19 @@ public class FaithWidget extends AppWidgetProvider {
             } else if (i == 1) {
                 int qp = kh == null ? 0 : kh.optInt("qp"), tg = kh == null ? 1 : Math.max(1, kh.optInt("tg")), pg = kh == null ? 0 : kh.optInt("pg");
                 boolean ok = qp >= tg;
-                rv.setTextViewText(r[1], ok ? "✅" : "📖");
+                rv.setImageViewBitmap(r[1], WidgetArt.ring(ctx, 44, qp / (float) tg, 0xFF34D399, "📖", ok));
                 rv.setTextViewText(r[2], l.optString("kh", "Quran today"));
                 rv.setProgressBar(r[3], 1000, Math.min(1000, qp * 1000 / tg), false);
                 rv.setTextViewText(r[4], l.optString("khatma", "Khatma") + " " + WidgetKit.num(data, pg * 100 / 604) + "%");
                 rv.setTextViewText(r[5], WidgetKit.num(data, qp) + "/" + WidgetKit.num(data, tg));
                 rv.setTextColor(r[5], ok ? 0xFF34D399 : 0xFFFFFFFF);
             } else {
-                rv.setTextViewText(r[1], "📿");
+                rv.setImageViewBitmap(r[1], WidgetArt.ring(ctx, 44, (tz % 100) / 100f, 0xFFFBBF24, "📿", false));
                 rv.setTextViewText(r[2], l.optString("tz", "Tasbih"));
-                rv.setProgressBar(r[3], 1000, Math.min(1000, tz * 10), false);
-                rv.setTextViewText(r[4], l.optString("today", "today"));
-                rv.setTextViewText(r[5], WidgetKit.num(data, tz));
+                rv.setProgressBar(r[3], 1000, (tz % 100) * 10, false);
+                rv.setTextViewText(r[4], l.optString("tzTap", data.optBoolean("rtl") ? "اضغط ＋ تسبّح من هنا" : "Tap ＋ to count here"));
+                rv.setTextViewText(r[5], "＋ " + WidgetKit.num(data, tz));
+                rv.setOnClickPendingIntent(r[5], WidgetKit.broadcast(ctx, FaithWidget.class, TSB, "1", 2520));
                 rv.setTextColor(r[5], 0xFFFBBF24);
             }
         }
@@ -76,5 +78,25 @@ public class FaithWidget extends AppWidgetProvider {
     @Override
     public void onAppWidgetOptionsChanged(Context ctx, AppWidgetManager mgr, int id, Bundle o) {
         onUpdate(ctx, mgr, new int[] { id });
+    }
+
+    /** v181: tasbih +1 right from the home screen; the app adds it to today's count when it opens. */
+    @Override
+    public void onReceive(Context ctx, android.content.Intent intent) {
+        if (TSB.equals(intent.getAction())) {
+            try {
+                JSONObject data = WidgetKit.data(ctx);
+                JSONObject f = data.optJSONObject("faith");
+                if (f == null) { f = new JSONObject(); data.put("faith", f); }
+                if (!WidgetKit.todayKey().equals(data.optString("day"))) { f.put("tz", 0); }
+                f.put("tz", f.optInt("tz") + 1);
+                WidgetKit.saveData(ctx, data);
+                WidgetKit.addPending(ctx, "tsb", "1");
+            } catch (Exception ignored) {
+            }
+            WidgetKit.refresh(ctx, FaithWidget.class);
+            return;
+        }
+        super.onReceive(ctx, intent);
     }
 }
