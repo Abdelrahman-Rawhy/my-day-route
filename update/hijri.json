@@ -1,0 +1,9 @@
+{
+ "about": "Official Hijri month starts announced by each country (Gregorian date of day 1 -> [Hijri year, month]). Yawmi phones read this file and follow it automatically.",
+ "cc": {
+  "EG": {
+   "2026-10-12": [1448, 5],
+   "2026-11-11": [1448, 6]
+  }
+ }
+}

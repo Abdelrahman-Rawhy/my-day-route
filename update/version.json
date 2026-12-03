@@ -1,7 +1,7 @@
 {
- "v": 176,
- "note": "Today shows the Gregorian and Hijri dates on separate lines. Settings explains the Hijri ±1: the date follows the Umm al-Qura calendar, and ±1 matches your country's moon sighting.",
- "note_ar": "الرئيسية بقت تعرض التاريخ الميلادي والهجري كل واحد في سطر. والإعدادات بقت تشرح ±1 في الهجري: التاريخ بتقويم أم القرى، و±1 عشان يطابق رؤية الهلال في بلدك.",
+ "v": 177,
+ "note": "The Hijri date is now automatic: it follows the official announcement for your country every month (Egypt: Dar al-Ifta). Ramadan, Eid, the White Days and fasting reminders adjust with it on their own. You can still switch to manual ±1 in Settings.",
+ "note_ar": "التاريخ الهجري بقى تلقائي: بيمشي على الإعلان الرسمي لبلدك كل شهر (مصر: دار الإفتاء)، ورمضان والعيد والأيام البيض وتذكيرات الصيام بتتظبط معاه لوحدها. ولسه تقدر تخليه يدوي بـ ±1 من الإعدادات.",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",
