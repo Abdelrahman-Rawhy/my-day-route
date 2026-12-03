@@ -1477,7 +1477,7 @@ html:not(.light) .qx-done{color:#34D399}
 .acc i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--bd2,var(--bd))}
 .acc.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--tx)}.acc.on{color:var(--tx);font-weight:800}
 .acc small{font-size:10.5px;line-height:1.2;text-align:center}
-html.acc-on .aurora i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--au1) 62%,transparent),transparent 68%)!important}html.acc-on .aurora i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--au2) 48%,transparent),transparent 68%)!important}
+html.acc-on .aurora i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--au1) 62%,transparent),transparent 68%)!important}html.acc-on .aurora i:nth-child(2){background:radial-gradient(circle,color-mix(in srgb,var(--au2) 48%,transparent),transparent 68%)!important}html.acc-on .aurora i:nth-child(3){background:radial-gradient(circle,color-mix(in srgb,color-mix(in srgb,var(--au1) 70%,#ffffff) 38%,transparent),transparent 68%)!important}html.acc-on .aurora i:nth-child(4){background:radial-gradient(circle,color-mix(in srgb,color-mix(in srgb,var(--au2) 60%,var(--au1)) 34%,transparent),transparent 68%)!important}html.acc-on .aurora i:nth-child(5){background:radial-gradient(circle,color-mix(in srgb,color-mix(in srgb,var(--au1) 80%,#ffffff) 30%,transparent),transparent 68%)!important}
 html.g-clear .card,html.g-clear .stat,html.g-clear .setting,html.g-clear .ftask,html.g-clear .quote{background:rgba(255,255,255,.025)!important;border-color:rgba(255,255,255,.14)!important}
 html.g-clear.light .card,html.g-clear.light .stat,html.g-clear.light .setting,html.g-clear.light .ftask,html.g-clear.light .quote{background:rgba(255,255,255,.38)!important;border-color:rgba(255,255,255,.75)!important}
 html.g-clear .aurora i{opacity:.6!important}
@@ -1540,11 +1540,7 @@ html.g-tint.light .card,html.g-tint.light .stat,html.g-tint.light .setting,html.
 /* ===== Black theme (v173): true black + dark glass, Glassify style ===== */
 html.black{--bg:#000;--s1:rgba(255,255,255,.04);--s2:rgba(255,255,255,.07);--bd:rgba(255,255,255,.09);--bd2:rgba(255,255,255,.16);--tx:#F5F5F7;--mu:#A1A1AA;--a1:#D4D4D8;--a2:#A1A1AA;--gold:#E8C77A;--grad:linear-gradient(135deg,#4A4A52,#1C1C20)}
 html.black.glass{--bg:#000}
-html.black:not(.acc-on) .aurora i:nth-child(1){background:radial-gradient(circle,rgba(255,255,255,.10),rgba(255,255,255,0) 68%)!important}
-html.black:not(.acc-on) .aurora i:nth-child(2){background:radial-gradient(circle,rgba(232,199,122,.07),rgba(232,199,122,0) 68%)!important}
-html.black:not(.acc-on) .aurora i:nth-child(3){background:radial-gradient(circle,rgba(255,255,255,.06),rgba(255,255,255,0) 68%)!important}
-html.black:not(.acc-on) .aurora i:nth-child(4),html.black:not(.acc-on) .aurora i:nth-child(5){background:radial-gradient(circle,rgba(255,255,255,.04),rgba(255,255,255,0) 68%)!important}
-html.black.acc-on .aurora i{opacity:.55!important}html.black.acc-on .aurora i:nth-child(n+3){opacity:0!important}
+
 html.black.glass:not(.g-clear):not(.g-tint) :is(.s1,.card,.stat,.chip,.setting,.quote,.reward,.edit-row,.ftask,.day,.badge,.idea,.calc,.subi,.pill,.body,.chatrow,.jcard,.gcard,.hab,.typecard){background:linear-gradient(150deg,rgba(36,36,40,.95),rgba(16,16,18,.95) 55%,rgba(24,24,27,.95));border:1px solid rgba(255,255,255,.10);border-top-color:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 12px 30px -14px rgba(0,0,0,.9)}
 html.black.g-clear :is(.card,.stat,.setting,.ftask,.quote){background:rgba(255,255,255,.02)!important;border-color:rgba(255,255,255,.16)!important}
 html.black:not(.glass) :is(.s1,.card,.stat,.chip,.setting,.quote,.reward,.edit-row,.ftask,.day,.badge,.idea,.calc,.subi){background:#0E0E10;border-color:rgba(255,255,255,.09)}
@@ -5777,7 +5773,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=182;
+const APP_VERSION=183;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
