@@ -1382,6 +1382,22 @@ html[dir=rtl] .td-hb svg{transform:scaleX(-1)}html[dir=rtl] .td-hb[aria-expanded
 html:not(.light) .dv-add{color:#B3A1FF}
 html.light .g-lv .g-lt b span{color:var(--tx);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 html.cream .g-wk>small{color:#6B4706}
+/* v165 verse menu */
+.va-h{display:flex;align-items:center;gap:8px}.va-h h3{flex:1;margin:0}
+.va-star.on{color:#CA8A04;background:rgba(234,179,8,.16)}.va-star.on svg{fill:currentColor}
+.va-tx{direction:rtl;text-align:right;font-size:22px;line-height:2.1;max-height:32vh;overflow:auto;margin:10px 0 12px;padding:12px 14px;border-radius:16px;background:var(--s2);border:1px solid var(--bd);color:var(--tx)}
+.va-tx .ano{font-size:.8em;color:var(--mu)}
+.va-note{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;border:1px dashed var(--bd2,var(--bd));background:transparent;border-radius:14px;padding:10px 12px;margin-bottom:12px;color:var(--tx);font:inherit;font-size:14px;line-height:1.6}
+.va-note .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}
+.va-grp{display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.va-b{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 14px;border:0;border-top:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;text-align:start}.va-b:first-child{border-top:0}
+.va-b.on{background:var(--s2)}.va-bi{display:grid;place-items:center;flex:none}.va-bi svg{fill:currentColor}
+.va-b .tx{flex:1;min-width:0;display:flex;flex-direction:column}.va-b b{font-size:14.5px}.va-b small{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.va-ck{color:#047857;flex:none}
+.va-opts{margin-top:0}
+.ayn{position:relative}.ayn.vstar{box-shadow:0 0 0 1.5px #FFFBF3,0 0 0 3px #CA8A04!important}
+.ayn.vnote::before{content:"";position:absolute;top:-.12em;inset-inline-end:-.12em;width:.32em;height:.32em;border-radius:50%;background:#D97706;border:1px solid #FFFBF3}
+.ayn i.vcb{position:absolute;bottom:-.18em;left:50%;transform:translateX(-50%);width:.5em;height:.22em;border-radius:2px}
 </style>
 </head>
 <body>
@@ -1708,7 +1724,7 @@ const P={
  trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0Z"/>',
  settings:'<path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.7l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.7v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/>',
  check:'<path d="M20 6 9 17l-5-5"/>',
- star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/>',
+ star:'<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1Z"/>',bookmark:'<path d="M6 3h12v18l-6-4.2L6 21z"/>',
  flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.5.3 1.4 1.5 2.5 2.5 2.5Z"/>',
  clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
  bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
@@ -3657,7 +3673,7 @@ function drawPage(hl){const p=qrCur,P=qPos(),Lp=QD.L&&QD.L[p-1];const L=qPages()
  inner.innerHTML=`<div class="qlines ${p<=2?'first':''}">${h}</div>`;document.getElementById('qrNo').innerHTML=`${hz?`<span class="qhz">${T('Hizb')} ${arNum(hz)}</span>`:''}<span class="qpn">${arNum(p)}</span>`;
  const mark=(s,a,c)=>inner.querySelectorAll(`.qa[data-s="${s}"][data-a="${a}"]`).forEach(x=>x.classList.add(c));
  if(P.saved&&P.s&&pageOf(P.s,P.a)===p)mark(P.s,P.a,'qmark');if(hl)mark(hl[0],hl[1],'qhl');
- qrFit2(p);P.lp=p;save();qrProg()}
+ qrFit2(p);P.lp=p;save();qrProg();try{qvMarks()}catch(e){}}
 function qrFit2(p){const inner=document.getElementById('qrInner'),box=inner.querySelector('.qlines');if(!box)return;const W=inner.clientWidth-4,H=inner.clientHeight,lh=H/15;
  box.style.setProperty('--lh',lh+'px');let fs=Math.min(lh*.6,(qPos().rfs||26)*1.3);box.style.fontSize=fs+'px';box.classList.add('measure');
  let maxW=0;box.querySelectorAll('.ql-w').forEach(r=>{maxW=Math.max(maxW,r.scrollWidth)});if(maxW>W*.985){fs=fs*W*.985/maxW;box.style.fontSize=fs+'px'}
@@ -3690,9 +3706,41 @@ setTimeout(()=>{(window.requestIdleCallback||setTimeout)(qFonts)},4000);
 function qContinue(){qFonts();quranData().then(()=>{const P=qPos();openPage(P.lp||pageOf(P.s,P.a))}).catch(()=>toast(T('Could not load the Quran. Connect to the internet once, then it works offline.'),'alert'))}
 function openJuz(j){if(!QD)return;for(let i=0;i<114;i++){const k=QD.c[i][4].indexOf(j);if(k>=0){openPage(QD.c[i][3][k]);return}}}
 function qFont(d){const P=qPos();P.fs=Math.max(18,Math.min(44,(P.fs||26)+d));save();const m=document.querySelector('.mushaf');if(m)m.style.fontSize=P.fs+'px'}
-function ayahMenu(n,a){const pg=QD.c[n-1][3][a-1],P=document.getElementById('askPanel');
- P.innerHTML=`<h3>${SURAH_AR[n-1]} · ${T('Ayah')} ${a}</h3><div class="sub">${T('Page')} ${pg} · ${T('Juz')} ${QD.c[n-1][4][a-1]}</div>
- <div class="opts" style="margin-top:10px"><button onclick="qSave(${n},${a})"><span class="ico c-green">${ic('book',18)}</span>${T('Save my place here')}</button><button onclick="qCopy(${n},${a})"><span class="ico c-blue">${ic('clipboard',18)}</span>${T('Copy ayah')}</button></div>`;document.getElementById('askSheet').classList.add('on')}
+// ===== v165 VERSE MENU (long-press a verse): star, 4 colored bookmarks, notes, save place, copy =====
+const QB_C=[['red','أحمر','Red','#DC2626'],['yellow','أصفر','Yellow','#CA8A04'],['green','أخضر','Green','#16A34A'],['blue','أزرق','Blue','#2563EB']];
+function qvStars(){const P=qPos();P.star=P.star||[];return P.star}
+function qvCB(){const P=qPos();P.cb=P.cb||{};return P.cb}
+function qvNotes(){const P=qPos();P.notes=P.notes||{};return P.notes}
+function qvIsStar(s,a){return qvStars().some(x=>x.s===s&&x.a===a)}
+function qvDate(k){try{return new Date(k+'T12:00').toLocaleDateString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return k}}
+function qvRef(s,a){return SURAH_AR[s-1]+': '+a}
+function qvFont(){return qPos().face==='amiri'?'AmiriQuran':'QuranClear'}
+function ayahMenu(n,a){qFonts();window._qvA=[n,a];const pg=QD.c[n-1][3][a-1],cb=qvCB(),note=qvNotes()[n+':'+a],st=qvIsStar(n,a),P=document.getElementById('askPanel');
+ const bm=QB_C.map(([k,ar,en,c])=>{const b=cb[k],here=b&&b.s===n&&b.a===a;return `<button class="va-b ${here?'on':''}" onclick="qvSetCB('${k}')"><span class="va-bi" style="color:${c}">${ic('bookmark',20)}</span><span class="tx"><b>${dzL('علامة '+ar,en+' bookmark')}</b><small>${b?(here?dzL('هنا، ','Here, '):'')+qvDate(b.at)+' · '+qvRef(b.s,b.a)+' · '+dzL('صفحة ','Page ')+b.pg:dzL('فاضية، اضغط تحطها هنا','Empty, tap to put it here')}</small></span>${here?`<span class="va-ck">${ic('check',14,'',3)}</span>`:''}</button>`}).join('');
+ P.innerHTML=`<div class="va-h"><h3>${qvRef(n,a)}</h3><button class="iconbtn va-star ${st?'on':''}" onclick="qvStar()" aria-label="${dzL('نجمة','Star')}">${ic('star',18)}</button><button class="iconbtn" onclick="qvShare()" aria-label="${dzL('مشاركة','Share')}">${ic('share',17)}</button></div>
+ <div class="sub">${dzL('صفحة '+pg+' · الجزء '+QD.c[n-1][4][a-1],'Page '+pg+' · Juz '+QD.c[n-1][4][a-1])}</div>
+ <div class="va-tx selok" style="font-family:'${qvFont()}',serif">${esc(QD.c[n-1][2][a-1])} <span class="ano">﴿${a}﴾</span></div>
+ ${note?`<button class="va-note" onclick="qvNote()"><span class="ico c-amber">${ic('pen',16)}</span><span>${esc(note.t)}</span></button>`:''}
+ <div class="va-grp">${bm}</div>
+ <div class="opts va-opts"><button onclick="qSave(${n},${a})"><span class="ico c-green">${ic('book',18)}</span>${dzL('احفظ مكاني هنا (الختمة)','Save my place here (khatma)')}</button>${typeof qaPlay==='function'?`<button onclick="closeAsk();qaPlay(${n},${a})"><span class="ico c-teal">${ic('play',18)}</span>${dzL('شغّل من هنا','Play from here')}</button><button onclick="qaPlayTo(${n},${a})"><span class="ico c-teal">${ic('play',18)}</span>${dzL('شغّل لحد…','Play to…')}</button>`:''}${typeof qtOpen==='function'?`<button onclick="qtOpen(${n},${a})"><span class="ico c-blue">${ic('book',18)}</span>${dzL('التفسير الميسّر','Tafsir (Al-Muyassar)')}</button>`:''}<button onclick="qvNote()"><span class="ico c-amber">${ic('pen',18)}</span>${note?dzL('عدّل الملاحظة','Edit note'):dzL('ضيف ملاحظة','Add a note')}</button><button onclick="qCopy(${n},${a})"><span class="ico c-blue">${ic('clipboard',18)}</span>${T('Copy ayah')}</button></div>`;
+ document.getElementById('askSheet').classList.add('on')}
+function qvRepaint(){if(document.getElementById('qReader')&&document.getElementById('qReader').classList.contains('on'))qvMarks();if(fTab==='mushaf'&&typeof renderFaith==='function'&&!document.body.classList.contains('reading'))renderFaith()}
+function qvStar(){const [s,a]=window._qvA,L=qvStars(),i=L.findIndex(x=>x.s===s&&x.a===a);if(i>=0){L.splice(i,1);toast(dzL('اتشالت النجمة','Star removed'),'star')}else{L.push({s,a,at:today()});toast(dzL('اتحطت في المميّزة بنجمة','Added to starred'),'star')}save();buzz();ayahMenu(s,a);qvRepaint()}
+function qvSetCB(k){const [s,a]=window._qvA,cb=qvCB(),old=cb[k],pg=pageOf(s,a),c=QB_C.find(x=>x[0]===k);
+ if(old&&old.s===s&&old.a===a){delete cb[k];save();ayahMenu(s,a);qvRepaint();toastUndo(dzL('اتشالت العلامة ال'+c[1],c[2]+' bookmark removed'),'bookmark',()=>{cb[k]=old;save();qvRepaint()});return}
+ cb[k]={s,a,pg,at:today()};save();buzz();ayahMenu(s,a);qvRepaint();
+ if(old)toastUndo(dzL('العلامة ال'+c[1]+' اتنقلت لـ '+qvRef(s,a),c[2]+' bookmark moved to '+qvRef(s,a)),'bookmark',()=>{cb[k]=old;save();qvRepaint()});else toast(dzL('اتحطت العلامة ال'+c[1],c[2]+' bookmark set'),'bookmark')}
+function qvNote(){const [s,a]=window._qvA,k=s+':'+a,N=qvNotes(),cur=N[k],P=document.getElementById('askPanel');
+ P.innerHTML=`<h3>${ic('pen',18)}${dzL('ملاحظة على ','Note on ')}${qvRef(s,a)}</h3><textarea id="qvNoteT" rows="6" placeholder="${dzL('اكتب اللي فهمته أو حسّيته في الآية…','Write what you understood or felt…')}">${esc(cur?cur.t:'')}</textarea>
+ <div class="row"><button class="btn" onclick="qvNoteSave()">${dzL('حفظ','Save')}</button>${cur?`<button class="btn ghost" onclick="qvNoteDel()">${dzL('امسح','Delete')}</button>`:''}<button class="btn ghost" onclick="ayahMenu(${s},${a})">${dzL('رجوع','Back')}</button></div>`;
+ setTimeout(()=>{const t=document.getElementById('qvNoteT');if(t)t.focus()},250)}
+function qvNoteSave(){const [s,a]=window._qvA,t=(document.getElementById('qvNoteT').value||'').trim(),N=qvNotes();if(!t){delete N[s+':'+a]}else N[s+':'+a]={t,at:today()};save();toast(dzL('اتحفظت الملاحظة','Note saved'),'note');ayahMenu(s,a);qvRepaint()}
+function qvNoteDel(){const [s,a]=window._qvA,N=qvNotes(),old=N[s+':'+a];askConfirm(dzL('تمسح الملاحظة دي؟','Delete this note?'),dzL('امسح','Delete'),()=>{delete N[s+':'+a];save();ayahMenu(s,a);qvRepaint();toastUndo(dzL('اتمسحت الملاحظة','Note deleted'),'note',()=>{N[s+':'+a]=old;save();qvRepaint()})},1)}
+function qvShare(){const [s,a]=window._qvA;if(typeof qsOpen==='function')qsOpen(s,a);else qCopy(s,a)}
+function qvMarks(){const inner=document.getElementById('qrInner');if(!inner)return;const cb=qvCB(),N=qvNotes(),stars=qvStars();
+ inner.querySelectorAll('.ayn').forEach(e=>{const s=+e.dataset.s,a=+e.dataset.a;e.classList.remove('vstar','vnote');e.querySelectorAll('i.vcb').forEach(x=>x.remove());
+  if(stars.some(x=>x.s===s&&x.a===a))e.classList.add('vstar');if(N[s+':'+a])e.classList.add('vnote');
+  QB_C.forEach(([k,,,c])=>{const b=cb[k];if(b&&b.s===s&&b.a===a){const i=document.createElement('i');i.className='vcb';i.style.background=c;e.appendChild(i)}})})}
 function qSave(n,a){const P=qPos();P.s=n;P.a=a;P.saved=1;const pg=QD.c[n-1][3][a-1],K=kh();qBmAdd(n,a,pg);if(pg>K.page)khAdd(pg-K.page);save();closeAsk();document.querySelectorAll('.ayah.qmark').forEach(x=>x.classList.remove('qmark'));const e=document.getElementById('ay'+a);if(e)e.classList.add('qmark');document.querySelectorAll('.qa.qmark').forEach(x=>x.classList.remove('qmark'));const e2=document.querySelector(`.qa[data-s="${n}"][data-a="${a}"]`);if(e2)e2.classList.add('qmark');toast(T('Place saved')+' – '+T('Page')+' '+arNum(pg),'book')}
 function qCopy(n,a){const t=QD.c[n-1][2][a-1]+' ﴿'+arNum(a)+'﴾ ['+SURAH_AR[n-1]+']';closeAsk();try{navigator.clipboard.writeText(t).then(()=>toast(T('Copied'),'check'))}catch(e){toast(T('Copied'),'check')}}
 const FTABS=[['home','Faith home','grid','amber'],['adhkar','Adhkar','sunrise','blue'],['mushaf','Mushaf','book','green'],['quran','Khatma','target','amber'],['tasbih','Tasbih','beads','violet'],['prayers','Prayers','mosque','teal'],['qibla','Qibla','pin','orange']];
@@ -5185,7 +5233,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=164;
+const APP_VERSION=165;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
