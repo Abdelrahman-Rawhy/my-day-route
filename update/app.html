@@ -1471,6 +1471,18 @@ html:not(.light) .qx-done{color:#34D399}
 .qt-ay{font-size:19px;max-height:22vh}
 .qt-tx{font-size:15.5px;line-height:1.95;max-height:38vh;overflow:auto;padding:4px 2px;color:var(--tx)}
 .qt-src{font-size:11.5px;margin:8px 0 4px}
+/* v170 glass styles + color palettes */
+.acc-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.acc{display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:transparent;font:inherit;color:var(--mu);padding:4px 0;min-height:44px}
+.acc i{width:34px;height:34px;border-radius:50%;display:block;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--bd2,var(--bd))}
+.acc.on i{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--tx)}.acc.on{color:var(--tx);font-weight:800}
+.acc small{font-size:10.5px;line-height:1.2;text-align:center}
+html.acc-on .aurora i:nth-child(1){background:var(--au1)!important}html.acc-on .aurora i:nth-child(2){background:var(--au2)!important}
+html.g-clear .card,html.g-clear .stat,html.g-clear .setting,html.g-clear .ftask,html.g-clear .quote{background:rgba(255,255,255,.025)!important;border-color:rgba(255,255,255,.14)!important}
+html.g-clear.light .card,html.g-clear.light .stat,html.g-clear.light .setting,html.g-clear.light .ftask,html.g-clear.light .quote{background:rgba(255,255,255,.38)!important;border-color:rgba(255,255,255,.75)!important}
+html.g-clear .aurora i{opacity:.6!important}
+html.g-tint .card,html.g-tint .stat,html.g-tint .setting,html.g-tint .ftask,html.g-tint .quote{background:linear-gradient(160deg,color-mix(in srgb,var(--tint,#8D72FF) 16%,transparent),color-mix(in srgb,var(--tint,#8D72FF) 6%,transparent))!important;border-color:color-mix(in srgb,var(--tint,#8D72FF) 30%,transparent)!important}
+html.g-tint.light .card,html.g-tint.light .stat,html.g-tint.light .setting,html.g-tint.light .ftask,html.g-tint.light .quote{background:linear-gradient(160deg,color-mix(in srgb,var(--tint,#8D72FF) 12%,#fff),color-mix(in srgb,var(--tint,#8D72FF) 5%,#fff))!important}
 </style>
 </head>
 <body>
@@ -1635,7 +1647,7 @@ html:not(.light) .qx-done{color:#34D399}
   </div></div>
   <div class="sgroup" id="sg-look"><div class="sg-h"><span class="ico c-violet" data-i="sparkles" data-s="15"></span>Appearance</div><div class="sg-body">
   <div class="card"><h3><span class="ico c-violet" data-i="sparkles"></span><span class="sp">Appearance<br><span style="font-size:12px;color:var(--mu);font-weight:500">Theme, text size and language</span></span></h3>
-   <label>Style</label><div class="daychips" id="stChips"></div><label>Theme</label><div class="daychips" id="thChips"></div><label>Text size</label><div class="daychips" id="fsChips"></div><label>Language</label><div class="daychips" id="lgChips"></div></div>
+   <label>Style</label><div class="daychips" id="stChips"></div><label>Theme</label><div class="daychips" id="thChips"></div><label>Color</label><div class="acc-grid" id="accChips"></div><label>Text size</label><div class="daychips" id="fsChips"></div><label>Language</label><div class="daychips" id="lgChips"></div></div>
   <div class="setting dk-only" onclick="deskWMenu()"><span class="ico c-violet" data-i="sparkles"></span><div class="info" style="flex:1"><b>Desktop widgets</b><p>Today, prayers, tasks, habits and countdowns on your desktop</p></div><button class="btn ghost" onclick="event.stopPropagation();deskWMenu()">Add</button></div>
   <div class="setting ph-only"><span class="ico c-teal" data-i="sparkles"></span><div class="info" style="flex:1"><b>Home screen widgets</b><p>Glass or black, transparency, corners, margins, day countdowns</p></div><button class="btn ghost" onclick="openWidgetSet()">Customize</button></div>
   </div></div>
@@ -4809,12 +4821,18 @@ function lightize(t){LIGHT_MAP.forEach(([a,b])=>{t=t.replace(a,b)});return cream
 let CSSL=null;
 function creamCss(on,lt){const el=document.getElementById('appCss')||[...document.querySelectorAll('style')].sort((a,b)=>b.textContent.length-a.textContent.length)[0];if(!el)return;if(CSS0===null)CSS0=el.textContent;if(on){if(CSSC===null)CSSC=creamize(CSS0)+'\nhtml.cream{--bg:#F6EFE2;--tx:#3B2A1A;--mu:#5E4A33;--a1:#7A4E24;--a2:#8A6030;--gold:#8B5E0A;--red:#B4232F;--ok:#13795B;--pink:#A8326A;--grad:linear-gradient(135deg,#7A4E24,#8F6430)}html.glass.cream{--bg:#F3EADA}html.cream .aurora i{opacity:.22!important}html.cream .gs{opacity:1}html.cream .g-lt b span{color:var(--gold)}html.cream .kh-st.late{color:#8E1B26}html.cream .g-badge b{text-shadow:0 1px 2px rgba(120,60,0,.6)}html.cream .gs:not(.on) b,html.cream .gs:not(.on) span{color:var(--mu)}html.cream .gs:not(.on) span{filter:grayscale(.6)}html.cream .hero,html.cream .hero h1,html.cream .hero h2{color:var(--tx)}';if(el.textContent!==CSSC)el.textContent=CSSC}else if(lt){if(CSSL===null)CSSL=lightize(CSS0)+'\nhtml.light:not(.cream){--mu:#4B5368;--a2:#0E7490;--gold:#B45309;--ok:#047857;--red:#BE123C;--grad:linear-gradient(135deg,#6D4AE8,#0E7490)}html.light .g-lt b span{color:var(--gold)}html.light .gs{opacity:1}html.light .gs:not(.on) b,html.light .gs:not(.on) span{color:var(--mu)}';if(el.textContent!==CSSL)el.textContent=CSSL}else if(el.textContent!==CSS0)el.textContent=CSS0;
  document.querySelectorAll('stop').forEach(st=>{const c=st.getAttribute('stop-color')||'';if(!st.dataset.c0)st.dataset.c0=c;st.setAttribute('stop-color',on?creamize(st.dataset.c0):lt?lightize(st.dataset.c0):st.dataset.c0)})}
-function applyTheme(){const t=S.theme||'dark',cream=t==='cream',light=cream||t==='light'||(t==='auto'&&matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.toggle('light',light);document.documentElement.classList.toggle('cream',cream);creamCss(cream,light&&!cream);document.documentElement.classList.toggle('glass',(S.style||'glass')==='glass');
- let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}m.content=cream?((S.style||'glass')==='glass'?'#F3EADA':'#F6EFE2'):light?((S.style||'glass')==='glass'?'#EEF0FA':'#F4F5FA'):((S.style||'glass')==='glass'?'#070914':'#0A0D17');
+// v170 color palettes: [key, ar, en, grad1, grad2 (white text >= 4.5), accent text on dark, accent text on light, aurora]
+const ACC_P=[['slate','رمادي','Slate','#475569','#334155','#CBD5E1','#334155','#64748B'],['sage','مريمية','Sage','#4D6B57','#3F5A48','#A7C4B0','#3F5A48','#7FA38A'],['olive','زيتوني','Olive','#5F6B2E','#4D5724','#C9D18A','#4D5724','#8A9A3E'],['desert','صحراوي','Desert','#8A5A2B','#6F4520','#E2B98A','#6F4520','#C08A55'],['saffron','زعفراني','Saffron','#B45309','#92400E','#FCD34D','#92400E','#F59E0B'],['terra','طوبي','Terracotta','#B4532A','#8C3B1E','#F4A988','#8C3B1E','#E0794C'],['emerald','زمردي','Emerald','#047857','#065F46','#6EE7B7','#065F46','#10B981'],['teal','فيروزي','Teal','#0F766E','#115E59','#5EEAD4','#115E59','#14B8A6'],['blue','أزرق','Blue','#1D4ED8','#1E40AF','#93C5FD','#1E40AF','#3B82F6'],['purple','بنفسجي','Purple','#6D28D9','#5B21B6','#C4B5FD','#5B21B6','#8B5CF6'],['rose','وردي','Rose','#BE185D','#9D174D','#F9A8D4','#9D174D','#EC4899'],['maroon','عنابي','Maroon','#881337','#6B0F2B','#FDA4AF','#881337','#BE123C'],['mocha','موكا','Mocha','#6B4F3F','#523B2F','#D6BBA8','#523B2F','#A47E68'],['oud','عود','Oud','#5B3A29','#3F271B','#D9B38C','#4A2F20','#8C5A3C']];
+function accApply(light){const R=document.documentElement.style,a=ACC_P.find(x=>x[0]===S.acc);
+ ['--a1','--grad','--au1','--au2','--tint'].forEach(k=>R.removeProperty(k));document.documentElement.classList.toggle('acc-on',!!a);if(!a)return;
+ R.setProperty('--a1',light?a[6]:a[5]);R.setProperty('--grad','linear-gradient(135deg,'+a[3]+','+a[4]+')');R.setProperty('--au1',a[7]);R.setProperty('--au2',a[3]);R.setProperty('--tint',a[7])}
+function applyTheme(){const t=S.theme||'dark',cream=t==='cream',light=cream||t==='light'||(t==='auto'&&matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.toggle('light',light);document.documentElement.classList.toggle('cream',cream);creamCss(cream,light&&!cream);{const st=S.style||'glass',gl=st!=='classic';document.documentElement.classList.toggle('glass',gl);document.documentElement.classList.toggle('g-clear',st==='clear');document.documentElement.classList.toggle('g-tint',st==='tint');try{accApply(light)}catch(e){}}
+ let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}const _gs=(S.style||'glass')!=='classic';m.content=cream?(_gs?'#F3EADA':'#F6EFE2'):light?(_gs?'#EEF0FA':'#F4F5FA'):(_gs?'#070914':'#0A0D17');
  document.body.style.zoom=S.fs||1}
 function drawAppearance(){const mk=(id,opts,cur,fn)=>{const c=document.getElementById(id);if(!c)return;c.innerHTML=opts.map(([v,n])=>`<button class="${cur===v?'on':''}" data-v="${v}">${T(n)}</button>`).join('');c.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(b.dataset.v))};
  mk('thChips',[['dark','Dark'],['light','Light'],['cream','Cream'],['auto','Auto']],S.theme||'dark',v=>{S.theme=v;save();applyTheme();drawAppearance()});
- mk('stChips',[['glass','Glass'],['classic','Classic']],S.style||'glass',v=>{S.style=v;save();applyTheme();drawAppearance()});
+ mk('stChips',[['glass',dzL('زجاج مثلّج','Frosted glass')],['clear',dzL('زجاج شفاف','Clear glass')],['tint',dzL('زجاج ملوّن','Tinted glass')],['classic',dzL('عادي','Solid')]],S.style||'glass',v=>{S.style=v;save();applyTheme();drawAppearance()});
+ {const c=document.getElementById('accChips');if(c){const cur=S.acc||'';c.innerHTML=`<button class="acc ${!cur?'on':''}" onclick="S.acc='';save();applyTheme();drawAppearance()" aria-label="${dzL('لون الثيم','Theme color')}"><i style="background:conic-gradient(#8D72FF,#22D3EE,#FBBF24,#8D72FF)"></i><small>${dzL('الأصلي','Default')}</small></button>`+ACC_P.map(a=>`<button class="acc ${cur===a[0]?'on':''}" onclick="S.acc='${a[0]}';save();applyTheme();drawAppearance()" aria-label="${dzL(a[1],a[2])}"><i style="background:linear-gradient(135deg,${a[3]},${a[4]})"></i><small>${dzL(a[1],a[2])}</small></button>`).join('')}}
  mk('fsChips',[['1','Normal'],['1.12','Large'],['1.25','Extra large']],String(S.fs||1),v=>{S.fs=+v;save();applyTheme();drawAppearance()});
  mk('lgChips',[['en','English'],['ar','العربية']],S.lang||'en',v=>{if((S.lang||'en')===v)return;S.lang=v;save();location.reload()})}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(S.theme==='auto')applyTheme()})}catch(e){}
@@ -5484,7 +5502,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=169;
+const APP_VERSION=170;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
