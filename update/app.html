@@ -1361,6 +1361,15 @@ html[dir=rtl] .td-hb svg{transform:scaleX(-1)}html[dir=rtl] .td-hb[aria-expanded
 .g-rb .bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--s2);color:var(--mu)}
 .g-rb button.got{color:var(--tx)}.g-rb button.got .bi{background:var(--grad);color:white}
 .g-rb b{font-size:12px;font-weight:700;text-align:center;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+/* v163 family today */
+.ft-card h3{margin-bottom:4px}
+.ft-r{display:flex;align-items:center;gap:12px;min-height:58px;border-top:1px solid var(--bd)}.ft-card h3+.ft-r{border-top:0}
+.ft-r .av{width:40px;height:40px;flex:none}
+.ft-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.ft-b b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ft-b b small{font-size:11px;color:var(--mu);font-weight:500}
+.ft-dots{display:flex;gap:5px}.ft-dots i{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--bd2,var(--bd));box-sizing:border-box}.ft-dots i.on{background:#047857;border-color:#047857}
+.ft-n{font-size:12px;color:var(--mu)}
+.ft-s{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;font-weight:700}.ft-s small{font-size:11px;color:var(--mu);font-weight:500}
+.ft-sh{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;text-align:start;line-height:1.5}
 </style>
 </head>
 <body>
@@ -3995,7 +4004,16 @@ function gameDaily(){const G=gm(),y=new Date();y.setDate(y.getDate()-1);const yk
  // league week rollover: remember last week's result
  const ws=gWeekStart();if(G.league.ws&&G.league.ws!==ws){G.league.last={ws:G.league.ws,xp:gWeekXP(G.league.ws),rank:G.league.rank||1,of:G.league.of||1};G.league.ws=ws;save();const L2=G.league.last;if(L2.of>1)setTimeout(()=>{celebrate(L2.rank===1?'trophy':'star',GL('نتيجة الدوري: المركز '+arNum(L2.rank)+' من '+arNum(L2.of),'League result: #'+L2.rank+' of '+L2.of),GL(arNum(L2.xp)+' نقطة الأسبوع اللي فات. أسبوع جديد بدأ!',L2.xp+' points last week. A new week has started!'));if(L2.rank===1)burst(150)},2000)}else if(!G.league.ws){G.league.ws=ws;save()}}
 // ---- family league: publish my weekly XP inside the encrypted member profile
-let _lgT=0;async function publishLeague(force){if(!S.famId||typeof FKEY==='undefined'||!FKEY||!FB.ok)return;if(!force&&Date.now()-_lgT<90000)return;_lgT=Date.now();try{const me=await myEcdh();const t=titleOf();await famRef().collection('members').doc(FB.uid).set({e:await seal({name:S.name,color:S.color,pub:me.pub,wk:{ws:gWeekStart(),xp:gWeekXP()},lv:level(),title:t.adv,dz:{d:today(),s:dzScore(),p:((S.plan||{})[today()]||{top:[]}).top.filter(x=>x.done).length},ship:(S.pirate||{}).ship||0})},{merge:true})}catch(e){}}
+let _lgT=0;async function publishLeague(force){if(!S.famId||typeof FKEY==='undefined'||!FKEY||!FB.ok)return;if(!force&&Date.now()-_lgT<90000)return;_lgT=Date.now();try{const me=await myEcdh();const t=titleOf();await famRef().collection('members').doc(FB.uid).set({e:await seal(famMePayload(me))},{merge:true})}catch(e){}}
+// v163 FAMILY TODAY: each member's prayers and steps today (shared inside the encrypted member doc; S.famShareDay=false stops it)
+function famDayMine(){const r=dayRec(),l=sorted(),pr=l.filter(t=>t.prayer);return{d:today(),pr:pr.filter(t=>r.done.includes(t.id)).length,pt:pr.length,s:l.filter(t=>r.done.includes(t.id)).length,t:l.length}}
+function famMePayload(me){const t=titleOf(),o={name:S.name,color:S.color,photo:S.photo||'',pub:me.pub,wk:{ws:gWeekStart(),xp:gWeekXP()},lv:level(),title:t.adv,dz:{d:today(),s:dzScore(),p:((S.plan||{})[today()]||{top:[]}).top.filter(x=>x.done).length},ship:(S.pirate||{}).ship||0};if(S.famShareDay!==false)o.day=famDayMine();return o}
+function famDots(n,t){let h='';for(let i=0;i<(t||5);i++)h+=`<i class="${i<n?'on':''}"></i>`;return `<span class="ft-dots" aria-label="${n}/${t||5}">${h}</span>`}
+function famTodayHtml(){const ar=S.lang==='ar',sh=S.famShareDay!==false,mine=famDayMine();
+ const rows=FAM.members.map(m=>{const me=m.id===FB.uid,d=me?(sh?mine:null):(m.day&&m.day.d===today()?m.day:null);
+  return `<div class="ft-r">${av(me?{...m,name:S.name,color:S.color,photo:S.photo}:m)}<div class="ft-b"><b>${esc(me?(S.name||GL('إنت','You')):String(nameOf(m.id,m.name)).split(' ')[0])}${me?` <small>(${GL('إنت','you')})</small>`:''}</b>${d?famDots(d.pr,d.pt):`<small class="ft-n">${me?GL('مش بتشارك','Not sharing'):GL('لسه مافيش النهارده','Nothing yet today')}</small>`}</div>${d?`<span class="ft-s">${ar?d.s+' من '+d.t:d.s+' of '+d.t}<small>${GL('خطوات','steps')}</small></span>`:''}</div>`}).join('');
+ return `<div class="card ft-card"><h3><span class="ico c-teal">${ic('sun',18)}</span><span class="sp">${GL('العيلة النهارده','Family today')}</span></h3>${rows}<button class="link ft-sh" onclick="famShareToggle()">${ic(sh?'lock':'users',13)}${sh?GL('بتشارك صلواتك وخطواتك مع العيلة. إيقاف','You share your prayers and steps with the family. Stop'):GL('مش بتشارك صلواتك وخطواتك. شارك','You are not sharing your prayers and steps. Share')}</button></div>`}
+function famShareToggle(){const on=S.famShareDay!==false;if(on){askConfirm(GL('توقف المشاركة؟ العيلة مش هتشوف صلواتك وخطواتك. تقدر ترجّعها في أي وقت.','Stop sharing? Your family will not see your prayers and steps. You can turn it back on any time.'),GL('إيقاف','Stop'),()=>{S.famShareDay=false;save();renderFamily();publishLeague(true)})}else{S.famShareDay=true;save();renderFamily();publishLeague(true)}}
 function leagueRows(){const ws=gWeekStart(),me={id:'me',name:S.name||GL('انت','You'),noName:!S.name,xp:gWeekXP(),lv:level(),me:true,color:S.color,dz:{s:dzScore()}};const rows=[me];
  ((typeof FAM!=='undefined'&&FAM.members)||[]).forEach(m=>{if(m.id===FB.uid)return;rows.push({id:m.id,name:nameOf(m.id,m.name),xp:m.wk&&m.wk.ws===ws?m.wk.xp:0,lv:m.lv||1,color:m.color,ship:m.ship||0,dz:m.dz&&m.dz.d===today()?m.dz:null})});
  rows.sort((a,b)=>b.xp-a.xp);const G=gm();G.league.rank=rows.findIndex(r=>r.me)+1;G.league.of=rows.length;return rows}
@@ -5146,7 +5164,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=162;
+const APP_VERSION=163;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -5466,7 +5484,7 @@ async function keyFor(cid){if(cid==='group')return FKEY;if(dmKeys.has(cid))retur
  const me=await myEcdh();const priv=await crypto.subtle.importKey('jwk',me.priv,{name:'ECDH',namedCurve:'P-256'},false,['deriveKey']);const pub=await crypto.subtle.importKey('jwk',o.pub,{name:'ECDH',namedCurve:'P-256'},false,[]);
  const k=await crypto.subtle.deriveKey({name:'ECDH',public:pub},priv,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);dmKeys.set(cid,k);return k}
 async function sealK(key,obj){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc8.encode(JSON.stringify(obj)));const out=new Uint8Array(12+ct.byteLength);out.set(iv);out.set(new Uint8Array(ct),12);return b64(out)}
-async function publishMe(){if(!S.famId)return;const me=await myEcdh();await famRef().collection('members').doc(FB.uid).set({e:await seal({name:S.name,color:S.color,photo:S.photo||'',pub:me.pub})},{merge:true}).catch(()=>{})}
+async function publishMe(){if(!S.famId)return;const me=await myEcdh();await famRef().collection('members').doc(FB.uid).set({e:await seal(famMePayload(me))},{merge:true}).catch(()=>{})}
 function syncChatSubs(){if(!S.famId)return;const want=['group',...FAM.members.filter(m=>m.id!==FB.uid).map(m=>chatIdWith(m.id))];
  Object.keys(CHATS).forEach(c=>{if(!want.includes(c)){CHATS[c].unsub.forEach(u=>u());delete CHATS[c]}});
  want.forEach(cid=>{if(CHATS[cid])return;const ref=famRef().collection('chats').doc(cid);const C=CHATS[cid]={msgs:[],reads:{},unsub:[],loaded:false};
@@ -5570,7 +5588,7 @@ function renderFamily(){
    ${isSent?`<div style="display:flex;gap:8px;margin-top:8px">${t.status==='open'?`<button class="btn ghost" style="padding:7px 10px;font-size:12px" onclick="tellWhatsApp('${t.id}')">Remind on WhatsApp</button>`:''}<button class="btn ghost" style="padding:7px 10px;font-size:12px" onclick="delFamTask('${t.id}')">${ic('trash',13)}Delete</button></div>`:''}</div>
    ${!isSent?`<button class="check" style="${t.status==='done'?'background:var(--ok);border-color:var(--ok)':'border-color:var(--a1)'}" onclick="setFamTask('${t.id}',${t.status!=='done'})">${t.status==='done'?ic('check',18,'',3):''}</button>`:''}</div>`};
  if(FAM.family&&FAM.family.name){const cf=(S.fams||[]).find(f=>f.id===S.famId);if(cf&&cf.name!==FAM.family.name){cf.name=FAM.family.name;save()}}
- el.innerHTML=famSwitcherHtml()+deedHtml+`<div class="card"><h3><span class="ico c-pink">${ic('heart',18)}</span><span class="sp">${esc(FAM.family?FAM.family.name:'Family')}${FAM.meta.locked?` <span class="frole lk">${ic('lock',11)}${dzL('مقفولة','Locked')}</span>`:''}</span>${famIsAdmin()?`<button class="iconbtn" onclick="famAdminMenu()" aria-label="Manage">${ic('crown',16)}</button>`:''}<button class="iconbtn" onclick="showFamQR()" aria-label="Show QR">${ic('qr',16)}</button><button class="iconbtn" onclick="copyCode()">${ic('clipboard',16)}</button></h3>
+ el.innerHTML=famSwitcherHtml()+famTodayHtml()+deedHtml+`<div class="card"><h3><span class="ico c-pink">${ic('heart',18)}</span><span class="sp">${esc(FAM.family?FAM.family.name:'Family')}${FAM.meta.locked?` <span class="frole lk">${ic('lock',11)}${dzL('مقفولة','Locked')}</span>`:''}</span>${famIsAdmin()?`<button class="iconbtn" onclick="famAdminMenu()" aria-label="Manage">${ic('crown',16)}</button>`:''}<button class="iconbtn" onclick="showFamQR()" aria-label="Show QR">${ic('qr',16)}</button><button class="iconbtn" onclick="copyCode()">${ic('clipboard',16)}</button></h3>
    <div style="margin:10px 0 14px"><span style="font-size:12px;color:var(--mu)">Family code · keep it private</span><div class="code" style="font-size:19px" onclick="showFamQR()">${S.famCode} <span style="vertical-align:middle;opacity:.7">${ic('qr',16)}</span></div><div class="meta" style="margin-top:4px;flex-wrap:nowrap;align-items:flex-start">${ic('lock',12)}<span>End-to-end encrypted: only your family can read tasks and messages</span></div></div>
    <div class="members">${FAM.members.map(m=>`<div class="m" onclick="${m.id===FB.uid?'':`openMember('${m.id}')`}">${av(m)}${esc(m.id===FB.uid?'You':String(nameOf(m.id)).split(' ')[0])}${famRoleTag(m.id)}</div>`).join('')}
    <div class="m" onclick="shareInvite()"><span class="av" style="background:var(--s2);color:var(--mu)">${ic('plus',18)}</span>Invite</div></div></div>

@@ -1,7 +1,7 @@
 {
- "v": 162,
- "note": "Awards: tap your level card to see all your titles as a road, with how many points until the next one. Your latest badges now show right under today's quests.",
- "note_ar": "الجوائز: اضغط على كارت المستوى تشوف كل ألقابك على طريق، وفاضلك كام نقطة للقب الجاي. وآخر أوسمتك بقت باينة تحت مهام النهارده على طول.",
+ "v": 163,
+ "note": "Family: a new \"Family today\" card shows each member's prayers and steps done today. It stays encrypted inside your family, and you can stop sharing yours from the card. Also fixed your profile photo disappearing for the family after the weekly league updated.",
+ "note_ar": "العيلة: كارت جديد «العيلة النهارده» بيوري صلوات وخطوات كل فرد النهارده. البيانات مشفّرة جوه العيلة بس، وتقدر توقف مشاركة بتاعتك من الكارت. واتصلّحت مشكلة إن صورتك كانت بتختفي عند العيلة بعد تحديث الدوري.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
