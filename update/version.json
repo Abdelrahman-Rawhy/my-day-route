@@ -1,7 +1,7 @@
 {
- "v": 174,
- "note": "New prayer status «At the mosque» (+8 points), separate from jama'ah. Cleaner status icons. The prayer notification now shows when the adhan was and how long you have, with buttons At the mosque / Jama'ah / On time. New Worship reminders in Settings: tahajjud (last third of the night), Duha, morning and evening adhkar, Friday and the hour of dua, Al-Kahf, fasting. Fixed: fasting reminders could get dropped; Ramadan now has suhoor reminders too.",
- "note_ar": "حالة صلاة جديدة «في المسجد» (+8 نقاط) غير الجماعة، وأيقونات أوضح للحالات. إشعار الصلاة بقى يقولك الأذان كان إمتى والوقت لحد إمتى، وزراير: في المسجد، جماعة، في وقتها. وفي الإعدادات «تذكيرات العبادة»: قيام الليل (الثلث الأخير)، الضحى، أذكار الصباح والمساء، الجمعة وساعة الإجابة، الكهف، والصيام. واتصلّح: تذكير صيام السنة كان ممكن مايوصلش، ورمضان بقى له تذكير سحور.",
+ "v": 175,
+ "note": "On Today, the Gregorian date and the Hijri date now each have their own line.",
+ "note_ar": "في الرئيسية، التاريخ الميلادي والهجري بقى كل واحد في سطر لوحده.",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",

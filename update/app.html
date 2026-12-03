@@ -653,7 +653,7 @@ button:active,.btn:active,.chip:active{transform:scale(.96)}
 
 
 .jideas{width:100%;margin-bottom:16px;justify-content:center}
-.top{gap:12px}.top .greet{min-width:0;flex:1}.top .hdr-btns{flex:none;display:flex}
+.top{gap:12px}.top .greet{min-width:0;flex:1}#dateTxt span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.55}#dateTxt .dt-h{opacity:.85}.top .hdr-btns{flex:none;display:flex}
 .ftabs{display:grid!important;grid-template-columns:repeat(3,1fr);overflow:visible!important}.ftabs button{width:100%;justify-content:center;text-align:center}
 /* ===== v42 comfort layout: more space, bigger clearer buttons ===== */
 body{padding-left:20px;padding-right:20px;line-height:1.5}
@@ -2985,7 +2985,7 @@ function render(){try{slPaint()}catch(e){}
  const pct=list.length?Math.round(done/list.length*100):0;
  const h=new Date().getHours();
  {const g=T(h<5?'Blessed night':h<12?'Good morning':h<17?'Good afternoon':'Good evening');document.getElementById('hello').textContent=g+(S.name?(S.lang==='ar'?' يا '+S.name:', '+S.name):'');const na=document.getElementById('nameAsk');if(na){na.style.display=S.name?'none':'';na.textContent=S.lang==='ar'?'+ اكتب اسمك':'+ Add your name'}}
- document.getElementById('dateTxt').textContent=new Date().toLocaleDateString(LOC(),{weekday:'long',month:'long',day:'numeric'})+(hijriTxt()?' · '+hijriTxt():'');
+ {const h=hijriTxt();document.getElementById('dateTxt').innerHTML='<span class="dt-g">'+esc(new Date().toLocaleDateString(LOC(),{weekday:'long',month:'long',day:'numeric'}))+'</span>'+(h?'<span class="dt-h">'+esc(h)+'</span>':'')}
  const pill=ic('star',16)+'<span>'+S.points+'</span>';
  document.getElementById('ptsPill').innerHTML=pill;document.querySelectorAll('.ptsPill2').forEach(e=>e.innerHTML=pill);
  document.getElementById('ringArc').style.strokeDashoffset=238.8*(1-pct/100);
@@ -5686,7 +5686,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=174;
+const APP_VERSION=175;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
