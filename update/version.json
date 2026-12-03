@@ -2,9 +2,9 @@
  "v": 181,
  "note": "Home screen widgets: digits are Western like the app, clock widgets show the date in Arabic, Faith and Habits widgets have drawn progress rings, you can count tasbih right from the Faith widget (tap ＋), the verse widget fades to a dhikr of the day, and the route widget shows the next prayer after you finish. Needs the new app update (it installs by itself).",
  "note_ar": "الويدجت: الأرقام بقت إنجليزي زي التطبيق، ويدجت الساعة بتكتب التاريخ بالعربي، ويدجت الإيمانيات والعادات فيها دواير تقدّم مرسومة، تقدر تسبّح من ويدجت الإيمانيات على طول (اضغط ＋)، ويدجت آية اليوم بيتبدّل بهدوء مع ذكر اليوم، وويدجت المسار بيوريك الصلاة الجاية بعد ما تخلص. محتاج تحديث التطبيق الجديد (بيتثبت لوحده).",
- "apk": 216,
- "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
- "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",
+ "apk": 228,
+ "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
+ "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
  "desk": 4,
  "desk_note": "TickTick-style widgets: pin them to the desktop, pick a list, add tasks from the widget, and a prayer countdown on the taskbar.",
  "desk_note_ar": "ويدجت زي TickTick: تتثبّت على سطح المكتب، تختار القائمة، تضيف مهام منها، وعدّاد الصلاة على شريط المهام."
