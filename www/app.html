@@ -828,11 +828,11 @@ html.light .mx-r{background:rgba(0,0,0,.035)}
 /* professional switches */
 input.sw{appearance:none;-webkit-appearance:none;flex:none;width:54px;height:32px;margin:0;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.12);position:relative;cursor:pointer;transition:background .25s,border-color .25s}
 input.sw::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:inset-inline-start .25s cubic-bezier(.3,1.3,.5,1),transform .25s}
-input.sw:checked{background:linear-gradient(135deg,#7C5CFF,#22D3EE);border-color:transparent}input.sw:checked::after{inset-inline-start:25px}
-input.sw:active::after{transform:scale(.9)}html.light input.sw{background:rgba(0,0,0,.14)}html.light input.sw:checked{background:linear-gradient(135deg,#7C5CFF,#22D3EE)}
+input.sw:checked{background:var(--swon,linear-gradient(135deg,#7C5CFF,#22D3EE));border-color:transparent}input.sw:checked::after{inset-inline-start:25px}
+input.sw:active::after{transform:scale(.9)}html.light input.sw{background:rgba(0,0,0,.14)}html.light input.sw:checked{background:var(--swon,linear-gradient(135deg,#7C5CFF,#22D3EE))}
 button.swb{font-size:0!important;width:54px!important;min-width:54px;height:32px!important;min-height:32px!important;padding:0!important;border-radius:99px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.12)!important;position:relative;box-shadow:none!important;flex:none;transition:background .25s}
 button.swb::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:inset-inline-start .25s cubic-bezier(.3,1.3,.5,1)}
-button.swb.on{background:linear-gradient(135deg,#7C5CFF,#22D3EE)!important;border-color:transparent!important}button.swb.on::after{inset-inline-start:25px}html.light button.swb{background:rgba(0,0,0,.14)!important}
+button.swb.on{background:var(--swon,linear-gradient(135deg,#7C5CFF,#22D3EE))!important;border-color:transparent!important}button.swb.on::after{inset-inline-start:25px}html.light button.swb:not(.on){background:rgba(0,0,0,.14)!important}
 .wg-y input[type=checkbox]{appearance:none;-webkit-appearance:none;width:46px!important;height:28px!important;border-radius:99px;background:rgba(255,255,255,.16);position:relative;transition:background .25s;flex:none}
 .wg-y input[type=checkbox]::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .25s}
 .wg-y input[type=checkbox]:checked{background:linear-gradient(135deg,#7C5CFF,#22D3EE)}.wg-y input[type=checkbox]:checked::after{inset-inline-start:21px}
@@ -1560,6 +1560,9 @@ html.black .btn{border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 
 html.black:not(.acc-on) :is(.t-undo,.pf-cam){color:#000}html.black:not(.acc-on) .jt-moods button:active{color:#000}
 html.black:not(.acc-on) .nav button.on{background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
 html.black:not(.acc-on) .g-lv{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(232,199,122,.07));border-color:rgba(232,199,122,.35)}
+html.acc-on{--swon:var(--grad)}
+html.black:not(.acc-on){--swon:linear-gradient(135deg,#F4F4F5,#A1A1AA)}
+html.black:not(.acc-on) button.swb.on::after,html.black:not(.acc-on) input.sw:checked::after{background:#0A0A0A;box-shadow:0 2px 6px rgba(0,0,0,.5)}
 html.black .celebrate{background:rgba(0,0,0,.85)}
 html.black .qreader.qdark{background:#000!important}
 </style>
@@ -5698,7 +5701,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=177;
+const APP_VERSION=178;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

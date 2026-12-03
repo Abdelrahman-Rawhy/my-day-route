@@ -1,7 +1,7 @@
 {
- "v": 177,
- "note": "The Hijri date is now automatic: it follows the official announcement for your country every month (Egypt: Dar al-Ifta). Ramadan, Eid, the White Days and fasting reminders adjust with it on their own. You can still switch to manual ±1 in Settings.",
- "note_ar": "التاريخ الهجري بقى تلقائي: بيمشي على الإعلان الرسمي لبلدك كل شهر (مصر: دار الإفتاء)، ورمضان والعيد والأيام البيض وتذكيرات الصيام بتتظبط معاه لوحدها. ولسه تقدر تخليه يدوي بـ ±1 من الإعدادات.",
+ "v": 178,
+ "note": "On/off switches now match your theme and color: silver in Black, brown in Cream, and your picked color when you choose one. Fixed: in Light and Cream, switches that were on looked off.",
+ "note_ar": "زراير التشغيل والإيقاف بقت ماشية مع الثيم واللون: فضي في الأسود، بني في الكريمي، ولونك لو اخترت لون. واتصلّح: في الفاتح والكريمي الزرار المشغّل كان شكله مقفول.",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",
