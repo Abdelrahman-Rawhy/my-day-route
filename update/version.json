@@ -1,7 +1,7 @@
 {
- "v": 181,
- "note": "Home screen widgets: digits are Western like the app, clock widgets show the date in Arabic, Faith and Habits widgets have drawn progress rings, you can count tasbih right from the Faith widget (tap ＋), the verse widget fades to a dhikr of the day, and the route widget shows the next prayer after you finish. Needs the new app update (it installs by itself).",
- "note_ar": "الويدجت: الأرقام بقت إنجليزي زي التطبيق، ويدجت الساعة بتكتب التاريخ بالعربي، ويدجت الإيمانيات والعادات فيها دواير تقدّم مرسومة، تقدر تسبّح من ويدجت الإيمانيات على طول (اضغط ＋)، ويدجت آية اليوم بيتبدّل بهدوء مع ذكر اليوم، وويدجت المسار بيوريك الصلاة الجاية بعد ما تخلص. محتاج تحديث التطبيق الجديد (بيتثبت لوحده).",
+ "v": 182,
+ "note": "Black theme: cards are solid now, so the colored glow stays behind them instead of shining through, and it's a soft neon glow again (it was a hard-edged circle).",
+ "note_ar": "الثيم الأسود: الكروت بقت مصمتة، فالإضاءة الملوّنة بقت ورا الكروت بدل ما تبان من خلالها، ورجعت إضاءة نيون ناعمة (كانت دايرة بحواف حادة).",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
