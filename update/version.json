@@ -1,7 +1,7 @@
 {
- "v": 179,
- "note": "Black theme polish: the update card, the About card, selected tabs and chips, progress bars and switches now match the black glass look (or your picked color). The phone version shows correctly (1.217).",
- "note_ar": "تظبيطات للثيم الأسود: كارت التحديث وكارت «حول التطبيق» والتابات والاختيارات المحددة وشرايط التقدم والزراير بقت ماشية مع شكل الزجاج الأسود (أو لونك لو اخترت لون). ورقم نسخة الموبايل بقى بيظهر صح (1.217).",
+ "v": 180,
+ "note": "Simple mode (on by default): Today shows only the prayers, what's next, your top 3 and today's tasks. Four tabs: Today, Faith, Tasks and «Me», where you'll find Awards, Prizes, Family, Journal, My life and Settings. Gym, Money and Learning are off until you turn them on. Nothing is deleted; full mode is one switch in Settings. The family league is clearer (this week's points only, restarts every Saturday, how far you are from the next person), and «How points work» explains the one kind of points: earn, spend on prizes, level up.",
+ "note_ar": "الشكل البسيط (شغّال تلقائي): الرئيسية فيها الصلوات، الجاي، أهم 3، ومهام النهارده بس. 4 تابات: اليوم، الإيمانيات، المهام، و«أنا» وفيها الجوايز والمكافآت والعيلة واليوميات وحياتي والإعدادات. الجيم والفلوس والتعلم مقفولين لحد ما تشغّلهم. مفيش حاجة اتمسحت، والشكل الكامل بزرار في الإعدادات. ودوري العيلة بقى أوضح (نقط الأسبوع ده بس، بيبدأ من الصفر كل سبت، وفاضلك كام وتسبق اللي قدامك)، و«إزاي النقط بتشتغل» بيشرح إن فيه نوع واحد: تكسب، تصرف على المكافآت، وتعلى في المستوى.",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",
