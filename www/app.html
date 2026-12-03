@@ -1269,6 +1269,54 @@ body.kb .fab{opacity:1!important;pointer-events:auto!important;transform:none!im
 button,a,.step,.fsel,.card[onclick]{cursor:pointer}
 }
 .dk-keys{display:none}
+/* v158 day view: Today around the 5 prayers */
+#dayPr{display:none;margin:2px 0 14px}
+body.tday #dayPr{display:block}
+body.tday #v-today .hero,body.tday #cds{display:none!important}
+.dv-pr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.dv-t.card{margin:0;padding:10px 2px 9px;border-radius:16px;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;color:var(--tx);min-height:86px;min-width:0}
+.dv-t b{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.5}
+.dv-t small{font-size:11px;color:var(--mu);font-weight:600;white-space:nowrap}
+.dv-dot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--bd2,var(--bd));box-sizing:border-box}
+.dv-t.ok .dv-dot{background:#047857;border-color:#047857;color:white}
+.dv-t.miss .dv-dot{border:2px dashed #C2410C}
+.dv-t.cur.card{background:var(--grad)!important;border-color:transparent!important;color:white;box-shadow:0 8px 20px -10px rgba(0,0,0,.5)}
+.dv-t.cur small,.dv-t.cur b{color:white}
+.dv-t.cur .dv-dot{border:2px dashed white}
+.dv-st{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dv-st span{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--s2);border:1px solid var(--bd);color:var(--tx);min-height:28px;box-sizing:border-box}
+.dv-cur.card{border:2px solid var(--a1);padding:16px;margin-bottom:10px}
+.dv-ch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dv-ch small{display:block;font-size:12px;color:var(--mu);font-weight:600}
+.dv-ch h3{margin:0;font-size:18px;font-weight:800;line-height:1.5}
+.dv-pill{flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--tx);background:var(--s2);border:1px solid var(--bd);padding:6px 12px;border-radius:99px;white-space:nowrap}
+.dv-bar{height:8px;border-radius:4px;background:var(--s2);overflow:hidden;margin:12px 0 6px}
+.dv-bar i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .4s}
+.dv-dl{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;border:0;background:transparent;padding:0;color:var(--mu);font:inherit;font-size:13px;text-align:start}
+.dv-dl .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv-dl .ok{color:#047857;display:inline-flex}
+.dv-s{display:flex;align-items:center;gap:12px;width:100%;min-height:50px;border:0;background:transparent;padding:4px 0;color:var(--tx);font:inherit;text-align:start;border-radius:12px}
+.dv-s+.dv-s{border-top:1px solid var(--bd)}
+.dv-cb{width:24px;height:24px;border-radius:8px;border:2px solid var(--a1);display:grid;place-items:center;flex-shrink:0;box-sizing:border-box;color:white}
+.dv-s.done .dv-cb{background:var(--a1)}
+.dv-s .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.dv-s .tx b{font-size:15px;font-weight:600;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dv-s.done .tx b{text-decoration:line-through;color:var(--mu);font-weight:500}
+.dv-s .tx span{font-size:12px;color:var(--mu)}
+.dv-s.late .tx span{color:#C2410C;font-weight:600}
+.dv-s.nx .dv-cb{box-shadow:0 0 0 4px var(--s2)}
+.dv-add{width:100%;min-height:44px;margin-top:8px;border-radius:14px;border:1.5px dashed var(--bd2,var(--bd));background:transparent;color:var(--a1);font:inherit;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px}
+.dv-emp{font-size:13px;color:var(--mu);padding:10px 0 2px}
+.dv-seg.card{margin:0 0 6px;padding:0;border-radius:16px;overflow:hidden}
+.dv-sh{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;border:0;background:transparent;color:var(--tx);font:inherit;text-align:start}
+.dv-sh b{font-size:15px;font-weight:700;white-space:nowrap}
+.dv-sh .sm{flex:1;min-width:0;font-size:13px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:end}
+.dv-sh .cv{display:inline-flex;color:var(--mu);transition:transform .2s}
+.dv-seg.open .dv-sh .cv{transform:rotate(90deg)}
+html[dir=rtl] .dv-sh .cv{transform:scaleX(-1)}
+html[dir=rtl] .dv-seg.open .dv-sh .cv{transform:rotate(90deg)}
+.dv-sb{padding:0 16px 12px}
+.dv-gl{font-size:12px;color:var(--mu);font-weight:700;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -1288,6 +1336,7 @@ button,a,.step,.fsel,.card[onclick]{cursor:pointer}
     </div>
     <div style="min-width:0;flex:1"><h2 id="heroTitle"></h2><p id="heroSub"></p><div class="hstats" id="stats"></div></div>
   </div>
+  <div id="dayPr"></div>
   <div id="slSlot"></div>
   <div id="pcSlot"></div>
   <div id="rescue"></div>
@@ -1296,7 +1345,7 @@ button,a,.step,.fsel,.card[onclick]{cursor:pointer}
   <div class="cds" id="cds"></div>
   <div id="obCk"></div>
   <div id="dzPlan"></div>
-  <div class="sec"><h3 id="routeH"></h3><span style="display:flex;gap:12px"><button class="link" onclick="setRouteView(S.routeView==='list'?'path':'list')" id="rvLink"></button><button class="link" onclick="openQuick()" id="qaLink"></button><button class="link" onclick="openEdit()" id="editLink"></button></span></div>
+  <div class="sec"><h3 id="routeH"></h3><span style="display:flex;gap:12px"><button class="link" onclick="rvMenu()" id="rvLink"></button><button class="link" onclick="openQuick()" id="qaLink"></button><button class="link" onclick="openEdit()" id="editLink"></button></span></div>
   <div id="route"></div>
   <div id="skipped"></div>
   <div id="tdToday"></div>
@@ -2602,13 +2651,14 @@ function render(){try{slPaint()}catch(e){}
  const now=new Date().toTimeString().slice(0,5);
  document.getElementById('routeH').innerHTML=ic('map',20)+(isFri()?"Friday route":"Today's route");
  document.getElementById('editLink').innerHTML=ic('pen',15)+'Edit';document.getElementById('qaLink').innerHTML=ic('plus',15)+'Add';
- document.getElementById('route').innerHTML=S.routeView!=='list'?routePathHtml(list,rec,next,now):(list.map((t,i)=>{
+ if(!S.dvMig){S.dvMig=1;S.routeView='day';setTimeout(save,0)}try{dvPaint(list,rec)}catch(e){}
+ document.getElementById('route').innerHTML=S.routeView==='day'?dvRouteHtml(list,rec):S.routeView!=='list'?routePathHtml(list,rec,next,now):(list.map((t,i)=>{
   const d=rec.done.includes(t.id),nx=next&&next.id===t.id,late=!d&&effTime(t)<now&&!nx,moved=rec.resched&&rec.resched[t.id],k=taskIcon(t);
   return `<div class="step ${d?'done':''} ${nx?'next':''}" data-id="${t.id}" style="animation-delay:${firstPaint?i*40:0}ms">
    <div class="node ${col(k)}" onclick="openStep('${t.id}')">${ic(d?'check':k,24,firstPaint||t.id===justDone?'draw':'')}<span class="num">${i+1}</span></div>
    <div class="body" onclick="toggle('${t.id}')"><div class="info"><b>${esc(tName(t))}</b>
    <div class="meta">${ic('clock',12)}${moved?`<s style="opacity:.6">${fmt(t.time)}</s> → `:''}${fmt(effTime(t))} · +${t.pts} pts ${t.prayer?'<span class="tag auto">AUTO</span>':''}${t.date?'<span class="tag sub">ONCE</span>':''}${t.days&&t.days.length===1&&t.days[0]===5?'<span class="tag fri">FRIDAY</span>':''}${t.subs&&t.subs.length?`<span class="tag sub">☑ ${subDone(t,rec)}/${t.subs.length}</span>`:''}${t.note?'<span class="tag sub">📝</span>':''}${t.links&&t.links.length?'<span class="tag sub">🔗 '+t.links.length+'</span>':''}${moved?'<span class="tag auto">MOVED TODAY</span>':''}${nx?(effTime(t)<=now?'<span class="tag">NOW</span>':'<span class="tag">NEXT</span>'):''}${late?'<span class="tag late">MISSED</span>':''}</div>${t.prayer&&d?pqRow(t,rec):''}</div>
-   <span class="check">${d?ic('check',18,t.id===justDone?'draw':'',3):''}</span></div></div>`}).join('')||'<div class="empty">No steps yet. Tap Edit to add your route.</div>');if(S.routeView!=='list')requestAnimationFrame(drawPathLine);{const rv=document.getElementById('rvLink');if(rv)rv.innerHTML=S.routeView==='list'?ic('map',15)+(S.lang==='ar'?'مسار':'Path'):ic('list',15)+(S.lang==='ar'?'قائمة':'List')}
+   <span class="check">${d?ic('check',18,t.id===justDone?'draw':'',3):''}</span></div></div>`}).join('')||'<div class="empty">No steps yet. Tap Edit to add your route.</div>');if(S.routeView!=='list'&&S.routeView!=='day')requestAnimationFrame(drawPathLine);{const rv=document.getElementById('rvLink');if(rv)rv.innerHTML=rvLabel()}
  const q=QUOTES[(new Date().getDate()+new Date().getMonth()*31)%QUOTES.length];
  document.getElementById('quote').innerHTML=(q.ar?`<div class="ar">${q.ar}</div>`:'')+(S.lang==='ar'&&q.ar?'':`<div class="en">${S.lang==='ar'?'«'+T(q.en)+'»':'“'+q.en+'”'}</div>`)+`<small>${ic('heart',13)}${T(q.src)} · Today's reminder</small>`;
  renderGuide();{const sk=(rec.skip||[]).filter(id=>S.tasks.some(t=>t.id===id));document.getElementById('skipped').innerHTML=sk.length?`<button class="link" style="margin:6px auto 0;display:flex" onclick="unskip()">${ic('rotate',14)}${sk.length} skipped today · restore</button>`:''}
@@ -3782,6 +3832,53 @@ function pathTap(id){if(window._lpFired)return;const t=S.tasks.find(x=>x.id===id
  <div class="row"><button class="btn ghost" onclick="closeAsk();openStep('${id}')">${ic('clipboard',16)}${ar?'التفاصيل':'Details'}</button><button class="btn" onclick="closeAsk();${t.prayer&&!d?`openOpts('${id}')`:`toggle('${id}')`}">${d?(ar?'رجّعها':'Undo'):t.prayer?(ar?'سجّل الصلاة':'Log prayer'):(ar?'تمّت ✓':'Done ✓')}</button></div>`;
  document.getElementById('askSheet').classList.add('on')}
 function setRouteView(v){S.routeView=v;save();render();setTimeout(drawPathLine,60)}
+// ===== v158 DAY VIEW: Today built around the 5 prayers (S.routeView==='day', default via S.dvMig) =====
+const DV_K=['fajr','dhuhr','asr','maghrib','isha'];
+function dvOn(){return S.routeView==='day'}
+function dvM(x){if(!x)return -1;const[a,b]=String(x).split(':').map(Number);return a*60+b}
+function dvPN(k){const f=isFri()&&k==='dhuhr';return S.lang==='ar'?(f?'الجمعة':{fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'}[k]):(f?"Jumu'ah":PNAMES[k])}
+function dvNowM(){const d=new Date();return d.getHours()*60+d.getMinutes()}
+function dvSegs(list){const P=PT||{},b=DV_K.map(k=>dvM(P[k]));
+ const segs=[{k:'pre',s:0,e:b[0]>=0?b[0]:0,t:[]}].concat(DV_K.map((k,i)=>({k,s:b[i],e:i<4?b[i+1]:1440,t:[]})));
+ list.forEach(t=>{if(t.prayer)return;const m=dvM(effTime(t));let g=segs[0];for(let i=segs.length-1;i>0;i--){if(segs[i].s>=0&&m>=segs[i].s){g=segs[i];break}}g.t.push(t)});
+ return segs}
+function dvCurKey(segs){const n=dvNowM();for(let i=segs.length-1;i>0;i--)if(segs[i].s>=0&&n>=segs[i].s)return segs[i].k;return'pre'}
+function dvSegName(k,cur){const ar=S.lang==='ar';if(k==='pre')return dzL('قبل الفجر','Before Fajr');const i=DV_K.indexOf(k);
+ if(cur&&i<4)return ar?'بين '+dvPN(k)+' و'+dvPN(DV_K[i+1]):'Between '+dvPN(k)+' and '+dvPN(DV_K[i+1]);return ar?'بعد '+dvPN(k):'After '+dvPN(k)}
+function dvLeft(min){const h=Math.floor(min/60),m=min%60;return h+':'+String(m).padStart(2,'0')}
+function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
+ const st=DV_K.map(k=>{const t=list.find(x=>x.prayer===k),d=!!(t&&rec.done.includes(t.id)),w=typeof pcWin==='function'?pcWin(P,k):null;return{k,t,d,at:dvM(P[k]),open:!!(w&&n>=dvM(P[k])&&n<w[1])}});
+ let hi=st.find(x=>x.open&&!x.d&&x.t),hiNow=!!hi;if(!hi)hi=st.find(x=>x.at>n);
+ const tiles=st.map(x=>{const cur=hi&&hi.k===x.k,cls=x.d?'ok':cur?'cur':x.at>=0&&x.at<=n?'miss':'up';
+  const sub=cur?(hiNow?dzL('دلوقتي','Now'):(ar?'بعد ':'in ')+dvLeft(x.at-n)):(P[x.k]?fmt(P[x.k]).replace(/ (ص|م|AM|PM)$/,''):'');
+  const lb=dvPN(x.k)+'، '+(x.d?dzL('اتصلّت','prayed'):sub);
+  return `<button class="card dv-t ${cls}" ${x.t?`onclick="pathTap('${x.t.id}')"`:'disabled'} aria-label="${esc(lb)}"><span class="dv-dot">${x.d?ic('check',15,'',3):''}</span><b>${dvPN(x.k)}</b><small>${sub}</small></button>`}).join('');
+ const done=rec.done.filter(id=>list.some(t=>t.id===id)).length;
+ return `<div class="dv-pr">${tiles}</div><div class="dv-st" onclick="go('awards')"><span>${ic('check',13)}${done}/${list.length}</span><span>${ic('flame',13)}${streak()}</span><span>${ic('trophy',13)}${dzL('مستوى','Lv')} ${level()}</span><span onclick="event.stopPropagation();dzOpen()">${ic('target',13)}${dzL('انضباط','Discipline')} ${dzScore()}</span></div>`}
+function dvRowHtml(t,rec,nowS,nxId){const d=rec.done.includes(t.id),late=!d&&effTime(t)<nowS,ar=S.lang==='ar',sub=t.subs&&t.subs.length?' · ☑ '+subDone(t,rec)+'/'+t.subs.length:'';
+ const meta=(late?dzL('كانت ','Was at '):'')+fmt(effTime(t))+(ar?'، ':' · ')+'+'+t.pts+' '+dzL('نقطة','pts')+sub;
+ return `<button class="dv-s ${d?'done':''} ${late?'late':''} ${t.id===nxId?'nx':''}" data-id="${t.id}" onclick="toggle('${t.id}')"><span class="dv-cb">${d?ic('check',14,t.id===justDone?'draw':'',3):''}</span><span class="tx"><b>${esc(tName(t))}</b><span>${meta}</span></span></button>`}
+function dvRouteHtml(list,rec){const segs=dvSegs(list),ck=dvCurKey(segs),ci=segs.findIndex(s=>s.k===ck),nowS=new Date().toTimeString().slice(0,5),ar=S.lang==='ar',sep=ar?'، ':', ';
+ const X=window._dvX||(window._dvX={}),cur=segs[ci],nx=list.find(t=>!t.prayer&&!rec.done.includes(t.id)&&effTime(t)>=nowS);
+ const add=`<button class="dv-add" onclick="openQuick()">${ic('plus',16)}${dzL('ضيف خطوة','Add a step')}</button>`;
+ let h='';
+ const past=segs.slice(0,ci).filter(s=>s.t.length);
+ if(past.length){const all=past.flatMap(s=>s.t),dn=all.filter(t=>rec.done.includes(t.id)).length,op=!!X.past;
+  h+=`<div class="card dv-seg ${op?'open':''}"><button class="dv-sh" onclick="dvTog('past')" aria-expanded="${op}"><b>${dzL('اللي فات النهارده','Earlier today')}</b><span class="sm">${dn===all.length?dzL('كله خلص ✓','All done ✓'):(ar?dn+' من '+all.length+' خلصوا':dn+' of '+all.length+' done')}</span><span class="cv">${ic('chevron',16)}</span></button>${op?`<div class="dv-sb">${past.map(s=>`<p class="dv-gl">${dvSegName(s.k)}</p>`+s.t.map(t=>dvRowHtml(t,rec,nowS,'')).join('')).join('')}</div>`:''}</div>`}
+ {const T0=cur.t,dn=T0.filter(t=>rec.done.includes(t.id)),un=T0.filter(t=>!rec.done.includes(t.id)),pc=T0.length?Math.round(dn.length/T0.length*100):0,od=!!X.done;
+  h+=`<div class="card dv-cur"><div class="dv-ch"><div><small>${dzL('إنت دلوقتي','You are here')}</small><h3>${dvSegName(ck,1)}</h3></div>${T0.length?`<span class="dv-pill">${ar?dn.length+' من '+T0.length+' خلصوا':dn.length+' of '+T0.length+' done'}</span>`:''}</div>`
+  +(T0.length?`<div class="dv-bar"><i style="width:${pc}%"></i></div>`:'')
+  +(dn.length?`<button class="dv-dl" onclick="dvTog('done')" aria-expanded="${od}"><span class="ok">${ic('check',16,'',3)}</span><span class="tx">${od?dzL('خبّي اللي خلص','Hide finished'):dn.map(t=>esc(tName(t))).join(sep)}</span></button>`+(od?dn.map(t=>dvRowHtml(t,rec,nowS,'')).join(''):''):'')
+  +un.map(t=>dvRowHtml(t,rec,nowS,nx&&nx.id)).join('')
+  +(!T0.length?`<p class="dv-emp">${dzL('مافيش خطوات في الوقت ده.','No steps in this part of the day.')}</p>`:!un.length?`<p class="dv-emp">${dzL('خلّصت كل اللي هنا، برافو.','Everything here is done. Nice.')}</p>`:'')+add+`</div>`}
+ segs.slice(ci+1).forEach(s=>{if(s.k==='pre')return;const op=!!X[s.k],nm=s.t.map(t=>tName(t)),sm=s.t.length?nm.slice(0,2).join(sep)+(nm.length>2?(ar?' و'+(nm.length-2)+' كمان':' +'+(nm.length-2)):''):dzL('فاضي','Empty');
+  h+=`<div class="card dv-seg ${op?'open':''}"><button class="dv-sh" onclick="dvTog('${s.k}')" aria-expanded="${op}"><b>${dvSegName(s.k)}</b><span class="sm">${esc(sm)}</span><span class="cv">${ic('chevron',16)}</span></button>${op?`<div class="dv-sb">${s.t.map(t=>dvRowHtml(t,rec,nowS,'')).join('')}${add}</div>`:''}</div>`});
+ return h}
+function dvTog(k){const X=window._dvX||(window._dvX={});X[k]=!X[k];const r=document.getElementById('route');if(r&&dvOn())r.innerHTML=dvRouteHtml(sorted(),dayRec())}
+function dvPaint(list,rec){const on=dvOn();document.body.classList.toggle('tday',on);const e=document.getElementById('dayPr');if(!e)return;e.innerHTML=on?dvPrHtml(list||sorted(),rec||dayRec()):''}
+function rvLabel(){const v=S.routeView==='day'?'day':S.routeView==='list'?'list':'path';return ic(v==='day'?'sun':v==='list'?'list':'map',15)+(v==='day'?dzL('يومي','Day'):v==='list'?dzL('قائمة','List'):dzL('مسار','Path'))}
+function rvMenu(){const v=S.routeView==='day'?'day':S.routeView==='list'?'list':'path';openMenu(dzL('شكل المسار','Route view'),[{k:'day',label:dzL('حوالين الصلاة','Around the prayers'),sub:dzL('اليوم مقسوم بين الصلوات','Your day split between prayers'),icon:'sun',c:'amber',on:v==='day'},{k:'path',label:dzL('مسار','Path'),sub:dzL('خطوات على طريق زي اللعبة','Steps on a game-like path'),icon:'map',c:'violet',on:v==='path'},{k:'list',label:dzL('قائمة','List'),sub:dzL('كل الخطوات تحت بعض','Every step in one list'),icon:'list',c:'teal',on:v==='list'}],k=>setRouteView(k))}
+setInterval(()=>{if(document.hidden||!dvOn())return;const m=dvNowM();if(m===window._dvMn)return;window._dvMn=m;const V=document.getElementById('v-today');if(!V||!V.classList.contains('on')||document.querySelector('.sheet.on'))return;try{dvPaint();const r=document.getElementById('route');if(r)r.innerHTML=dvRouteHtml(sorted(),dayRec())}catch(e){}},20000);
 
 addEventListener('resize',()=>drawPathLine());
 
@@ -4318,7 +4415,7 @@ try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{i
 // ================= LONG-PRESS STEP OPTIONS =================
 (function(){const R=document.getElementById('route');if(!R)return;let tm=null,sx=0,sy=0,el=null;
  const cancel=()=>{clearTimeout(tm);tm=null;if(el)el.classList.remove('lp');el=null};
- R.addEventListener('pointerdown',e=>{const st=e.target.closest('.step,.pnode');if(!st||e.target.closest('.pq'))return;el=st;sx=e.clientX;sy=e.clientY;st.classList.add('lp');
+ R.addEventListener('pointerdown',e=>{const st=e.target.closest('.step,.pnode,.dv-s');if(!st||e.target.closest('.pq'))return;el=st;sx=e.clientX;sy=e.clientY;st.classList.add('lp');
   tm=setTimeout(()=>{window._lpFired=true;setTimeout(()=>window._lpFired=false,700);buzz(false);const id=st.dataset.id;cancel();openOpts(id)},480)});
  R.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel()});
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>R.addEventListener(ev,()=>{if(tm)cancel()}));
@@ -4970,7 +5067,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=157;
+const APP_VERSION=158;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -5531,9 +5628,9 @@ const DK_MAIN=['slSlot','pcSlot','rescue','cds','dzPlan','@routeSec','route','sk
 let dkOn=null;
 function dkEl(id){return id==='@routeSec'?document.getElementById('routeH')&&document.getElementById('routeH').closest('.sec'):document.getElementById(id)}
 function dkLayout(on){if(on===dkOn)return;dkOn=on;const V=document.getElementById('v-today'),hero=V&&V.querySelector('.hero');if(!hero)return;
- if(on){const C=document.createElement('div');C.id='dkCols';C.innerHTML='<div class="dk-main"></div><div class="dk-side"></div>';hero.after(C);const M=C.firstChild,Sd=C.lastChild;
+ if(on){const C=document.createElement('div');C.id='dkCols';C.innerHTML='<div class="dk-main"></div><div class="dk-side"></div>';(document.getElementById('dayPr')||hero).after(C);const M=C.firstChild,Sd=C.lastChild;
   DK_MAIN.forEach(i=>{const e=dkEl(i);if(e)M.appendChild(e)});DK_SIDE.forEach(i=>{const e=dkEl(i);if(e)Sd.appendChild(e)})}
- else{const C=document.getElementById('dkCols');if(!C)return;let at=hero;['slSlot','pcSlot','rescue','bkCard','dzNmt','cds','obCk','dzPlan','@routeSec','route','skipped','tdToday','tShortH','tShort','projChip','calCard','obDay','guide','quote','review'].forEach(i=>{const e=dkEl(i);if(e){at.after(e);at=e}});C.remove()}}
+ else{const C=document.getElementById('dkCols');if(!C)return;let at=document.getElementById('dayPr')||hero;['slSlot','pcSlot','rescue','bkCard','dzNmt','cds','obCk','dzPlan','@routeSec','route','skipped','tdToday','tShortH','tShort','projChip','calCard','obDay','guide','quote','review'].forEach(i=>{const e=dkEl(i);if(e){at.after(e);at=e}});C.remove()}}
 function dkNav(){const N=document.getElementById('nav');if(!N)return;N.dataset.brand=S.lang==='ar'?'يومي':'Yawmi';if(!N.querySelector('.dk-mic')){const m=document.createElement('button');m.className='dk-mic';m.onclick=()=>startRec();m.innerHTML='<span>'+ic('mic',20)+'</span>'+L_('سجّل فكرة','Voice note');const sy=N.querySelector('.dk-sync');N.insertBefore(m,sy||null)}let d=N.querySelector('.dk-sync');if(!d){d=document.createElement('div');d.className='dk-sync';N.appendChild(d)}
  const acc=typeof isAcct==='function'&&isAcct();d.innerHTML='<i></i><span>'+(acc?(S.lastSync?L_('متزامن مع موبايلك','Synced with your phone'):L_('بيتزامن…','Syncing…')):L_('سجّل دخول عشان المزامنة','Sign in to sync'))+'</span>';d.onclick=acc?null:()=>go('settings')}
 (function(){const mq=window.matchMedia('(min-width:1000px)');const f=()=>{dkLayout(mq.matches);if(mq.matches)dkNav()};try{mq.addEventListener('change',f)}catch(e){mq.addListener(f)}setTimeout(f,0);setInterval(()=>{if(mq.matches)dkNav()},15000)})();

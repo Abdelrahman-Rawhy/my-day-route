@@ -1,7 +1,7 @@
 {
- "v": 157,
- "note": "Recovery code: save it with Share (pick Telegram Saved Messages, a notes app or a password manager) or straight to Telegram. The WhatsApp button is gone.",
- "note_ar": "كود الاسترجاع: احفظه بـ «مشاركة» (اختار الرسائل المحفوظة في تليجرام أو تطبيق ملاحظات أو مدير كلمات السر) أو على تليجرام مباشرة. زرار واتساب اتشال.",
+ "v": 158,
+ "note": "New Today screen: your day is built around the 5 prayers. The prayer row is on top, then the part of the day you're in now, and the rest folds away. You can switch back to Path or List from the route menu.",
+ "note_ar": "شكل جديد للرئيسية: يومك متقسّم حوالين الصلوات الخمسة. صف الصلاة فوق، وبعده الجزء اللي إنت فيه دلوقتي، والباقي متطبّق. تقدر ترجع للمسار أو القائمة من قائمة شكل المسار.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
