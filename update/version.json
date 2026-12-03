@@ -1,7 +1,7 @@
 {
- "v": 163,
- "note": "Family: a new \"Family today\" card shows each member's prayers and steps done today. It stays encrypted inside your family, and you can stop sharing yours from the card. Also fixed your profile photo disappearing for the family after the weekly league updated.",
- "note_ar": "العيلة: كارت جديد «العيلة النهارده» بيوري صلوات وخطوات كل فرد النهارده. البيانات مشفّرة جوه العيلة بس، وتقدر توقف مشاركة بتاعتك من الكارت. واتصلّحت مشكلة إن صورتك كانت بتختفي عند العيلة بعد تحديث الدوري.",
+ "v": 164,
+ "note": "Journal: start with \"How was today?\" (pick a mood in words), then Write or Record. A new question of the day gives you something to write about.",
+ "note_ar": "اليوميات: ابدأ بـ «النهارده كان عامل إزاي؟» واختار مودك بالكلام، وبعدين اكتب أو سجّل بصوتك. وفي «سؤال النهارده» يديك فكرة تكتب عنها.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",

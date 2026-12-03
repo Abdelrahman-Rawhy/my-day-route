@@ -1370,6 +1370,18 @@ html[dir=rtl] .td-hb svg{transform:scaleX(-1)}html[dir=rtl] .td-hb[aria-expanded
 .ft-n{font-size:12px;color:var(--mu)}
 .ft-s{flex:none;display:flex;flex-direction:column;align-items:flex-end;font-size:14px;font-weight:700}.ft-s small{font-size:11px;color:var(--mu);font-weight:500}
 .ft-sh{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;text-align:start;line-height:1.5}
+/* v164 journal today */
+.jt-card.card{display:flex;flex-direction:column;gap:12px}.jt-card h3{margin:0}
+.jt-moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.jt-moods button{min-height:44px;border-radius:12px;border:1px solid var(--bd2,var(--bd));background:var(--s1);color:var(--tx);font:inherit;font-size:13px;font-weight:700;padding:0 2px}
+.jt-moods button:active{background:var(--a1);color:white}
+.jt-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.jt-acts .btn{margin:0;min-height:48px}
+.jt-q.card{display:flex;flex-direction:column;gap:4px;width:100%;text-align:start;font:inherit;color:var(--tx)}
+.jt-q small{font-size:12px;font-weight:800;color:var(--gold)}.jt-q b{font-size:15px;font-weight:600;line-height:1.6}
+/* v164 contrast touch-ups */
+html:not(.light) .dv-add{color:#B3A1FF}
+html.light .g-lv .g-lt b span{color:var(--tx);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+html.cream .g-wk>small{color:#6B4706}
 </style>
 </head>
 <body>
@@ -4768,6 +4780,15 @@ async function openViewer(mid){const r=await idbGet('media',mid);const u=await b
 function closeViewer(){document.getElementById('viewer').classList.remove('on');document.getElementById('viewerIn').innerHTML=''}
 function openSearchJ(){jSearch=jSearch?'':' ';renderJournal();setTimeout(()=>{const i=document.getElementById('jSearchIn');if(i)i.focus()},50)}
 function lockJournalNow(){if(!jLocked()){journalLockSettings();return}JKEY=null;jCache=null;urlCache.forEach((v,k)=>{if(k[0]==='b')URL.revokeObjectURL(v)});urlCache.clear();renderJournal();toast('Journal locked','lock')}
+// v164 JOURNAL TODAY: mood first (words, not faces), write or record, and a question of the day
+const J_MW=()=>[[4,dzL('تمام','Great')],[3,dzL('كويس','Good')],[2,dzL('عادي','Okay')],[1,dzL('تعبان','Tired')],[0,dzL('متضايق','Upset')]];
+const J_PROMPTS=[['إيه أكتر حاجة حمدت ربنا عليها النهارده؟','What are you most grateful for today?'],['إيه الحاجة اللي اتعلمتها النهارده؟','What did you learn today?'],['مين الشخص اللي فرّحك النهارده؟','Who made you happy today?'],['إيه اللي كان صعب، وعديته إزاي؟','What was hard today, and how did you get through it?'],['لو هتعيد النهارده، هتغيّر إيه؟','If you could redo today, what would you change?'],['إيه الحاجة الصغيرة اللي عملتها وفخور بيها؟','What small thing did you do that you are proud of?'],['إيه أهم حاجة عايز تعملها بكرة؟','What is the one thing you want to do tomorrow?'],['حسّيت بإيه في صلاتك النهارده؟','How did your prayers feel today?']];
+function jPrompt(){const d=new Date(),n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);const p=J_PROMPTS[n%J_PROMPTS.length];return dzL(p[0],p[1])}
+function jOpen(m,withPrompt){Promise.resolve(openJEditor()).then(()=>setTimeout(()=>{if(m!=null){jMood=m;document.querySelectorAll('#jMoods button').forEach((b,j)=>b.classList.toggle('on',j===m))}if(withPrompt){const t=document.getElementById('jTitle');if(t&&!t.value)t.value=jPrompt()}},60))}
+function jTodayHtml(list,done){const te=list.filter(e=>e.date===today()),last=te[0],mw=J_MW();
+ return `<div class="card jt-card">${done?`<h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('كتبت عن النهارده','You wrote about today')}</span></h3><div class="sub" style="margin:0">${last&&last.mood!=null?dzL('مودك: ','Mood: ')+((mw.find(x=>x[0]===last.mood)||[0,''])[1]):''}${te.length>1?dzL('، '+te.length+' تدوينات',' · '+te.length+' entries'):''}</div>`:`<h3>${dzL('النهارده كان عامل إزاي؟','How was today?')}</h3><div class="jt-moods">${mw.map(([i,l])=>`<button onclick="jOpen(${i})">${l}</button>`).join('')}</div>`}
+ <div class="jt-acts"><button class="btn" onclick="jOpen()">${ic('pen',17)}${done?dzL('اكتب كمان','Write more'):dzL('اكتب','Write')}</button><button class="btn ghost" onclick="startRec()">${ic('mic',17)}${dzL('سجّل بصوتك','Record')}</button></div></div>
+ <button class="card jt-q" onclick="jOpen(null,1)"><small>${dzL('سؤال النهارده','Question of the day')}</small><b>${esc(jPrompt())}</b></button>`}
 async function renderJournal(){const el=document.getElementById('jBody');if(!el)return;
  document.getElementById('jLockBtn')&&(document.getElementById('jLockBtn').style.color=jLocked()?(JKEY?'var(--ok)':'var(--gold)'):'var(--mu)');
  if(jLocked()&&!JKEY){el.innerHTML=`<div class="card" style="text-align:center;padding:30px 18px"><span class="ico c-violet" style="width:64px;height:64px;border-radius:22px;display:grid;place-items:center;margin:0 auto">${ic('lock',30,'draw')}</span><h3 style="justify-content:center;margin-top:14px">Journal is locked</h3><div class="sub">Your entries, photos and videos are encrypted with your PIN</div>${S.bio&&BIO?`<button class="btn wide" onclick="bioUnlockJournal()">${ic('fingerprint',18)}Unlock with fingerprint</button><button class="btn ghost wide" style="margin-top:8px" onclick="askPin('unlock',renderJournal)">Use PIN</button>`:`<button class="btn wide" onclick="askPin('unlock',renderJournal)">Unlock</button>`}</div>`;return}
@@ -4777,7 +4798,7 @@ async function renderJournal(){const el=document.getElementById('jBody');if(!el)
  const shown=q?list.filter(e=>((e.title||'')+' '+(e.text||'')).toLowerCase().includes(q)):list;
  const todayDone=list.some(e=>e.date===today());
  let html=`${jSearch?`<input id="jSearchIn" placeholder="Search your journal…" value="${esc(q)}" oninput="jSearch=this.value||' ';renderJournalList()" style="margin-bottom:12px">`:''}
-  <button class="btn wide" style="margin-bottom:14px" onclick="openJEditor()">${ic('pen',17)}${todayDone?'Write another entry':'Write about today'}</button>
+  ${q?'':jTodayHtml(list,todayDone)}
   ${onThis.length&&!q?`<div class="card" style="border-color:rgba(251,191,36,.35)"><h3><span class="ico c-amber">${ic('sparkles',18)}</span><span class="sp">On this day</span></h3>${onThis.map(e=>`<div class="li" onclick="openJView('${e.id}')" style="cursor:pointer"><span style="font-size:22px">${MOODS[e.mood??3]}</span><span class="t">${esc(e.title||e.text.slice(0,50)||'Memories')}</span><span class="meta">${e.date.slice(0,4)}</span></div>`).join('')}</div>`:''}
   ${IS_APP?'':`<div class="banner" style="border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.08)"><span class="ico" style="color:var(--gold)">${ic('alert',22)}</span><p>In this browser link, the journal is saved in this browser only and can be cleared by the browser. Use the phone app for a safe, permanent journal.</p></div>`}
   <div id="jList"></div>`;
@@ -5164,7 +5185,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=163;
+const APP_VERSION=164;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
