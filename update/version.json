@@ -1,7 +1,7 @@
 {
- "v": 168,
- "note": "Mushaf reader: tap the page to show the toolbar (index, search, today, settings) and a page slider with a back button. New: search the whole Quran, Today with the verse of the day, dark or pure black pages, quarter highlighting, the quarter shown under each page, and reminders for the verse of the day, daily reading and Surat Al-Kahf on Fridays.",
- "note_ar": "قارئ المصحف: اضغط على الصفحة يظهر شريط فيه الفهرس والبحث والنهارده والإعدادات، وشريط تحت للصفحات وزرار يرجّعك مكانك. وجديد: بحث في القرآن كله، «النهارده» بآية اليوم، صفحات داكنة أو سودا، تلوين الأرباع، والربع مكتوب تحت كل صفحة، وتذكيرات لآية اليوم وورد الختمة وسورة الكهف يوم الجمعة.",
+ "v": 169,
+ "note": "Mushaf: listen to the recitation verse by verse (Abdul Basit by default, 5 reciters), with the verse highlighted and pages turning by themselves. \"Play to…\" stops at the end of the page, surah or juz. Tafsir Al-Muyassar opens from the verse menu. Both need the internet; a tafsir surah stays saved after you open it once.",
+ "note_ar": "المصحف: اسمع التلاوة آية آية (عبد الباسط افتراضيًا، و5 قرّاء)، والآية بتتلوّن والصفحة بتقلب لوحدها. «شغّل لحد…» يوقف عند آخر الصفحة أو السورة أو الجزء. والتفسير الميسّر بيفتح من قايمة الآية. الاتنين محتاجين نت، والتفسير بيتحفظ بعد أول مرة تفتح السورة.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
