@@ -1335,6 +1335,14 @@ html.cream .fh-go{color:#5A3815}
 .fh-t.card{margin:0;min-height:100px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--tx);font:inherit}
 .fh-t .ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
 .fh-t b{font-size:14px;font-weight:700}.fh-t small{font-size:11.5px;color:var(--mu);text-align:center;line-height:1.4}
+/* v161 tasks: grouped by due date, one view-mode button */
+.td-top{display:flex;gap:8px;align-items:stretch;margin-bottom:12px}.td-top .fsel{flex:1;min-width:0;margin:0}
+.td-mb{flex:none;min-width:64px;border-radius:18px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:inherit;padding:6px 8px}
+.td-mb small{font-size:11px;color:var(--mu);font-weight:700}
+.td-hb{width:calc(100% - 8px);border:0;background:transparent;font:inherit;cursor:pointer;min-height:40px}
+.td-hb svg{transition:transform .2s}.td-hb[aria-expanded=true] svg{transform:rotate(90deg)}
+html[dir=rtl] .td-hb svg{transform:scaleX(-1)}html[dir=rtl] .td-hb[aria-expanded=true] svg{transform:rotate(90deg)}
+.td-h span{flex:1;text-align:start}.td-h i{margin-inline-start:8px}.td-hov{color:#FB923C}html.light .td-hov{color:#C2410C}
 </style>
 </head>
 <body>
@@ -3648,12 +3656,12 @@ function adkMenu(){const st=adkState();openMenu(S.lang==='ar'?'اختر الأذ
 // ===== Tasks (TickTick-style): inbox, lists, tags, priority, due/reminder/repeat, smart views, list/kanban/calendar =====
 const L=(ar,en)=>S.lang==='ar'?ar:en;
 function TD(){S.todo=S.todo||{lists:[],items:[]};return S.todo}
-let tdView='today',tdMode='list',tdCalM=null,tdCalSel=null,tdEditId=null,tdFilterTag=null;
+let tdView='plan',tdMode='list',tdCalM=null,tdCalSel=null,tdEditId=null,tdFilterTag=null;
 const PRI_C=['#8b93a7','#3b82f6','#f59e0b','#ef4444'];
 const tdD=k=>{const d=new Date(k+'T12:00');return d};
 const tdAdd=(k,n)=>{const d=tdD(k);d.setDate(d.getDate()+n);return keyOf(d)};
 function tdSmart(){return[
- ['inbox',L('صندوق المهام','Inbox'),'clipboard','violet'],['today',L('اليوم','Today'),'sun','amber'],['tomorrow',L('بكرة','Tomorrow'),'sunrise','orange'],
+ ['plan',L('مرتّبة بالمعاد','By due date'),'calendar','amber'],['inbox',L('صندوق المهام','Inbox'),'clipboard','violet'],['today',L('اليوم','Today'),'sun','amber'],['tomorrow',L('بكرة','Tomorrow'),'sunrise','orange'],
  ['week',L('الأيام السبعة القادمة','Next 7 days'),'calendar','blue'],['overdue',L('متأخرة','Overdue'),'alert','red'],['all',L('كل المهام','All tasks'),'list','teal'],['done',L('اللي خلصت','Completed'),'check','green']]}
 function tdViewInfo(v){v=v||tdView;const s=tdSmart().find(x=>x[0]===v);if(s)return{k:s[0],n:s[1],i:s[2],c:s[3]};
  if(v.startsWith('l:')){const l=TD().lists.find(x=>'l:'+x.id===v);if(l)return{k:v,n:l.name,i:'list',c:l.c||'violet',list:l}}
@@ -3703,10 +3711,10 @@ function tdRow(x){const pc=PRI_C[x.pri||0],ov=x.due&&x.due<today()&&x.status!=='
  ${x.pri?`<span class="td-flag" style="color:${pc}">${ic('flag',15)}</span>`:''}</div>`}
 function renderTasks(){const el=document.getElementById('tdBody');if(!el)return;const V=tdViewInfo(),items=TD().items.filter(x=>tdIn(V.k,x)).sort(V.k==='done'?(a,b)=>(b.doneAt||0)-(a.doneAt||0):tdSort);
  const cnt=TD().items.filter(x=>tdIn('today',x)).length;
- let h=`<button class="fsel" onclick="tdMenu()"><span class="ico c-${V.c}">${ic(V.i,20)}</span><span class="fs-t"><small>${L('القائمة','List')} · ${S.lang==='ar'?arNum(items.length):items.length}</small><b>${esc(V.n)}</b></span><span class="fs-c">${ic('chevron',18)}</span></button>
- <div class="td-modes">${[['list',L('قائمة','List'),'list'],['board',L('لوحة','Board'),'columns'],['mx',L('الأولويات','Matrix'),'target'],['cal',L('تقويم','Calendar'),'calendar']].map(([k,n,i])=>`<button class="${tdMode===k?'on':''}" onclick="tdMode='${k}';renderTasks()">${ic(i,16)}${n}</button>`).join('')}</div>
- <div class="td-add"><input id="tdIn" placeholder="${L('أضف مهمة… مثال: اتصل بعلي بكرة ٥م #شغل !٢','Add a task… e.g. Call Ali tomorrow 5pm #work !2')}" onkeydown="if(event.key==='Enter')tdQuickAdd()"><button class="btn" onclick="tdQuickAdd()" aria-label="add">${ic('plus',18)}</button></div>`;
+ const MD=tdModes().find(m=>m[0]===tdMode)||tdModes()[0];let h=`<div class="td-top"><button class="fsel" onclick="tdMenu()"><span class="ico c-${V.c}">${ic(V.i,20)}</span><span class="fs-t"><small>${L('القائمة','List')} · ${S.lang==='ar'?arNum(items.length):items.length}</small><b>${esc(V.n)}</b></span><span class="fs-c">${ic('chevron',18)}</span></button><button class="td-mb" onclick="tdModeMenu()" aria-label="${L('شكل العرض','View')}">${ic(MD[2],20)}<small>${MD[1]}</small></button></div>
+ <div class="td-add"><input id="tdIn" placeholder="${L('أضف مهمة… مثال: اتصل بعلي بكرة 5م #شغل !2','Add a task… e.g. Call Ali tomorrow 5pm #work !2')}" onkeydown="if(event.key==='Enter')tdQuickAdd()"><button class="btn" onclick="tdQuickAdd()" aria-label="add">${ic('plus',18)}</button></div>`;
  if(tdMode==='list'){if(!items.length)h+=V.k==='done'?`<div class="empty">${ic('check',22)}<p>${L('لسه مافيش مهام خلصت','Nothing completed yet')}</p></div>`:emptyHtml('todo',L('مفيش مهام','No tasks'),L('اكتب أول حاجة في دماغك.','Write the first thing on your mind.'),L('+ مهمة','+ Task'),"const i=document.getElementById('tdIn');if(i){i.scrollIntoView({block:'center'});i.focus()}");
+  else if(V.k==='plan')h+=tdBuckets(items);
   else if(V.k==='week'||V.k==='all'){const g={};items.forEach(x=>{const k=x.due?(x.due<today()?'ov':x.due):'none';(g[k]=g[k]||[]).push(x)});Object.keys(g).sort((a,b)=>a==='ov'?-1:b==='ov'?1:a==='none'?1:b==='none'?-1:a<b?-1:1).forEach(k=>{h+=`<div class="td-h">${k==='ov'?L('متأخرة','Overdue'):k==='none'?L('بدون تاريخ','No date'):tdDueTxt({due:k})}<i>${g[k].length}</i></div>`+g[k].map(tdRow).join('')})}
   else h+=items.map(tdRow).join('')}
  else if(tdMode==='board'){const all=TD().items.filter(x=>V.k==='done'?true:tdIn(V.k,x)||(x.status==='done'&&tdIn(V.k,{...x,status:'todo'}))).sort(tdSort);
@@ -3715,12 +3723,18 @@ function renderTasks(){const el=document.getElementById('tdBody');if(!el)return;
  else if(tdMode==='mx'){h+=tdMxHtml(V)}
  else{h+=tdCalHtml()}
  el.innerHTML=h;const b=document.getElementById('tdTodayN');if(b)b.textContent=cnt||''}
+function tdModes(){return[['list',L('قائمة','List'),'list'],['board',L('لوحة','Board'),'columns'],['mx',L('الأولويات','Matrix'),'target'],['cal',L('تقويم','Calendar'),'calendar']]}
+function tdModeMenu(){openMenu(L('شكل العرض','View'),tdModes().map(([k,n,i])=>({k,label:n,icon:i,c:k==='list'?'teal':k==='board'?'violet':k==='mx'?'red':'blue',on:k===tdMode})),k=>{tdMode=k;renderTasks()})}
+function tdBuckets(items){const t=today(),tm=tdAdd(t,1),wk=tdAdd(t,7),B={ov:[],td:[],tm:[],wk:[],lt:[]};
+ items.forEach(x=>{const d=x.due;(!d?B.lt:d<t?B.ov:d===t?B.td:d===tm?B.tm:d<=wk?B.wk:B.lt).push(x)});
+ const H=(k,n,l,fold)=>{if(!l.length)return'';const op=!fold||window._tdLt;return (fold?`<button class="td-h td-hb" onclick="window._tdLt=!window._tdLt;renderTasks()" aria-expanded="${!!op}">`:`<div class="td-h ${k==='ov'?'td-hov':''}">`)+`<span>${n}</span><i>${l.length}</i>${fold?ic('chevron',14):''}`+(fold?'</button>':'</div>')+(op?l.map(tdRow).join(''):'')};
+ return H('ov',L('متأخرة','Overdue'),B.ov)+H('td',L('النهارده','Today'),B.td)+H('tm',L('بكرة','Tomorrow'),B.tm)+H('wk',L('الأسبوع ده','This week'),B.wk)+H('lt',L('بعدين ومن غير معاد','Later and no date'),B.lt,1)}
 // ---- Eisenhower matrix: important = priority 2-3 (!2/!3, مهم/عاجل); urgent = due today/tomorrow or overdue
 const MXQ=()=>[[1,L('اعملها دلوقتي','Do now'),L('مهم وعاجل','Important · urgent'),'red','zap'],[2,L('خطّط لها','Plan it'),L('مهم ومش عاجل','Important · not urgent'),'violet','calendar'],
  [3,L('خلّصها بسرعة','Quick / delegate'),L('عاجل ومش مهم','Urgent · not important'),'amber','clock'],[4,L('أجّلها','Later / drop'),L('مش مهم ولا عاجل','Not important · not urgent'),'teal','list']];
 function tdQ(x){const imp=(x.pri||0)>=2,urg=!!(x.due&&x.due<=tdAdd(today(),1));return imp?(urg?1:2):(urg?3:4)}
 function tdMxHtml(V){const its=TD().items.filter(x=>x.status!=='done'&&(V.k.startsWith('l:')||V.k.startsWith('t:')||V.k==='inbox'?tdIn(V.k,x):true)).sort(tdSort);
- let h=`<p class="mx-hint">${L('المهم = أولوية عالية أو متوسطة (!٢ / !٣). العاجل = النهارده أو بكرة أو متأخرة. اضغط على مهمة عشان تنقلها.','Important = medium/high priority (!2 / !3). Urgent = due today, tomorrow or overdue. Tap a task to move it.')}</p><div class="mx">`;
+ let h=`<p class="mx-hint">${L('المهم = أولوية عالية أو متوسطة (!2 / !3). العاجل = النهارده أو بكرة أو متأخرة. اضغط على مهمة عشان تنقلها.','Important = medium/high priority (!2 / !3). Urgent = due today, tomorrow or overdue. Tap a task to move it.')}</p><div class="mx">`;
  MXQ().forEach(([q,n,sub,c,i])=>{const l=its.filter(x=>tdQ(x)===q);
   h+=`<div class="mx-q q${q}"><div class="mx-h"><span class="ico c-${c}">${ic(i,15)}</span><div class="mx-t"><b>${n}</b><small>${sub}</small></div><i>${S.lang==='ar'?arNum(l.length):l.length}</i></div>
   ${l.map(x=>`<div class="mx-r" onclick="tdMxTap('${x.id}')"><button class="td-cb" style="--pc:${PRI_C[x.pri||0]}" onclick="event.stopPropagation();tdToggle('${x.id}')"></button><div class="mx-b"><span>${esc(x.t)}</span>${x.due&&x.due<today()?`<em>${L('متأخرة','Overdue')}</em>`:''}</div></div>`).join('')||`<p class="td-e">${L('فاضي','Empty')}</p>`}
@@ -5104,7 +5118,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=160;
+const APP_VERSION=161;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

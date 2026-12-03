@@ -1,7 +1,7 @@
 {
- "v": 160,
- "note": "New Faith home: today's prayers, wird and adhkar at a glance, a \"right now\" card with one Start button, and tiles for every section. Back returns to Faith home.",
- "note_ar": "رئيسية جديدة للإيمانيات: صلواتك وورد القرآن والأذكار في نظرة واحدة، وكارت «وقتها دلوقتي» بزرار «ابدأ»، ومربعات لكل الأقسام. زرار الرجوع بيرجّعك للرئيسية.",
+ "v": 161,
+ "note": "Tasks are now grouped by due date: Overdue, Today, Tomorrow, This week, and a folded Later. The four view modes moved into one button next to the list picker.",
+ "note_ar": "المهام بقت متقسّمة بالمعاد: متأخرة، النهارده، بكرة، الأسبوع ده، و«بعدين» متطبّقة. وأشكال العرض الأربعة بقت في زرار واحد جنب اختيار القائمة.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
