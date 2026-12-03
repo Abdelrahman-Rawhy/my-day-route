@@ -1,7 +1,7 @@
 {
- "v": 159,
- "note": "Awards colors now match your theme: the level badge and the weekly quest card follow the dark, light or cream colors. Arabic day counts read correctly.",
- "note_ar": "ألوان الجوائز بقت ماشية مع الثيم: شارة المستوى وكارت مهمة الأسبوع بياخدوا ألوان الداكن أو الفاتح أو الكريمي. وعدد الأيام بقى مظبوط («يوم واحد»، «يومين»).",
+ "v": 160,
+ "note": "New Faith home: today's prayers, wird and adhkar at a glance, a \"right now\" card with one Start button, and tiles for every section. Back returns to Faith home.",
+ "note_ar": "رئيسية جديدة للإيمانيات: صلواتك وورد القرآن والأذكار في نظرة واحدة، وكارت «وقتها دلوقتي» بزرار «ابدأ»، ومربعات لكل الأقسام. زرار الرجوع بيرجّعك للرئيسية.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
