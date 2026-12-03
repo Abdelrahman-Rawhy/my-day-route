@@ -1,7 +1,7 @@
 {
- "v": 161,
- "note": "Tasks are now grouped by due date: Overdue, Today, Tomorrow, This week, and a folded Later. The four view modes moved into one button next to the list picker.",
- "note_ar": "المهام بقت متقسّمة بالمعاد: متأخرة، النهارده، بكرة، الأسبوع ده، و«بعدين» متطبّقة. وأشكال العرض الأربعة بقت في زرار واحد جنب اختيار القائمة.",
+ "v": 162,
+ "note": "Awards: tap your level card to see all your titles as a road, with how many points until the next one. Your latest badges now show right under today's quests.",
+ "note_ar": "الجوائز: اضغط على كارت المستوى تشوف كل ألقابك على طريق، وفاضلك كام نقطة للقب الجاي. وآخر أوسمتك بقت باينة تحت مهام النهارده على طول.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",

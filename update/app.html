@@ -1343,6 +1343,24 @@ html.cream .fh-go{color:#5A3815}
 .td-hb svg{transition:transform .2s}.td-hb[aria-expanded=true] svg{transform:rotate(90deg)}
 html[dir=rtl] .td-hb svg{transform:scaleX(-1)}html[dir=rtl] .td-hb[aria-expanded=true] svg{transform:rotate(90deg)}
 .td-h span{flex:1;text-align:start}.td-h i{margin-inline-start:8px}.td-hov{color:#FB923C}html.light .td-hov{color:#C2410C}
+/* v162 awards: titles road, latest badges */
+.g-lv{cursor:pointer}
+.tr-road{display:flex;flex-direction:column;gap:4px;margin:14px 0 6px}
+.tr-r{position:relative;display:flex;align-items:center;gap:14px;padding:8px 10px;border-radius:14px}
+.tr-r:not(:last-child)::after{content:"";position:absolute;inset-inline-start:27px;top:46px;height:14px;width:2px;background:var(--bd2,var(--bd))}
+.tr-r.d:not(:last-child)::after{background:var(--a1)}
+.tr-d{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:13px;font-weight:800;border:2px solid var(--bd2,var(--bd));color:var(--mu);box-sizing:border-box}
+.tr-r.d .tr-d{background:#047857;border-color:#047857;color:white}
+.tr-r.c{background:var(--s2)}.tr-r.c .tr-d{background:var(--grad);border:0;color:white}
+.tr-r.n .tr-d{border-style:dashed;border-color:var(--a1);color:var(--tx)}
+.tr-t{display:flex;flex-direction:column;min-width:0}.tr-t b{font-size:15px;font-weight:700}.tr-t small{font-size:12px;color:var(--mu)}
+.tr-r.f .tr-t b{color:var(--mu)}
+.g-recent h3 .link{margin-inline-start:auto;font-size:13px}
+.g-rb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px}
+.g-rb button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;font:inherit;color:var(--mu);padding:4px 0;min-height:44px}
+.g-rb .bi{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--s2);color:var(--mu)}
+.g-rb button.got{color:var(--tx)}.g-rb button.got .bi{background:var(--grad);color:white}
+.g-rb b{font-size:12px;font-weight:700;text-align:center;line-height:1.4;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 </style>
 </head>
 <body>
@@ -2722,6 +2740,16 @@ function renderAwards(){
  document.getElementById('repBtn').innerHTML=ic('chart',18)+'Review: weeks, months, years';document.getElementById('shopBtn').innerHTML=ic('gift',18)+'Prize shop · '+S.points+' points';
 }
 // v137 POINTS GUIDE: price rewards from your real average day, keep a shield reserve, explain how points work
+// v162: titles road sheet (tap the level card) + latest badges strip under the quests
+function titlesOpen(){const ar=S.lang==='ar',lv=level(),e=S.earned||0,cur=titleOf(lv).from,P=document.getElementById('askPanel');
+ const nxt=TITLES.find(x=>x[0]>lv);
+ const rows=TITLES.map(x=>{const st=x[0]<cur?'d':x[0]===cur?'c':nxt&&x[0]===nxt[0]?'n':'f',nm=GL(x[1]+'، '+x[2],x[3]+', '+x[4]);
+  const sub=st==='d'?GL('وصلته','Reached'):st==='c'?GL('لقبك دلوقتي، المستوى '+lv,'Your title now, level '+lv):st==='n'?GL('الجاي، فاضل '+Math.max(0,(x[0]-1)*250-e)+' نقطة','Next, '+Math.max(0,(x[0]-1)*250-e)+' points to go'):GL('المستوى '+x[0],'Level '+x[0]);
+  return `<div class="tr-r ${st}"><span class="tr-d">${st==='d'?ic('check',16,'',3):st==='c'?ic('crown',16):x[0]}</span><span class="tr-t"><b>${nm}</b><small>${sub}</small></span></div>`}).join('');
+ P.innerHTML=`<h3>${ic('crown',20)}${GL('ألقابك','Your titles')}</h3><div class="sub">${GL('كل 250 نقطة بتكسبها مستوى جديد، واللقب بيتغيّر في المستويات دي. الصرف على الجوايز مش بيقلّل مستواك.','Every 250 points you earn is a new level, and your title changes at these levels. Spending points on prizes never lowers your level.')}</div><div class="tr-road">${rows}</div><div class="row"><button class="btn" onclick="closeAsk()">${GL('تمام','OK')}</button></div>`;
+ document.getElementById('askSheet').classList.add('on')}
+function gRecentHtml(){const got=S.badges.slice(-4).reverse().map(id=>BADGES.find(b=>b.id===id)).filter(Boolean),show=got.length?got:BADGES.filter(b=>!S.badges.includes(b.id)).slice(0,4),lock=!got.length;
+ return `<div class="card g-card g-recent"><h3><span class="ico c-amber">${ic('trophy',18)}</span><span class="sp">${lock?GL('أول أوسمة تقدر تكسبها','First badges to earn'):GL('آخر أوسمتك','Your latest badges')}</span><button class="link" onclick="document.getElementById('badges').scrollIntoView({behavior:'smooth',block:'start'})">${GL('كلها','All')} (${S.badges.length}/${BADGES.length})</button></h3><div class="g-rb">${show.map(b=>`<button class="${lock?'':'got'}" onclick="badgeTap('${b.id}')"><span class="bi">${ic(lock?'lock':b.icon,lock?18:24)}</span><b>${b.name}</b></button>`).join('')}</div></div>`}
 function ptsAvg(){const v=[];for(let d=1;d<=14;d++){const r=S.history[dzK(-d)];if(r&&r.pts>0)v.push(r.pts)}const a=v.length?Math.round(v.reduce((x,y)=>x+y,0)/v.length):0;return Math.max(150,Math.round(a/10)*10)}
 function ptsGuideHtml(){const a=ptsAvg(),tiers=[[dzL('صغيرة','Small'),dzL('يوم حلو','one good day'),a,'coffee'],[dzL('متوسطة','Medium'),dzL('أسبوع حلو','a good week'),a*5,'gift'],[dzL('كبيرة','Big'),dzL('شهر حلو','a good month'),a*20,'trophy']];
  return `<div class="card pg-card"><div class="dz-ph"><span class="ico c-amber">${ic('star',17)}</span><b>${dzL('سعّر مكافآتك صح','Price your rewards right')}</b><button class="link" onclick="ptsGuide()">${dzL('إزاي النقاط بتشتغل','How points work')}</button></div>
@@ -3976,9 +4004,9 @@ function renderGame(){const el=document.getElementById('gameHub');if(!el)return;
  const qs=dailyQuests(),wq=weeklyQuest(),ws=gWeekStart(),wend=gWeekDays(ws)[6];const daysLeft=Math.round((new Date(wend+'T23:59')-new Date())/864e5);
  const qRow=(q,weekly)=>{const s=qState(q,weekly);return `<div class="gq ${s.claimed?'cl':s.done?'ready':''}"><span class="ico c-${q.c}">${ic(q.ic,18)}</span><div class="gq-b"><b>${q.t()}</b><div class="gq-bar"><i style="width:${s.v/s.n*100}%"></i></div><small>⁦${n(s.v)}/${n(s.n)}⁩ · +${n(q.xp)} ${GL('نقطة','pts')}${weekly?' · 🛡️':''}</small></div>${s.claimed?`<span class="gq-ok">${ic('check',16,'',3)}</span>`:s.done?`<button class="btn gq-cl" onclick="claimQuest('${q.id}',${weekly})">${GL('استلم','Claim')}</button>`:''}</div>`};
  const rows=leagueRows();
- el.innerHTML=`<div class="g-lv"><div class="g-badge">${ic('crown',26)}<b>${n(P.lv)}</b></div><div class="g-lt"><small>${GL('المستوى','Level')} ${n(P.lv)}</small><b>${T.adv} · <span>${T.faith}</span></b><div class="g-xp"><i style="width:${P.pct}%"></i></div><small>⁦${n(P.cur)}/${n(P.need)}⁩ ${GL('للمستوى الجاي','to next level')}</small></div><div class="g-sh" title="shields">🛡️<b>${n(G.shields||0)}</b></div></div>
+ el.innerHTML=`<div class="g-lv" role="button" tabindex="0" onclick="titlesOpen()" aria-label="${GL('ألقابك','Your titles')}"><div class="g-badge">${ic('crown',26)}<b>${n(P.lv)}</b></div><div class="g-lt"><small>${GL('المستوى','Level')} ${n(P.lv)}</small><b>${T.adv} · <span>${T.faith}</span></b><div class="g-xp"><i style="width:${P.pct}%"></i></div><small>⁦${n(P.cur)}/${n(P.need)}⁩ ${GL('للمستوى الجاي','to next level')}</small></div><div class="g-sh" title="shields">🛡️<b>${n(G.shields||0)}</b></div></div>
  <div class="card g-card"><h3><span class="ico c-amber">${ic('target',18)}</span><span class="sp">${GL('مهام النهارده','Today’s quests')}</span></h3>${qs.map(q=>qRow(q,false)).join('')}
-  <div class="g-wk"><small>${daysLeft<=0?GL('مهمة الأسبوع · النهارده آخر يوم','Weekly quest · last day'):GL('مهمة الأسبوع · فاضل '+arDays(daysLeft),'Weekly quest · '+daysLeft+(daysLeft===1?' day left':' days left'))}</small>${qRow(wq,true)}</div></div>
+  <div class="g-wk"><small>${daysLeft<=0?GL('مهمة الأسبوع · النهارده آخر يوم','Weekly quest · last day'):GL('مهمة الأسبوع · فاضل '+arDays(daysLeft),'Weekly quest · '+daysLeft+(daysLeft===1?' day left':' days left'))}</small>${qRow(wq,true)}</div></div>${gRecentHtml()}
  ${si?`<div class="card g-card g-season ${si.ram?'ram':''}"><h3><span class="ico c-violet">${ic('map',18)}</span><span class="sp">${GL('موسم ','Season · ')}${si.name}${si.ram?' ✨':''}</span><small>${n(si.xp)} ${GL('نقطة','pts')}</small></h3>
   <div class="g-stages">${Array.from({length:10},(_,i)=>{const s=i+1,on=si.stage>=s,r=STAGE_R(s);return `<div class="gs ${on?'on':''} ${si.stage+1===s?'nx':''}"><b>${n(s)}</b><span>${r==='shield'?'🛡️':r==='crown'?'👑':'+٢٥'.replace('٢٥',ar?'٢٥':'25')}</span></div>`}).join('')}</div>
   <small class="g-note">${si.stage>=10?GL('خلّصت الموسم! 👑','Season complete! 👑'):GL('المرحلة الجاية بعد ','Next stage in ')+n(150*(si.stage+1)-si.xp)+GL(' نقطة',' pts')}</small></div>`:''}
@@ -5118,7 +5146,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=161;
+const APP_VERSION=162;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
