@@ -1590,6 +1590,12 @@ html.glass.cream:not(.acc-on) .aurora i:nth-child(3){background:radial-gradient(
 html.glass.cream:not(.acc-on) .aurora i:nth-child(4){background:radial-gradient(circle,hsl(24 88% 58% / .38),transparent 68%)!important}
 html.glass.cream:not(.acc-on) .aurora i:nth-child(5){background:radial-gradient(circle,hsl(95 40% 50% / .32),transparent 68%)!important}
 html.glass.light:not(.cream) .aurora i{opacity:.62!important}
+/* v186: Black keeps its elegance: without a colour, quiet silver + champagne glows; with a colour, its shades */
+html.black:not(.acc-on) .aurora i:nth-child(1){background:radial-gradient(circle,rgba(255,255,255,.11),transparent 68%)!important}
+html.black:not(.acc-on) .aurora i:nth-child(2){background:radial-gradient(circle,rgba(232,199,122,.09),transparent 68%)!important}
+html.black:not(.acc-on) .aurora i:nth-child(3){background:radial-gradient(circle,rgba(255,255,255,.05),transparent 68%)!important}
+html.black:not(.acc-on) .aurora i:nth-child(4){background:radial-gradient(circle,rgba(232,199,122,.05),transparent 68%)!important}
+html.black:not(.acc-on) .aurora i:nth-child(5){background:radial-gradient(circle,rgba(255,255,255,.04),transparent 68%)!important}
 html.black .celebrate{background:rgba(0,0,0,.85)}
 html.black .qreader.qdark{background:#000!important}
 </style>
@@ -1757,7 +1763,7 @@ html.black .qreader.qdark{background:#000!important}
   </div></div>
   <div class="sgroup" id="sg-look"><div class="sg-h"><span class="ico c-violet" data-i="sparkles" data-s="15"></span>Appearance</div><div class="sg-body">
   <div class="card"><h3><span class="ico c-violet" data-i="sparkles"></span><span class="sp">Appearance<br><span style="font-size:12px;color:var(--mu);font-weight:500">Theme, text size and language</span></span></h3>
-   <label>Style</label><div class="daychips" id="stChips"></div><label>Theme</label><div class="daychips" id="thChips"></div><label>Color</label><div class="acc-grid" id="accChips"></div><label>Text size</label><div class="daychips" id="fsChips"></div><label>Language</label><div class="daychips" id="lgChips"></div></div>
+   <div id="stChips" hidden></div><label>Theme</label><div class="daychips" id="thChips"></div><label>Color</label><div class="acc-grid" id="accChips"></div><label>Text size</label><div class="daychips" id="fsChips"></div><label>Language</label><div class="daychips" id="lgChips"></div></div>
   <div class="setting dk-only" onclick="deskWMenu()"><span class="ico c-violet" data-i="sparkles"></span><div class="info" style="flex:1"><b>Desktop widgets</b><p>Today, prayers, tasks, habits and countdowns on your desktop</p></div><button class="btn ghost" onclick="event.stopPropagation();deskWMenu()">Add</button></div>
   <div class="setting ph-only"><span class="ico c-teal" data-i="sparkles"></span><div class="info" style="flex:1"><b>Home screen widgets</b><p>Glass or black, transparency, corners, margins, day countdowns</p></div><button class="btn ghost" onclick="wgGallery()">Customize</button></div>
   </div></div>
@@ -5103,7 +5109,7 @@ const ACC_P=[['slate','رمادي','Slate','#475569','#334155','#CBD5E1','#33415
 function accApply(light){const R=document.documentElement.style,a=ACC_P.find(x=>x[0]===S.acc);
  ['--a1','--grad','--au1','--au2','--tint'].forEach(k=>R.removeProperty(k));document.documentElement.classList.toggle('acc-on',!!a);if(!a)return;
  R.setProperty('--a1',light?a[6]:a[5]);R.setProperty('--grad','linear-gradient(135deg,'+a[3]+','+a[4]+')');R.setProperty('--au1',a[7]);R.setProperty('--au2',a[3]);R.setProperty('--tint',a[7])}
-function applyTheme(){const t=S.theme||'dark',cream=t==='cream',light=cream||t==='light'||(t==='auto'&&matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.toggle('light',light);document.documentElement.classList.toggle('cream',cream);document.documentElement.classList.toggle('black',t==='black');creamCss(cream,light&&!cream);{const st=S.style||'glass',gl=st!=='classic';document.documentElement.classList.toggle('glass',gl);document.documentElement.classList.toggle('g-clear',st==='clear');document.documentElement.classList.toggle('g-tint',st==='tint');try{accApply(light)}catch(e){}}
+function applyTheme(){const t=S.theme||'dark',cream=t==='cream',light=cream||t==='light'||(t==='auto'&&matchMedia&&matchMedia('(prefers-color-scheme: light)').matches);document.documentElement.classList.toggle('light',light);document.documentElement.classList.toggle('cream',cream);document.documentElement.classList.toggle('black',t==='black');creamCss(cream,light&&!cream);{const st='glass',gl=true;document.documentElement.classList.toggle('glass',gl);document.documentElement.classList.toggle('g-clear',st==='clear');document.documentElement.classList.toggle('g-tint',st==='tint');try{accApply(light)}catch(e){}}
  let m=document.querySelector('meta[name=theme-color]');if(!m){m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m)}const _gs=(S.style||'glass')!=='classic';m.content=t==='black'?'#000000':cream?(_gs?'#F3EADA':'#F6EFE2'):light?(_gs?'#EEF0FA':'#F4F5FA'):(_gs?'#070914':'#0A0D17');
  document.body.style.zoom=S.fs||1}
 function drawAppearance(){const mk=(id,opts,cur,fn)=>{const c=document.getElementById(id);if(!c)return;c.innerHTML=opts.map(([v,n])=>`<button class="${cur===v?'on':''}" data-v="${v}">${T(n)}</button>`).join('');c.querySelectorAll('button').forEach(b=>b.onclick=()=>fn(b.dataset.v))};
@@ -5781,7 +5787,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=185;
+const APP_VERSION=186;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
