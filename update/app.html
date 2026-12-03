@@ -1404,6 +1404,30 @@ html.cream .g-wk>small{color:#6B4706}
 .qs-md button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:0;border-top:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:15px;text-align:start}.qs-md button:first-child{border-top:0}
 .qs-md .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--bd2,var(--mu));box-sizing:border-box;flex:none}.qs-md button.on .rd{border:6px solid var(--a1)}
 .qs-tg{margin-bottom:6px}
+/* v167 mushaf index tabs */
+.qx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.qx-tabs button{min-height:44px;border-radius:14px;border:1px solid var(--bd);background:var(--s1);color:var(--tx);font:inherit;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 4px}
+.qx-tabs button.on{background:var(--grad);color:white;border-color:transparent}
+.qx-jh{font-size:12.5px;font-weight:800;color:var(--mu);margin:14px 4px 6px}
+.qtxt{font-family:var(--qfont,'QuranClear'),'Amiri',serif;direction:rtl}
+.qx-q{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;border:0;border-bottom:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;text-align:start;padding:6px 4px}
+.qx-q.cur{background:var(--s2);border-radius:14px}.qx-pie{color:var(--a1);flex:none;display:grid}
+.qx-qt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.qx-qt b{font-size:18px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.7}.qx-qt small{font-size:12px;color:var(--mu)}
+.qx-kh.card{display:flex;flex-direction:column;gap:8px}.qx-khh{display:flex;justify-content:space-between;align-items:baseline}.qx-khh b{font-size:18px}.qx-khh span{font-size:13px;color:var(--mu)}
+.qx-ft{display:flex;flex-direction:column;gap:2px;width:100%;border:1px solid var(--bd);border-radius:14px;background:var(--s2);padding:10px 12px;color:var(--tx);font:inherit;text-align:start}
+.qx-ft small{font-size:11.5px;color:var(--mu);font-weight:700}.qx-ft span{display:flex;justify-content:space-between;gap:8px}.qx-ft b{font-size:15px}.qx-ft i{font-style:normal;font-size:12.5px;color:var(--mu)}.qx-ft em{font-style:normal;font-size:17px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qx-bar{height:8px;border-radius:4px;background:var(--s2);overflow:hidden;margin-top:6px}.qx-bar i{display:block;height:100%;background:var(--grad)}
+.qx-done{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;background:rgba(4,120,87,.12);color:#047857;font-weight:800}
+html:not(.light) .qx-done{color:#34D399}
+.qx-days{display:flex;flex-direction:column;max-height:55vh;overflow:auto;margin:10px 0}
+.qx-day{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--bd)}.qx-day b{font-size:14px}.qx-day small{grid-column:1/3;font-size:12px;color:var(--mu)}.qx-day i{grid-row:1/3;grid-column:3;font-style:normal;font-size:12.5px;color:var(--mu);font-weight:700}
+.qx-day.cur{background:var(--s2);border-radius:12px;padding:10px}
+.qx-list.card{padding:4px 14px}.qx-r{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;border:0;border-top:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;text-align:start}.qx-r:first-child{border-top:0}.qx-r:disabled{opacity:1;color:var(--tx)}
+.qx-r .tx{flex:1;min-width:0;display:flex;flex-direction:column}.qx-r small{font-size:12px;color:var(--mu)}
+.qx-v.card{display:flex;flex-direction:column;gap:6px;width:100%;text-align:start;font:inherit;color:var(--tx);margin-bottom:8px}
+.qx-v .qtxt{font-size:19px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.qx-v small{font-size:12px;color:var(--mu)}
+.qx-nt{font-size:15px;font-weight:600;line-height:1.6}
+.qx-emp.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 16px;color:var(--mu)}.qx-emp b{color:var(--tx)}
 </style>
 </head>
 <body>
@@ -3628,7 +3652,49 @@ const arNum=n=>String(n);// Ahmed (Nov 17): Western digits 123 everywhere, not �
 const latD=x=>String(x).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g,'%');
 function qPos(){S.qr=S.qr||{s:1,a:1,fs:26};return S.qr}
 function mushafHtml(){if(!QD){quranData().then(()=>{if(fTab==='mushaf')renderFaith()}).catch(()=>{const el=document.getElementById('faithBody');if(el&&fTab==='mushaf')el.innerHTML=`<div class="card"><b>${T('Could not load the Quran. Connect to the internet once, then it works offline.')}</b></div>`});return `<div class="card" style="text-align:center"><div class="sub">${T('Loading the Mushaf…')}</div></div>`}
- return qView.s?surahHtml(qView.s):quranIndexHtml()}
+ return qView.s?surahHtml(qView.s):qxWrap()}
+// ===== v167 MUSHAF INDEX TABS: chapters, quarters, khatmah day plan, bookmarks, starred, notes =====
+const QMAQ=[[1,1],[2,26],[2,44],[2,60],[2,75],[2,92],[2,106],[2,124],[2,142],[2,158],[2,177],[2,189],[2,203],[2,219],[2,233],[2,243],[2,253],[2,263],[2,272],[2,283],[3,15],[3,33],[3,52],[3,75],[3,93],[3,113],[3,133],[3,153],[3,171],[3,186],[4,1],[4,12],[4,24],[4,36],[4,58],[4,74],[4,88],[4,100],[4,114],[4,135],[4,148],[4,163],[5,1],[5,12],[5,27],[5,41],[5,51],[5,67],[5,82],[5,97],[5,109],[6,13],[6,36],[6,59],[6,74],[6,95],[6,111],[6,127],[6,141],[6,151],[7,1],[7,31],[7,47],[7,65],[7,88],[7,117],[7,142],[7,156],[7,171],[7,189],[8,1],[8,22],[8,41],[8,61],[9,1],[9,19],[9,34],[9,46],[9,60],[9,75],[9,93],[9,111],[9,122],[10,11],[10,26],[10,53],[10,71],[10,90],[11,6],[11,24],[11,41],[11,61],[11,84],[11,108],[12,7],[12,30],[12,53],[12,77],[12,101],[13,5],[13,19],[13,35],[14,10],[14,28],[15,1],[15,50],[16,1],[16,30],[16,51],[16,75],[16,90],[16,111],[17,1],[17,23],[17,50],[17,70],[17,99],[18,17],[18,32],[18,51],[18,75],[18,99],[19,22],[19,59],[20,1],[20,55],[20,83],[20,111],[21,1],[21,29],[21,51],[21,83],[22,1],[22,19],[22,38],[22,60],[23,1],[23,36],[23,75],[24,1],[24,21],[24,35],[24,53],[25,1],[25,21],[25,53],[26,1],[26,52],[26,111],[26,181],[27,1],[27,27],[27,56],[27,82],[28,12],[28,29],[28,51],[28,76],[29,1],[29,26],[29,46],[30,1],[30,31],[30,54],[31,22],[32,11],[33,1],[33,18],[33,31],[33,51],[33,60],[34,10],[34,24],[34,46],[35,15],[35,41],[36,28],[36,60],[37,22],[37,83],[37,145],[38,21],[38,52],[39,8],[39,32],[39,53],[40,1],[40,21],[40,41],[40,66],[41,9],[41,25],[41,47],[42,13],[42,27],[42,51],[43,24],[43,57],[44,17],[45,12],[46,1],[46,21],[47,10],[47,33],[48,18],[49,1],[49,14],[50,27],[51,31],[52,24],[53,26],[54,9],[55,1],[56,1],[56,75],[57,16],[58,1],[58,14],[59,11],[60,7],[62,1],[63,4],[65,1],[66,1],[67,1],[68,1],[69,1],[70,19],[72,1],[73,20],[75,1],[76,19],[78,1],[80,1],[82,1],[84,1],[87,1],[90,1],[94,1],[100,9]];
+function qxRub(s,a){let r=0;for(let i=0;i<240;i++){const m=QMAQ[i];if(m[0]<s||(m[0]===s&&m[1]<=a))r=i;else break}return r}
+function qxRubTxt(r){const h=Math.floor(r/4)+1,q=r%4;return q===0?dzL('الحزب '+h,'Hizb '+h):(q===1?'¼':q===2?'½':'¾')+' '+dzL('الحزب '+h,'Hizb '+h)}
+function qxPie(q){const a=q*Math.PI/2,x=12+9*Math.sin(a),y=12-9*Math.cos(a);return `<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".45"/>${q===0?'<circle cx="12" cy="12" r="9" fill="currentColor"/>':`<path d="M12 12 L12 3 A9 9 0 ${q>2?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z" fill="currentColor"/>`}</svg>`}
+function qxWords(s,a,n){return QD.c[s-1][2][a-1].split(' ').slice(0,n||6).join(' ')}
+const QX_T=()=>[['ch',dzL('السور','Chapters'),'list'],['q',dzL('الأرباع','Quarters'),'grid'],['kh',dzL('الختمة','Khatmah'),'target'],['bm',dzL('العلامات','Bookmarks'),'bookmark'],['st',dzL('المميّزة','Starred'),'star'],['nt',dzL('الملاحظات','Notes'),'pen']];
+function qxTab(){return S.qIdx||'ch'}
+function qxSet(t){S.qIdx=t;save();qxRefresh();scrollTo(0,0);const o=document.getElementById('qIdx');if(o)o.querySelector('.qx-body').scrollTop=0}
+function qxRefresh(){const o=document.getElementById('qIdx');if(o&&o.classList.contains('on')){o.querySelector('.qx-body').innerHTML=qxWrap();return}if(fTab==='mushaf'&&!qView.s)renderFaith()}
+function qxWrap(){const t=qxTab();return `<div class="qx-tabs">${QX_T().map(([k,l,i])=>`<button class="${k===t?'on':''}" onclick="qxSet('${k}')">${ic(i,16)}${l}</button>`).join('')}</div><div class="qx-c">${t==='q'?qxQuarters():t==='kh'?qxKhatmah():t==='bm'?qxBookmarks():t==='st'?qxStarred():t==='nt'?qxNotes():quranIndexHtml()}</div>`}
+function qxGo(s,a){const o=document.getElementById('qIdx');if(o)o.classList.remove('on');openPage(pageOf(s,a),[s,a])}
+function qxQuarters(){const P=qPos(),cur=qPages()[P.lp||1][0],cr=qxRub(cur[0],cur[1]);let h='';
+ QMAQ.forEach(([s,a],r)=>{if(r%8===0){const j=r/8+1;h+=`<div class="qx-jh">${dzL('الجزء '+j,'Juz '+j)}</div>`}
+  h+=`<button class="qx-q ${r===cr?'cur':''}" onclick="qxGo(${s},${a})"><span class="qx-pie">${qxPie(r%4)}</span><span class="qx-qt"><b class="qtxt">${esc(qxWords(s,a,7))}</b><small>${qxRubTxt(r)} · ${SURAH_AR[s-1]}: ${a} · ${dzL('صفحة ','Page ')}${pageOf(s,a)}</small></span></button>`});return h}
+function qxPgStart(p){const L=qPages()[Math.max(1,Math.min(604,p))];return L[0]}
+function qxPgEnd(p){const L=qPages()[Math.max(1,Math.min(604,p))];return L[L.length-1]}
+function qxKhatmah(){const K=kh();if(K.page>=604)return `<div class="card"><h3>${ic('check',18)}${dzL('خلّصت الختمة، ما شاء الله','Khatmah complete, masha’Allah')}</h3><button class="btn wide" onclick="fTab='quran';renderFaith()">${dzL('ابدأ ختمة جديدة','Start a new khatmah')}</button></div>`;
+ const qp=dayRec().qp||0,tg=khTarget(),el=Math.max(0,Math.floor((new Date(today()+'T12:00')-new Date(K.start+'T12:00'))/864e5)),a=Math.max(1,K.page-qp+1),b=Math.min(604,a+tg-1),done=qp>=tg,[s1,a1]=qxPgStart(a),[s2,a2]=qxPgEnd(b);
+ return `<div class="card qx-kh"><div class="qx-khh"><b>${dzL('اليوم '+(el+1),'Day '+(el+1))}</b><span>${dzL('من '+K.days+' يوم','of '+K.days+' days')}</span></div>
+ <button class="qx-ft" onclick="qxGo(${s1},${a1})"><small>${dzL('من','From')}</small><span><b>${SURAH_AR[s1-1]}: ${a1}</b><i>${dzL('صفحة ','Page ')}${a}</i></span><em class="qtxt">${esc(qxWords(s1,a1,6))}</em></button>
+ <button class="qx-ft" onclick="qxGo(${s2},${a2})"><small>${dzL('لحد','To')}</small><span><b>${SURAH_AR[s2-1]}: ${a2}</b><i>${dzL('صفحة ','Page ')}${b}</i></span><em class="qtxt">${esc(qxWords(s2,a2,6))}</em></button>
+ <div class="qx-bar"><i style="width:${Math.min(100,qp/tg*100)}%"></i></div><div class="sub" style="margin:4px 0 12px">${dzL('قريت '+Math.min(qp,tg)+' من '+arPages(tg)+' النهارده','Read '+Math.min(qp,tg)+' of '+tg+' pages today')}</div>
+ ${done?`<div class="qx-done">${ic('check',16,'',3)}${dzL('خلّصت ورد اليوم ده','This day is done')}</div>`:`<button class="btn wide" onclick="qxCompleteDay()">${ic('check',17)}${dzL('خلّصت اليوم ده','Complete this day')}</button>`}</div>
+ <div class="opts"><button onclick="qxAllDays()"><span class="ico c-blue">${ic('calendar',18)}</span>${dzL('كل الأيام','All days')}</button><button onclick="fTab='quran';const o=document.getElementById('qIdx');if(o)o.classList.remove('on');closeReader&&closeReader();go('faith');renderFaith()"><span class="ico c-amber">${ic('target',18)}</span>${dzL('إعدادات الختمة','Khatmah settings')}</button></div>`}
+function qxCompleteDay(){const K=kh(),qp=dayRec().qp||0,tg=khTarget(),left=Math.max(0,tg-qp);if(!left)return;
+ askConfirm(dzL('تعلّم ورد النهارده إنه خلص؟ هتتحسب '+arPages(left)+' كمان.','Mark today’s reading as done? '+left+' more pages will count.'),dzL('خلّصته','Done'),()=>{khAdd(left);save();toast(dzL('تقبّل الله، ورد النهارده خلص','May Allah accept it. Today’s reading is done'),'check');qxRefresh();try{render()}catch(e){}})}
+function qxAllDays(){const K=kh(),qp=dayRec().qp||0,el=Math.max(0,Math.floor((new Date(today()+'T12:00')-new Date(K.start+'T12:00'))/864e5)),P=document.getElementById('askPanel');
+ let a=Math.max(1,K.page-qp+1),rows='',d=el+1;const daysLeft=Math.max(1,K.days-el);let left=604-a+1;
+ for(let i=0;i<daysLeft&&a<=604;i++,d++){const n=Math.ceil(left/(daysLeft-i)),b=Math.min(604,a+n-1),[s1,a1]=qxPgStart(a),[s2,a2]=qxPgEnd(b);
+  rows+=`<div class="qx-day ${i===0?'cur':''}"><b>${dzL('اليوم '+d,'Day '+d)}</b><small>${dzL('من '+SURAH_AR[s1-1]+': '+a1+' لحد '+SURAH_AR[s2-1]+': '+a2,'From '+SURAH_AR[s1-1]+': '+a1+' to '+SURAH_AR[s2-1]+': '+a2)}</small><i><bdi dir="ltr">${a}–${b}</bdi></i></div>`;left-=b-a+1;a=b+1}
+ P.innerHTML=`<h3>${ic('calendar',18)}${dzL('كل الأيام','All days')}</h3><div class="sub">${dzL('الأيام الجاية لحد ما تختم، الصفحات متوزعة بالتساوي.','The days left until you finish, with pages split evenly.')}</div><div class="qx-days">${rows}</div><div class="row"><button class="btn" onclick="closeAsk()">${dzL('تمام','OK')}</button></div>`;document.getElementById('askSheet').classList.add('on')}
+function qxBookmarks(){const cb=qvCB(),L=qBM();
+ let h=`<div class="card qx-list">${QB_C.map(([k,ar,en,c])=>{const b=cb[k];return `<button class="qx-r" ${b?`onclick="qxGo(${b.s},${b.a})"`:'disabled'}><span class="va-bi" style="color:${c}">${ic('bookmark',20)}</span><span class="tx"><b>${dzL(ar,en)}</b><small>${b?qvDate(b.at)+' · '+qvRef(b.s,b.a)+' · '+dzL('صفحة ','Page ')+b.pg:dzL('فاضية، اضغط مطوّل على أي آية تحطها','Empty, long-press any verse to set it')}</small></span></button>`}).join('')}</div>`;
+ return h+(L.length?qBmHtml():'')}
+function qxStarred(){const L=qvStars().slice().sort((x,y)=>x.s-y.s||x.a-y.a);if(!L.length)return emptyHtml?`<div class="card qx-emp">${ic('star',28)}<b>${dzL('مافيش آيات مميّزة لسه','No starred verses yet')}</b><span>${dzL('اضغط مطوّل على آية واختار النجمة.','Long-press a verse and tap the star.')}</span></div>`:'';
+ let h='',last=0;L.forEach(x=>{if(x.s!==last){h+=`<div class="qx-jh">${dzL('سورة ','Surah ')+SURAH_AR[x.s-1]}</div>`;last=x.s}
+  h+=`<button class="card qx-v" onclick="qxGo(${x.s},${x.a})"><span class="qtxt">${esc(QD.c[x.s-1][2][x.a-1])} ﴿${x.a}﴾</span><small>${qvRef(x.s,x.a)} · ${dzL('صفحة ','Page ')}${pageOf(x.s,x.a)}</small></button>`});return h}
+function qxNotes(){const N=qvNotes(),ks=Object.keys(N).map(k=>k.split(':').map(Number)).sort((x,y)=>x[0]-y[0]||x[1]-y[1]);
+ if(!ks.length)return `<div class="card qx-emp">${ic('pen',28)}<b>${dzL('مافيش ملاحظات لسه','No notes yet')}</b><span>${dzL('اضغط مطوّل على آية واختار «ضيف ملاحظة».','Long-press a verse and tap “Add a note”.')}</span></div>`;
+ return ks.map(([s,a])=>`<button class="card qx-v" onclick="qxGo(${s},${a});setTimeout(()=>ayahMenu(${s},${a}),500)"><b class="qx-nt">${esc(N[s+':'+a].t)}</b><small>${qvRef(s,a)} · ${qvDate(N[s+':'+a].at)}</small></button>`).join('')}
+
 function quranIndexHtml(){const P=qPos(),q=qSearch.trim();const list=SURAH_AR.map((n,i)=>[i+1,n]).filter(([i,n])=>!q||n.includes(q)||String(i)===q);
  return `<button class="card q-cont" onclick="openPage(${P.lp||pageOf(P.s,P.a)})"><span class="ico c-green">${ic('book',20)}</span><span style="flex:1;text-align:start"><b>${T('Continue reading')}</b><i>${T('Page')} ${P.lp||pageOf(P.s,P.a)} · ${SURAH_AR[(qPages()[P.lp||pageOf(P.s,P.a)][0][0])-1]}</i></span>${ic('chevron',16)}</button>
  ${qWirdHtml()}${qBmHtml()}
@@ -5272,7 +5338,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=166;
+const APP_VERSION=167;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
