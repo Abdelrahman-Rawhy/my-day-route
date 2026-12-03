@@ -1,7 +1,7 @@
 {
- "v": 170,
- "note": "New in Settings → Appearance: 4 glass styles (frosted, clear, tinted, solid) and 14 colors (Slate, Sage, Olive, Desert, Saffron, Terracotta, Emerald, Teal, Blue, Purple, Rose, Maroon, Mocha, Oud). Buttons, highlights and the background glow follow the color in every theme.",
- "note_ar": "جديد في الإعدادات ← المظهر: 4 أشكال زجاج (مثلّج، شفاف، ملوّن، عادي) و14 لون (رمادي، مريمية، زيتوني، صحراوي، زعفراني، طوبي، زمردي، فيروزي، أزرق، بنفسجي، وردي، عنابي، موكا، عود). الأزرار والتلوين والإضاءة في الخلفية بتمشي مع اللون في كل الثيمات.",
+ "v": 171,
+ "note": "Widget gallery: Settings → Home screen widgets now shows every widget with a preview, a text color and an \"Add to home screen\" button. 4 new widgets are coming with the next app update: big clock, clock with next prayer, the day in Arabic calligraphy, and verse of the day.",
+ "note_ar": "معرض الويدجت: الإعدادات ← ويدجت الشاشة الرئيسية بقى بيوري كل الويدجت بشكلها، ولون للكلام، وزرار «ضيفه للشاشة». و4 ويدجت جديدة جاية مع تحديث التطبيق الجاي: ساعة كبيرة، الساعة والصلاة الجاية، اليوم بالخط العربي، وآية اليوم.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",

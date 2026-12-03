@@ -53,7 +53,7 @@ public abstract class RouteWidgetBase extends AppWidgetProvider {
     protected abstract Variant[] variants();
 
     public static void refreshAll(Context ctx) {
-        Class<?>[] classes = { RouteWidget.class, PrayerWidget.class, StepWidget.class, PrayerDayWidget.class, TasksWidget.class, HabitsWidget.class, CountdownWidget.class, FaithWidget.class };
+        Class<?>[] classes = { RouteWidget.class, PrayerWidget.class, StepWidget.class, PrayerDayWidget.class, TasksWidget.class, HabitsWidget.class, CountdownWidget.class, FaithWidget.class, ClockWidget.class, ClockPrayerWidget.class, DayWidget.class, VerseWidget.class };
         AppWidgetManager mgr = AppWidgetManager.getInstance(ctx);
         for (Class<?> c : classes) {
             int[] ids = mgr.getAppWidgetIds(new ComponentName(ctx, c));

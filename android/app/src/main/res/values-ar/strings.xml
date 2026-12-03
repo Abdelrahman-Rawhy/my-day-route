@@ -18,4 +18,12 @@
     <string name="w_step_desc">خطوتك الحالية مع زرار علامة صح</string>
     <string name="w_faith_label">إيمانيات اليوم</string>
     <string name="w_faith_desc">أذكار الوقت، ورد القرآن النهارده، والتسبيح؛ اضغط على أي صف يفتحه</string>
+    <string name="w_clock_label">ساعة كبيرة</string>
+    <string name="w_clock_desc">الساعات فوق الدقايق بأرقام كبيرة رفيعة، والتاريخ تحتها</string>
+    <string name="w_clockp_label">الساعة والصلاة الجاية</string>
+    <string name="w_clockp_desc">الوقت والتاريخ وعدّاد للصلاة الجاية</string>
+    <string name="w_day_label">اليوم بالخط العربي</string>
+    <string name="w_day_desc">اسم اليوم بخط الرقعة مع التاريخ الميلادي والهجري</string>
+    <string name="w_vod_label">آية اليوم</string>
+    <string name="w_vod_desc">آية جديدة كل يوم، اضغط تفتحها في المصحف</string>
 </resources>

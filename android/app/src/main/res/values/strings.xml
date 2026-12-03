@@ -22,4 +22,12 @@
     <string name="w_cd_desc">Days left to your dates, goals, Ramadan and Eid</string>
     <string name="w_faith_label">Faith today</string>
     <string name="w_faith_desc">Adhkar for now, today\'s Quran pages and tasbih; tap a row to open it</string>
+    <string name="w_clock_label">Big clock</string>
+    <string name="w_clock_desc">Hours over minutes in big thin numbers, with the date</string>
+    <string name="w_clockp_label">Clock and next prayer</string>
+    <string name="w_clockp_desc">The time, the date and a countdown to the next prayer</string>
+    <string name="w_day_label">Day in calligraphy</string>
+    <string name="w_day_desc">Today\'s name in Arabic calligraphy with the Gregorian and Hijri dates</string>
+    <string name="w_vod_label">Verse of the day</string>
+    <string name="w_vod_desc">A new verse every day; tap to open it in the Mushaf</string>
 </resources>

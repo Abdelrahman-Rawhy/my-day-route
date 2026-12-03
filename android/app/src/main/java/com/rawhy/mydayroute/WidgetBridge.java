@@ -33,4 +33,25 @@ public class WidgetBridge extends Plugin {
         ret.put("data", pending);
         call.resolve(ret);
     }
+
+    /** Ask the launcher to add one of our widgets to the home screen (Android 8+, if the launcher supports it). */
+    @PluginMethod
+    public void pin(PluginCall call) {
+        JSObject ret = new JSObject();
+        boolean ok = false;
+        try {
+            String t = call.getString("type", "");
+            Class<?> cls = "route".equals(t) ? RouteWidget.class : "prayer".equals(t) ? PrayerWidget.class : "step".equals(t) ? StepWidget.class
+                : "pday".equals(t) ? PrayerDayWidget.class : "tasks".equals(t) ? TasksWidget.class : "habits".equals(t) ? HabitsWidget.class
+                : "cd".equals(t) ? CountdownWidget.class : "faith".equals(t) ? FaithWidget.class : "clock".equals(t) ? ClockWidget.class
+                : "clockp".equals(t) ? ClockPrayerWidget.class : "day".equals(t) ? DayWidget.class : "vod".equals(t) ? VerseWidget.class : null;
+            if (cls != null && android.os.Build.VERSION.SDK_INT >= 26) {
+                android.appwidget.AppWidgetManager mgr = android.appwidget.AppWidgetManager.getInstance(getContext());
+                if (mgr.isRequestPinAppWidgetSupported()) ok = mgr.requestPinAppWidget(new android.content.ComponentName(getContext(), cls), null, null);
+            }
+        } catch (Exception ignored) {
+        }
+        ret.put("ok", ok);
+        call.resolve(ret);
+    }
 }

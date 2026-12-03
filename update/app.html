@@ -1483,6 +1483,20 @@ html.g-clear.light .card,html.g-clear.light .stat,html.g-clear.light .setting,ht
 html.g-clear .aurora i{opacity:.6!important}
 html.g-tint .card,html.g-tint .stat,html.g-tint .setting,html.g-tint .ftask,html.g-tint .quote{background:linear-gradient(160deg,color-mix(in srgb,var(--tint,#8D72FF) 16%,transparent),color-mix(in srgb,var(--tint,#8D72FF) 6%,transparent))!important;border-color:color-mix(in srgb,var(--tint,#8D72FF) 30%,transparent)!important}
 html.g-tint.light .card,html.g-tint.light .stat,html.g-tint.light .setting,html.g-tint.light .ftask,html.g-tint.light .quote{background:linear-gradient(160deg,color-mix(in srgb,var(--tint,#8D72FF) 12%,#fff),color-mix(in srgb,var(--tint,#8D72FF) 5%,#fff))!important}
+/* v171 widget gallery */
+.wgg-set.card{display:flex;flex-direction:column;gap:10px}.wgg-c{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.wgg-c .acc i{box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--bd2,var(--bd))}
+.wgg-it.card{display:flex;flex-direction:column;gap:10px}
+.wgg-pv{border-radius:22px;min-height:120px;display:flex;padding:14px;background:linear-gradient(300deg,rgba(255,255,255,.18),rgba(255,255,255,.04)),linear-gradient(135deg,#1d2347,#0e3a4a);overflow:hidden}
+.wgg-pv.blk{background:#1c1c1e}
+.wgp-in{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;text-align:center;min-width:0}
+.wgp-big{font-family:system-ui,sans-serif;font-weight:200;font-size:56px;line-height:.95;letter-spacing:-1px}
+.wgp-mid{font-family:system-ui,sans-serif;font-weight:200;font-size:46px;line-height:1}
+.wgp-ruq{font-family:'Aref Ruqaa',Amiri,serif;font-size:44px;line-height:1.3;font-weight:700}
+.wgp-v{font-family:var(--qfont,'QuranClear'),Amiri,serif;font-size:18px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;direction:rtl}
+.wgp-gen{opacity:.85}.wgp-in small{font-size:12px}
+.wgg-tx{display:flex;flex-direction:column;gap:2px}.wgg-tx b{font-size:15.5px}.wgg-tx small{font-size:12.5px;color:var(--mu)}
+.wgg-new{font-size:11px;font-weight:800;color:white;background:var(--grad);padding:2px 8px;border-radius:99px;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -1649,7 +1663,7 @@ html.g-tint.light .card,html.g-tint.light .stat,html.g-tint.light .setting,html.
   <div class="card"><h3><span class="ico c-violet" data-i="sparkles"></span><span class="sp">Appearance<br><span style="font-size:12px;color:var(--mu);font-weight:500">Theme, text size and language</span></span></h3>
    <label>Style</label><div class="daychips" id="stChips"></div><label>Theme</label><div class="daychips" id="thChips"></div><label>Color</label><div class="acc-grid" id="accChips"></div><label>Text size</label><div class="daychips" id="fsChips"></div><label>Language</label><div class="daychips" id="lgChips"></div></div>
   <div class="setting dk-only" onclick="deskWMenu()"><span class="ico c-violet" data-i="sparkles"></span><div class="info" style="flex:1"><b>Desktop widgets</b><p>Today, prayers, tasks, habits and countdowns on your desktop</p></div><button class="btn ghost" onclick="event.stopPropagation();deskWMenu()">Add</button></div>
-  <div class="setting ph-only"><span class="ico c-teal" data-i="sparkles"></span><div class="info" style="flex:1"><b>Home screen widgets</b><p>Glass or black, transparency, corners, margins, day countdowns</p></div><button class="btn ghost" onclick="openWidgetSet()">Customize</button></div>
+  <div class="setting ph-only"><span class="ico c-teal" data-i="sparkles"></span><div class="info" style="flex:1"><b>Home screen widgets</b><p>Glass or black, transparency, corners, margins, day countdowns</p></div><button class="btn ghost" onclick="wgGallery()">Customize</button></div>
   </div></div>
   <div class="sgroup" id="sg-privacy"><div class="sg-h"><span class="ico c-indigo" data-i="lock" data-s="15"></span>Privacy & security</div><div class="sg-body">
   <div class="setting" id="bioRow" style="display:none"><span class="ico c-teal" data-i="fingerprint"></span><div class="info" style="flex:1"><b>Fingerprint for journal</b><p id="bioTxt">Unlock your journal with your fingerprint</p></div><button class="btn ghost" id="bioBtn" onclick="toggleBio()">Turn on</button></div>
@@ -5502,7 +5516,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=170;
+const APP_VERSION=171;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6039,12 +6053,43 @@ async function joinFromLink(code){code=normCode(code);if(!CODE_RE.test(code)){to
  go('family');askConfirm(dzL('تنضم للعيلة اللي بعتتلك الدعوة؟'+(S.name?'':'\nهتقدر تكتب اسمك بعدها.'),'Join the family that invited you?'),dzL('انضم','Join'),async()=>{if(!S.name)S.name=dzL('عضو جديد','New member');await joinFamily(code)})}
 function openFromLink(u){if(!u)return;{const j=String(u).match(/:\/\/open\/join\/([A-Za-z0-9-]+)/);if(j){joinFromLink(decodeURIComponent(j[1]));return}}const m=String(u).match(/:\/\/open\/([a-z]+)/);if(!m)return;const w=m[1];closeSheets&&closeSheets();
  if(w==='tasks'||w==='add'){go('tasks');tdMode='list';tdView='today';renderTasks();if(w==='add')setTimeout(()=>{const i=document.getElementById('tdIn');if(i)i.focus()},400)}
- else if(w==='prayers'){go('faith');fTab='prayers';renderFaith()}else if(w==='adhkar'){openAdhkar(adkDefault())}else if(w==='mushaf'){go('faith');fTab='quran';renderFaith();setTimeout(()=>{try{qContinue()}catch(e){}},300)}else if(w==='tasbih'){go('faith');fTab='tasbih';renderFaith()}else if(w==='habits')go('goals');else if(w==='cds')openWidgetSet();else if(w==='today')go('today')}
+ else if(w==='prayers'){go('faith');fTab='prayers';renderFaith()}else if(w==='adhkar'){openAdhkar(adkDefault())}else if(w==='mushaf'){go('faith');fTab='quran';renderFaith();setTimeout(()=>{try{qContinue()}catch(e){}},300)}else if(w==='tasbih'){go('faith');fTab='tasbih';renderFaith()}else if(w==='habits')go('goals');else if(w==='cds')openWidgetSet();else if(w==='today')go('today');else if(w==='vod'){go('faith');fTab='mushaf';renderFaith();quranData().then(()=>{const [s,a]=qrVod();openPage(pageOf(s,a),[s,a])}).catch(()=>{})}}
+// ===== v171 WIDGET GALLERY + data for the new widgets (big clock, clock + next prayer, day in calligraphy, verse of the day) =====
+const WG_C=[['#FFFFFF','أبيض','White'],['#F5E6C8','كريمي','Cream'],['#FCD34D','ذهبي','Gold'],['#A7F3D0','نعناعي','Mint'],['#BAE6FD','سماوي','Sky'],['#FBCFE8','وردي','Rose']];
+function wgExtra2(){const o={wgc:S.wgc||'#FFFFFF',hadj:S.hijriAdj||0};try{o.L={...widgetLabels(),vod:dzL('آية اليوم','Verse of the day'),vodOpen:dzL('افتح يومي عشان تتحمّل آية اليوم','Open Yawmi to load the verse of the day'),fajr:dzL('الفجر','Fajr')}}catch(e){}try{if(!QD){if(!window._wgQ){window._wgQ=1;quranData().then(()=>pushWidget()).catch(()=>{})}return o}const v=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()+i);const k=keyOf(d),[s,a]=qrVod(k);v.push([k,QD.c[s-1][2][a-1],dzL('سورة '+SURAH_AR[s-1]+': '+a,'Surah '+SURAH_AR[s-1]+': '+a)])}o.vod=v}catch(e){}return o}
+const WG_LIST=()=>[
+ ['clock',dzL('ساعة كبيرة','Big clock'),dzL('الساعات فوق الدقايق بأرقام كبيرة، والتاريخ تحتها','Hours over minutes in big numbers, with the date'),'new'],
+ ['clockp',dzL('الساعة والصلاة الجاية','Clock and next prayer'),dzL('الوقت والتاريخ وعدّاد للصلاة الجاية','The time, the date and a countdown to the next prayer'),'new'],
+ ['day',dzL('اليوم بالخط العربي','Day in calligraphy'),dzL('اسم اليوم بخط الرقعة مع التاريخ الميلادي والهجري','Today’s name in Ruqaa calligraphy with both dates'),'new'],
+ ['vod',dzL('آية اليوم','Verse of the day'),dzL('آية جديدة كل يوم، اضغط تفتحها في المصحف','A new verse every day; tap to open it'),'new'],
+ ['pday',dzL('صلوات اليوم','Prayers today'),dzL('الخمس صلوات ومواعيدها','The five prayers and their times')],
+ ['prayer',dzL('الصلاة الجاية','Next prayer'),dzL('الصلاة الجاية وعدّاد','The next prayer with a countdown')],
+ ['step',dzL('الخطوة الجاية','Next step'),dzL('خطوتك الجاية وتعلّمها من الشاشة','Your next step, tick it from the home screen')],
+ ['route',dzL('مسار النهارده','Today’s route'),dzL('خطوات النهارده','Today’s steps')],
+ ['tasks',dzL('المهام','Tasks'),dzL('مهامك وتعلّمها','Your tasks, tick them off')],
+ ['habits',dzL('العادات','Habits'),dzL('عاداتك وزوّد العدّاد','Your habits, add to the count')],
+ ['faith',dzL('إيمانيات اليوم','Faith today'),dzL('الأذكار والورد والتسبيح','Adhkar, wird and tasbih')],
+ ['cd',dzL('العدّادات','Countdowns'),dzL('الأيام الفاضلة للمناسبات','Days left to your events')]];
+function wgPrev(k){const c=S.wgc||'#FFFFFF',ar=S.lang==='ar',d=new Date(),hh=String(d.getHours()%12||12).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0'),soft='opacity:.8';
+ const P=PT||{},n=dvNowM(),nk=DV_K.find(x=>dvM(P[x])>n)||'fajr';
+ if(k==='clock')return `<div class="wgp-in" style="color:${c};flex-direction:column"><b class="wgp-big">${hh}</b><b class="wgp-big">${mm}</b><small style="${soft}">${d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})}</small></div>`;
+ if(k==='clockp')return `<div class="wgp-in" style="color:${c};justify-content:space-between"><b class="wgp-mid">${d.getHours()%12||12}:${mm}</b><span style="display:flex;flex-direction:column;align-items:flex-end;gap:2px"><small style="${soft}">${d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</small><b>${dvPN(nk)} ${fmt(P[nk]||'')}</b><small style="${soft}">${dzL('بعد ','in ')}${dvLeft(((dvM(P[nk])-n)+1440)%1440)}</small></span></div>`;
+ if(k==='day')return `<div class="wgp-in" style="color:${c};flex-direction:column"><b class="wgp-ruq">${ar?['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'][d.getDay()]:d.toLocaleDateString('en',{weekday:'long'})}</b><small style="${soft}">${d.toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}</small><small style="${soft}">${hijriTxt()}</small></div>`;
+ if(k==='vod'){let t='';try{const [s,a]=qrVod();t=QD.c[s-1][2][a-1]}catch(e){t='…'}return `<div class="wgp-in" style="color:${c};flex-direction:column"><small style="${soft}">${dzL('آية اليوم','Verse of the day')}</small><span class="wgp-v">﴿${esc(t)}﴾</span></div>`}
+ return `<div class="wgp-in wgp-gen" style="color:${c}">${ic(k==='pday'||k==='prayer'?'mosque':k==='faith'?'book':k==='tasks'?'check':k==='habits'?'target':k==='cd'?'calendar':'map',26)}</div>`}
+function wgGallery(){quranData().catch(()=>{});const O=qxOv();document.getElementById('qxTitle').textContent=dzL('ويدجت الشاشة الرئيسية','Home screen widgets');wgGalDraw();O.classList.add('on');SFX('up')}
+function wgGalDraw(){const O=document.getElementById('qIdx');if(!O)return;const cur=S.wgc||'#FFFFFF',w=WG();
+ O.querySelector('.qx-body').innerHTML=`<div class="card wgg-set"><b>${dzL('لون الكلام في الويدجت','Widget text color')}</b><div class="wgg-c">${WG_C.map(([h,ar,en])=>`<button class="acc ${cur===h?'on':''}" onclick="S.wgc='${h}';save();pushWidget();wgGalDraw()" aria-label="${dzL(ar,en)}"><i style="background:${h}"></i><small>${dzL(ar,en)}</small></button>`).join('')}</div><button class="link" onclick="qxClose();openWidgetSet()">${dzL('الشفافية والزوايا والخلفية…','Transparency, corners and background…')}</button></div>
+ ${WG_LIST().map(([k,n,dsc,isNew])=>`<div class="card wgg-it"><div class="wgg-pv ${w.s==='black'?'blk':''}">${wgPrev(k)}</div><div class="wgg-tx"><b>${n}${isNew?` <span class="wgg-new">${dzL('جديد','New')}</span>`:''}</b><small>${dsc}</small></div><button class="btn" onclick="wgPin('${k}')">${ic('plus',16)}${dzL('ضيفه للشاشة','Add to home screen')}</button></div>`).join('')}
+ <div class="sub" style="text-align:center;margin:8px 0 20px">${dzL('لو الزرار ماشتغلش: اضغط مطوّل على الشاشة الرئيسية ← ويدجت ← يومي.','If the button does nothing: long-press your home screen → Widgets → Yawmi.')}</div>`}
+async function wgPin(k){const neu=['clock','clockp','day','vod'].includes(k);if(!IS_NATIVE||!WIDGET){toast(dzL('الويدجت على تطبيق الموبايل بس','Widgets work in the phone app only'),'alert');return}
+ if(!WIDGET.pin){toast(dzL('حدّث التطبيق الأول عشان تضيف من هنا','Update the app first to add widgets from here'),'alert');return}
+ pushWidget();try{const r=await WIDGET.pin({type:k});if(r&&r.ok)toast(dzL('وافق على الرسالة، وهيتحط على الشاشة','Accept the prompt and it will be placed on your home screen'),'check');else toast(dzL('الشاشة الرئيسية بتاعتك مش بتدعم ده. اضغط مطوّل عليها ← ويدجت ← يومي','Your home screen doesn’t support this. Long-press it → Widgets → Yawmi'),'alert')}catch(e){toast(dzL('حدّث التطبيق الأول عشان تضيف من هنا','Update the app first to add widgets from here'),'alert')}}
 let wT=null;function pushWidget(){const DW=IS_DESK&&window.yawmiDesk.widgetData;if(!WIDGET&&!DW)return;clearTimeout(wT);const run=()=>{try{const now=new Date(),rec=dayRec();
  const steps=[];for(let i=0;i<2;i++){const d=new Date(now);d.setDate(d.getDate()+i);sorted(d).filter(t=>!t.prayer&&(i>0||!rec.done.includes(t.id))).forEach(t=>{const ms=atTime(d,i?t.time:effTime(t)).getTime();steps.push({id:i?'':t.id,n:T(t.name),t:ms,tt:wTT(ms)})})}
  const list=sorted(),done=rec.done.filter(id=>list.some(t=>t.id===id)).length;
  const todayList=list.filter(t=>!rec.done.includes(t.id)).map(t=>({id:t.id,n:T(tName(t)),t:atTime(now,effTime(t)).getTime(),tt:wTT(atTime(now,effTime(t)).getTime()),pts:t.pts,p:t.prayer?1:0}));
- const PAY={day:today(),today:todayList,sound:!!S.sound,prayers:prayerSchedule(3).filter(p=>p.t>Date.now()-6e4).map(p=>({n:T(p.n),t:p.t,tt:wTT(p.t)})),L:widgetLabels(),rtl:S.lang==='ar',...widgetExtra(),steps:steps.sort((a,b)=>a.t-b.t),done,total:list.length,pct:list.length?Math.round(done/list.length*100):0,updated:Date.now()};
+ const PAY={day:today(),today:todayList,sound:!!S.sound,prayers:prayerSchedule(3).filter(p=>p.t>Date.now()-6e4).map(p=>({n:T(p.n),t:p.t,tt:wTT(p.t)})),L:widgetLabels(),rtl:S.lang==='ar',...widgetExtra(),...wgExtra2(),steps:steps.sort((a,b)=>a.t-b.t),done,total:list.length,pct:list.length?Math.round(done/list.length*100):0,updated:Date.now()};
  if(DW){try{const t=today(),I=TD().items,fmtD=x=>x.due?tdDueTxt({due:x.due}):'';PAY.td={lists:TD().lists.map(l=>({id:l.id,n:l.name})),open:I.filter(x=>x.status!=='done').sort(tdSort).slice(0,120).map(x=>({id:x.id,n:x.t,l:x.list||null,d:x.due||'',dt:fmtD(x)+(x.time?' '+trS(fmt(x.time)):''),ov:x.due&&x.due<t?1:0,td:x.due===t?1:0,rem:x.time&&x.rem!=null?1:0,pri:x.pri||0,rep:x.rep?1:0,tg:x.tags||[]})),tags:[...new Set(I.filter(x=>x.status!=='done').flatMap(x=>x.tags||[]))].slice(0,30),days:{t,tm:tdAdd(t,1),w:tdAdd(t,7)},done:I.filter(x=>x.status==='done'&&x.doneAt&&keyOf(new Date(x.doneAt))===t).slice(-20).map(x=>({id:x.id,n:x.t,l:x.list||null})),L:{inbox:L('صندوق المهام','Inbox'),today:L('النهارده','Today'),tomorrow:L('بكرة','Tomorrow'),week:L('الـ 7 أيام الجاية','Next 7 days'),lists:L('القوايم','Lists'),tagsH:L('الوسوم','Tags'),all:L('كل المهام','All'),add:L('أضف مهمة','Add task'),done:L('اتعملت النهارده','Completed today'),empty:L('مفيش مهام هنا','No tasks here')}}}catch(e){}
   const H=document.documentElement;PAY.theme=H.classList.contains('cream')?'cream':H.classList.contains('light')?'light':'dark';window.yawmiDesk.widgetData(PAY)}
  if(WIDGET)WIDGET.setData({data:arSep(JSON.stringify(PAY))}).catch(()=>{})}catch(e){}};if(document.hidden)run();else wT=setTimeout(run,600)}
