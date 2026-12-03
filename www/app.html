@@ -1428,6 +1428,36 @@ html:not(.light) .qx-done{color:#34D399}
 .qx-v .qtxt{font-size:19px;line-height:1.9;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.qx-v small{font-size:12px;color:var(--mu)}
 .qx-nt{font-size:15px;font-weight:600;line-height:1.6}
 .qx-emp.card{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:26px 16px;color:var(--mu)}.qx-emp b{color:var(--tx)}
+/* v168 reader bars, overlay, themes */
+.qr-tb{display:flex;gap:4px;transition:opacity .2s}.qreader:not(.chrome-on) .qr-tb{opacity:0;pointer-events:none}
+.qr-bot.qr-nav{align-items:center;gap:10px;padding:8px 12px;border-radius:20px}
+.qr-nav .qb{flex:none;min-width:48px;min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:11px}
+.qr-nav .qb i{font-style:normal;font-size:10px;line-height:1}.qr-nav .qb:disabled{opacity:.4}
+.qr-sl{flex:1;min-width:0;position:relative;display:flex;align-items:center}.qr-sl input{width:100%;direction:rtl;margin:0;accent-color:#B08D4C}
+.qr-sltip{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);background:#2A1E0E;color:white;font-size:12px;font-weight:700;padding:5px 10px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.qr-sltip.on{opacity:1}
+.qx-ov{position:fixed;inset:0;z-index:57;display:none;flex-direction:column;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
+.qx-ov.on{display:flex}.qx-oh{display:flex;align-items:center;gap:10px;margin-bottom:12px}.qx-oh b{font-size:18px}
+.qx-body{flex:1;overflow:auto;padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+.qs-res .qs-v{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qt-dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.qt-dates>div{display:flex;flex-direction:column;align-items:center;padding:12px;border-radius:16px;background:var(--s2);border:1px solid var(--bd)}
+.qt-dates small{font-size:12px;color:var(--mu);font-weight:700}.qt-dates b{font-size:30px;line-height:1.3}.qt-dates i{font-style:normal;font-size:12px;color:var(--mu)}
+.qt-v{border:1px solid var(--bd);font:inherit;cursor:pointer}
+.qr-fr .btn{flex:1}.qr-fr .btn:not(:first-child){flex:0 0 64px}
+.qa.qsec{background:rgba(52,140,90,.10)}
+.qreader.qdark{background:#0b0d17!important}
+.qreader.qdark .qr-page{background:#151a2b;box-shadow:0 0 0 2px #7a6233 inset,0 0 0 6px #151a2b inset,0 0 0 7px #7a6233 inset,0 18px 40px rgba(0,0,0,.6)}
+.qreader.qdark .qlines,.qreader.qdark .qr-txt{color:hsl(43,43%,87%)}
+.qreader.qdark .qr-t b,.qreader.qdark .qr-t i{color:hsl(41,52%,69%)}
+.qreader.qdark .ayn{background:radial-gradient(circle,#1f2538 55%,#5c4c27 56%,#5c4c27 62%,#1f2538 63%);box-shadow:0 0 0 1.5px #151a2b,0 0 0 2.5px rgba(176,141,76,.55)}
+.qreader.qdark .ayn b{color:hsl(43,65%,74%)}
+.qreader.qdark .qhdr{background:linear-gradient(90deg,#2a2a33,#1d2232 30%,#1d2232 70%,#2a2a33)}
+.qreader.qdark .qhdr span{background:#1d2232;color:hsl(43,65%,74%)}
+.qreader.qdark .qpn,.qreader.qdark .qhz{background:#1d2232;color:hsl(43,65%,74%)}
+.qreader.qdark .qa.qsec{background:rgba(80,200,140,.10)}
+.qreader.qblack,.qreader.qblack .qr-page{background:#000!important}
+.qreader.qblack .qr-page{box-shadow:none}
+.qreader.qdark .iconbtn{background:rgba(255,255,255,.08);color:hsl(45,34%,86%)}
 </style>
 </head>
 <body>
@@ -3721,13 +3751,13 @@ let QPAGES=null,qrCur=1,qrLP=null;
 function qPages(){if(QPAGES)return QPAGES;QPAGES=Array.from({length:605},()=>[]);QD.c.forEach((c,si)=>c[3].forEach((p,ai)=>QPAGES[p].push([si+1,ai+1])));return QPAGES}
 function pageOf(s,a){return QD.c[s-1][3][(a||1)-1]}
 async function openPage(p,hl){qFonts();try{await quranData()}catch(e){toast(T('Could not load the Quran. Connect to the internet once, then it works offline.'),'alert');return}
- qPages();qrCur=Math.max(1,Math.min(604,p||1));let R=document.getElementById('qReader');
- if(!R){R=document.createElement('div');R.id='qReader';R.className='qreader';R.innerHTML=`<div class="qr-top"><button class="iconbtn" onclick="closeReader()" aria-label="back">${ic('x',16)}</button><div class="qr-t"><b id="qrSurah"></b><i id="qrJuz"></i></div><button class="iconbtn qfbtn" onclick="qrFace()" id="qrFaceB">خط</button></div>
+ qPages();const qrCur0=qrCur;qrCur=Math.max(1,Math.min(604,p||1));let R=document.getElementById('qReader');
+ if(!R){R=document.createElement('div');R.id='qReader';R.className='qreader';R.innerHTML=`<div class="qr-top"><button class="iconbtn" onclick="closeReader()" aria-label="back">${ic('x',16)}</button><div class="qr-t"><b id="qrSurah"></b><i id="qrJuz"></i></div><div class="qr-tb"><button class="iconbtn" onclick="qrIndex()" aria-label="${dzL('الفهرس','Index')}">${ic('list',17)}</button><button class="iconbtn" onclick="qrSearch()" aria-label="${dzL('بحث','Search')}">${ic('search',17)}</button><button class="iconbtn" onclick="qrToday()" aria-label="${dzL('النهارده','Today')}">${ic('calendar',17)}</button><button class="iconbtn" onclick="qrSettings()" aria-label="${dzL('الإعدادات','Settings')}">${ic('settings',17)}</button></div></div>
   <div class="qr-prog" id="qrProg" onclick="closeReader();fTab='quran';go('faith')"><div class="qr-pbar"><i id="qrPFill"></i></div><span id="qrPTxt"></span></div>
   <div class="qr-stage" id="qrStage"><div class="qr-page" id="qrPage"><div class="qr-inner" id="qrInner"></div><div class="qr-no" id="qrNo"></div></div></div>
-  <div class="qr-bot"><button class="qb prev" onclick="qrTurn(-1)"><i>${ic('chevron',16)}</i>${T('Previous')}</button><button class="qb save" onclick="qrSaveHere()">${ic('book',16)}${T('Save page')}</button><button class="qb next" onclick="qrTurn(1)">${T('Next')}<i>${ic('chevron',16)}</i></button></div>`;
+  <div class="qr-bot qr-nav" onclick="qrChromeKeep()"><button class="qb" id="qrBackB" onclick="qrBackGo()" disabled aria-label="${dzL('ارجع للصفحة اللي كنت فيها','Back to where you were')}">${ic('rotate',18)}<i></i></button><div class="qr-sl"><span class="qr-sltip" id="qrSlTip"></span><input type="range" id="qrSl" min="1" max="604" step="1" aria-label="${dzL('الصفحة','Page')}" oninput="qrSlide(this.value)" onchange="qrJump(this.value)"></div><button class="qb save" onclick="qrSaveHere()" aria-label="${T('Save page')}">${ic('bookmark',18)}<i>${dzL('احفظ','Save')}</i></button></div>`;
   document.body.appendChild(R);qrSwipe(document.getElementById('qrStage'));window._smoothReg&&window._smoothReg(R)}
- if(!R.classList.contains('on'))SFX('up');R.classList.add('on');document.body.classList.add('reading');qrApplyFace();drawPage(hl);trNode&&trNode(R)}
+ const _wasOn=R.classList.contains('on'),_from=qrCur0;if(!_wasOn){SFX('up');window._qrBack=null}R.classList.add('on');document.body.classList.add('reading');qrApplyFace();qrTheme();drawPage(hl);if(_wasOn)qrBackPush(_from);else qrBackPaint();trNode&&trNode(R)}
 function closeReader(){const R=document.getElementById('qReader');if(R&&R.classList.contains('on'))SFX('down');if(R)R.classList.remove('on');document.body.classList.remove('reading');if(fTab==='mushaf')renderFaith()}
 function pageHtml(p){const L=qPages()[p];let h='';L.forEach(([s,a])=>{const c=QD.c[s-1];
   if(a===1){h+=`<div class="qr-sh"><span>${c[1]===1?'مكية':'مدنية'}</span><b>سُورَةُ ${SURAH_AR[s-1]}</b><span>${arNum(c[2].length)} آية</span></div>`;if(s!==1&&s!==9)h+=`<div class="qr-basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`}
@@ -3742,7 +3772,7 @@ function drawPage(hl){const p=qrCur,P=qPos(),Lp=QD.L&&QD.L[p-1];const L=qPages()
   else if(it[0]===2){const k=it[1]+':'+it[2],T_=TC[k]||(TC[k]=tok(it[1],it[2]));for(let i=it[3];i<it[4];i++)row+=`<span class="qa qw" data-s="${it[1]}" data-a="${it[2]}">${esc(T_[i])}</span>`}
   else if(it[0]===3)row+=`<span class="qa ayn" data-s="${it[1]}" data-a="${it[2]}"><b>${arNum(it[2])}</b></span>`});
   h+=`<div class="ql ql-${kind}">${row}</div>`});
- inner.innerHTML=`<div class="qlines ${p<=2?'first':''}">${h}</div>`;document.getElementById('qrNo').innerHTML=`${hz?`<span class="qhz">${T('Hizb')} ${arNum(hz)}</span>`:''}<span class="qpn">${arNum(p)}</span>`;
+ inner.innerHTML=`<div class="qlines ${p<=2?'first':''}">${h}</div>`;document.getElementById('qrNo').innerHTML=`<span class="qhz">${qxRubTxt(qxRub(s0,a0))}</span><span class="qpn">${arNum(p)}</span>`;{const sl=document.getElementById('qrSl');if(sl)sl.value=p}if(qPos().sec){const RC={};inner.querySelectorAll('.qa').forEach(x=>{const k=x.dataset.s+':'+x.dataset.a;if(!(k in RC))RC[k]=qxRub(+x.dataset.s,+x.dataset.a)%2;if(RC[k])x.classList.add('qsec')})}
  const mark=(s,a,c)=>inner.querySelectorAll(`.qa[data-s="${s}"][data-a="${a}"]`).forEach(x=>x.classList.add(c));
  if(P.saved&&P.s&&pageOf(P.s,P.a)===p)mark(P.s,P.a,'qmark');if(hl)mark(hl[0],hl[1],'qhl');
  qrFit2(p);P.lp=p;save();qrProg();try{qvMarks()}catch(e){}}
@@ -3771,6 +3801,60 @@ function qrSwipe(el){let x0=0,y0=0,t0=0,lp=null,moved=false,lpf=0;
  el.addEventListener('touchend',e=>{clearTimeout(lp);const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;const pg=document.getElementById('qrPage');
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.3){qrTurn(dx>0?1:-1)}else{pg.style.transition='transform .2s';pg.style.transform=''}},{passive:true});
  el.addEventListener('click',e=>{if(lpf){lpf=0;return}if(e.target.closest('button'))return;const w=el.clientWidth,x=e.clientX-el.getBoundingClientRect().left;if(x<w*.2)qrTurn(1);else if(x>w*.8)qrTurn(-1);else{const R=document.getElementById('qReader');clearTimeout(window._qct);if(R.classList.toggle('chrome-on'))window._qct=setTimeout(()=>R.classList.remove('chrome-on'),5000)}})}
+// ===== v168 READER BARS: top toolbar (index, search, today, settings), bottom (back, page slider, save), reader themes, quarter tint, reminders =====
+function qrBackPush(from){if(from&&from!==qrCur){window._qrBack=from}qrBackPaint()}
+function qrBackPaint(){const b=document.getElementById('qrBackB');if(!b)return;const p=window._qrBack;b.disabled=!p;b.querySelector('i').textContent=p||''}
+function qrBackGo(){const p=window._qrBack;if(!p)return;const cur=qrCur;window._qrBack=cur;qrCur=p;drawPage();qrBackPaint()}
+function qrJump(p){p=Math.max(1,Math.min(604,+p||1));if(p===qrCur)return;const from=qrCur;qrCur=p;drawPage();qrBackPush(from)}
+function qrSlide(v){const b=document.getElementById('qrSlTip');if(!b)return;v=+v;const L=qPages()[v];b.textContent=v+' · '+SURAH_AR[L[0][0]-1];b.classList.add('on');clearTimeout(window._qst);window._qst=setTimeout(()=>b.classList.remove('on'),1200)}
+function qrChromeKeep(){const R=document.getElementById('qReader');if(!R)return;clearTimeout(window._qct);R.classList.add('chrome-on');window._qct=setTimeout(()=>R.classList.remove('chrome-on'),6000)}
+// index / search overlay (full screen, above the reader)
+function qxOv(){let O=document.getElementById('qIdx');if(!O){O=document.createElement('div');O.id='qIdx';O.className='qx-ov';O.innerHTML=`<div class="qx-oh"><button class="iconbtn" onclick="qxClose()" aria-label="close">${ic('x',16)}</button><b id="qxTitle"></b></div><div class="qx-body"></div>`;document.body.appendChild(O);window._smoothReg&&window._smoothReg(O)}return O}
+function qxClose(){const O=document.getElementById('qIdx');if(O)O.classList.remove('on')}
+function qrIndex(){const O=qxOv();document.getElementById('qxTitle').textContent=dzL('الفهرس','Index');O.querySelector('.qx-body').innerHTML=qxWrap();O.classList.add('on');SFX('up')}
+function qnorm(t){return String(t).replace(/[ؐ-ًؚ-ٰٟۖ-ۭـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/\s+/g,' ').trim()}
+function qrSearch(){const O=qxOv();document.getElementById('qxTitle').textContent=dzL('دوّر في القرآن','Search the Quran');
+ O.querySelector('.qx-body').innerHTML=`<input id="qsIn" class="q-srch" placeholder="${dzL('اكتب كلمة أو اسم سورة…','Type a word or surah name…')}" oninput="clearTimeout(window._qsT);window._qsT=setTimeout(qrSearchRun,250)" autocomplete="off"><div id="qsRes" class="qs-res"><p class="sub">${dzL('بيدوّر في أسماء السور ونص الآيات، من غير ما يفرق التشكيل.','Searches surah names and verse text, ignoring tashkeel.')}</p></div>`;O.classList.add('on');setTimeout(()=>{const i=document.getElementById('qsIn');if(i)i.focus()},300);qsPlainData()}
+async function qrSearchRun(){const el=document.getElementById('qsRes'),raw=(document.getElementById('qsIn')||{}).value||'',q=qnorm(raw);if(!el)return;if(q.length<2){el.innerHTML='';return}
+ const pl=await qsPlainData(),ch=[],vs=[];SURAH_AR.forEach((n,i)=>{if(qnorm(n).includes(q)||String(i+1)===raw.trim())ch.push(i+1)});
+ let total=0;for(let s=1;s<=114&&vs.length<60;s++){const arr=pl?pl.c[s-1]:QD.c[s-1][2];for(let a=1;a<=arr.length;a++){if(qnorm(arr[a-1]).includes(q)){total++;if(vs.length<60)vs.push([s,a])}}}
+ if(vs.length>=60){total=0;for(let s=1;s<=114;s++){const arr=pl?pl.c[s-1]:QD.c[s-1][2];for(let a=1;a<=arr.length;a++)if(qnorm(arr[a-1]).includes(q))total++}}
+ el.innerHTML=(ch.length?`<div class="qx-jh">${dzL('السور','Chapters')} (${ch.length})</div>`+ch.map(s=>`<button class="qx-q" onclick="qxGo(${s},1)"><span class="q-no">${s}</span><span class="qx-qt"><b>${SURAH_AR[s-1]}</b><small>${dzL('صفحة ','Page ')}${pageOf(s,1)}</small></span></button>`).join(''):'')
+ +`<div class="qx-jh">${dzL('الآيات','Verses')} (${total})${total>60?' · '+dzL('أول 60','first 60'):''}</div>`+(vs.length?vs.map(([s,a])=>`<button class="qx-q" onclick="qxGo(${s},${a})"><span class="qx-qt"><b class="qtxt qs-v">${esc(QD.c[s-1][2][a-1])}</b><small>${qvRef(s,a)} · ${dzL('صفحة ','Page ')}${pageOf(s,a)}</small></span></button>`).join(''):`<p class="sub">${dzL('مفيش نتايج.','No results.')}</p>`)}
+// today sheet: dates + verse of the day
+function qrVod(d){const k=d||today(),n=[...k].reduce((x,c)=>(x*31+c.charCodeAt(0))%6236,7);let i=n;for(let s=0;s<114;s++){const L=QD.c[s][2].length;if(i<L)return[s+1,i+1];i-=L}return[1,1]}
+function qrToday(){quranData().then(()=>{const [s,a]=qrVod(),h=hijri(),ar=S.lang==='ar',P=document.getElementById('askPanel'),d=new Date();
+ P.innerHTML=`<h3>${ic('calendar',18)}${dzL('النهارده','Today')}</h3><div class="qt-dates"><div><small>${h?(ar?HM_AR:HM)[h.m-1]:''}</small><b>${h?h.d:''}</b><i>${h?h.y+(ar?' هـ':' AH'):''}</i></div><div><small>${d.toLocaleDateString(LOC(),{month:'long'})}</small><b>${d.getDate()}</b><i>${d.getFullYear()}</i></div></div>
+ <div class="qx-jh">${dzL('آية اليوم','Verse of the day')}</div><button class="va-tx qt-v" style="font-family:'${qvFont()}',serif;width:100%" onclick="closeAsk();qxGo(${s},${a})">${esc(QD.c[s-1][2][a-1])} <span class="ano">﴿${a}﴾</span></button><div class="sub">${qvRef(s,a)} · ${dzL('صفحة ','Page ')}${pageOf(s,a)}</div>
+ <div class="row"><button class="btn" onclick="closeAsk();qxGo(${s},${a})">${ic('book',17)}${dzL('افتحها في المصحف','Open in the Mushaf')}</button><button class="btn ghost" onclick="qsOpen(${s},${a})">${ic('share',17)}${dzL('شارك','Share')}</button></div>${typeof qtOpen==='function'?`<button class="link" style="margin-top:10px" onclick="qtOpen(${s},${a})">${dzL('اقرأ تفسيرها','Read its tafsir')}</button>`:''}`;
+ document.getElementById('askSheet').classList.add('on')}).catch(()=>{})}
+// reader settings
+function qrRemC(){const P=qPos();P.rem=P.rem||{vod:null,wird:null,kahf:false};return P.rem}
+function qrSettings(){const P=qPos(),R=qrRemC(),th=P.rt||'paper',P_=document.getElementById('askPanel');
+ const opt=[['paper',dzL('ورق فاتح','Light paper')],['dark',dzL('داكن','Dark')],['auto',dzL('تلقائي مع ثيم التطبيق','Automatic, follows app theme')]];
+ const sw=(lab,sub,on,fn)=>`<div class="setting"><div class="info" style="flex:1"><b>${lab}</b>${sub?`<p>${sub}</p>`:''}</div><input type="checkbox" class="sw" aria-label="${esc(lab)}" ${on?'checked':''} onchange="${fn}"></div>`;
+ P_.innerHTML=`<h3>${ic('settings',18)}${dzL('إعدادات المصحف','Mushaf settings')}</h3>
+ <div class="qx-jh">${dzL('شكل الصفحة','Page look')}</div><div class="qs-md">${opt.map(([k,l])=>`<button class="${th===k?'on':''}" onclick="qPos().rt='${k}';save();qrTheme();qrSettings()"><span class="rd"></span>${l}</button>`).join('')}</div>
+ ${sw(dzL('أسود خالص','Pure black'),dzL('في الشكل الداكن، الخلفية سودا تمامًا','In dark, the background is fully black'),P.black,"qPos().black=this.checked;save();qrTheme()")}
+ ${sw(dzL('تلوين الأرباع','Quarter highlighting'),dzL('كل ربع بلون خفيف عشان تعرف بدايته ونهايته','Every other quarter gets a light tint'),P.sec,"qPos().sec=this.checked;save();drawPage()")}
+ <div class="qx-jh">${dzL('الخط','Font')}</div><div class="row qr-fr"><button class="btn ghost" onclick="qrFace();qrSettings()">${P.face==='amiri'?dzL('أميري، غيّر للواضح','Amiri, switch to clear'):dzL('واضح، غيّر لأميري','Clear, switch to Amiri')}</button><button class="btn ghost" onclick="qrFont(-1)" aria-label="smaller">A−</button><button class="btn ghost" onclick="qrFont(1)" aria-label="bigger">A+</button></div>
+ <div class="qx-jh">${dzL('التذكيرات','Reminders')}</div>
+ ${sw(dzL('آية اليوم','Verse of the day'),R.vod?dzL('كل يوم ','Every day ')+fmt(R.vod):dzL('مقفول','Off'),!!R.vod,"qrRemSet('vod',this.checked)")}
+ ${sw(dzL('ورد الختمة','Daily reading'),R.wird?dzL('كل يوم ','Every day ')+fmt(R.wird)+dzL('، لو لسه ماخلصتش','. Only if not done yet'):dzL('مقفول','Off'),!!R.wird,"qrRemSet('wird',this.checked)")}
+ ${sw(dzL('سورة الكهف','Surat Al-Kahf'),R.kahf?dzL('كل جمعة 1:00 م','Every Friday 1:00 PM'):dzL('مقفول','Off'),!!R.kahf,"qrRemSet('kahf',this.checked)")}
+ <div class="row"><button class="btn" onclick="closeAsk()">${dzL('تمام','Done')}</button></div>`;
+ document.getElementById('askSheet').classList.add('on');try{swSync&&swSync()}catch(e){}}
+function qrRemSet(k,on){const R=qrRemC();if(k==='kahf'){R.kahf=on;save();scheduleNative();qrSettings();return}
+ if(!on){R[k]=null;save();scheduleNative();qrSettings();return}
+ askTime(dzL(k==='vod'?'ميعاد آية اليوم':'ميعاد ورد الختمة',k==='vod'?'Verse of the day time':'Daily reading time'),k==='vod'?'07:00':'06:00',v=>{if(v){R[k]=v;save();scheduleNative();try{if(!S.notif)toast(dzL('شغّل الإشعارات من الإعدادات عشان التذكير يوصلك','Turn on notifications in Settings to get reminders'),'bell')}catch(e){}}qrSettings()})}
+function qrNotifs(){const R=(S.qr||{}).rem;if(!R)return[];const out=[],now=Date.now();
+ for(let d=0;d<14;d++){const base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()+d);
+  if(R.vod){const [h,m]=R.vod.split(':').map(Number),at=new Date(base);at.setHours(h,m,0,0);if(at.getTime()>now+20000){let txt='';try{if(QD){const [s,a]=qrVod(keyOf(at));txt=QD.c[s-1][2][a-1].slice(0,120)+' ['+qvRef(s,a)+']'}}catch(e){}out.push({id:79300+d*3,channelId:'route',title:dzL('📖 آية اليوم','📖 Verse of the day'),body:txt||dzL('افتح المصحف واقرأ آية اليوم','Open the Mushaf for today’s verse'),extra:{qr:'vod'},schedule:{at,allowWhileIdle:true}})}}
+  if(R.wird){const [h,m]=R.wird.split(':').map(Number),at=new Date(base);at.setHours(h,m,0,0);const K=kh();if(at.getTime()>now+20000&&K.page<604&&!(d===0&&(dayRec().qp||0)>=khTarget()))out.push({id:79301+d*3,channelId:'route',title:dzL('📖 ورد الختمة','📖 Daily reading'),body:dzL('وردك النهارده '+arPages(khTarget())+'، من صفحة '+Math.min(604,K.page+1),'Today: '+khTarget()+' pages from page '+Math.min(604,K.page+1)),extra:{qr:'wird'},schedule:{at,allowWhileIdle:true}})}
+  if(R.kahf&&base.getDay()===5){const at=new Date(base);at.setHours(13,0,0,0);if(at.getTime()>now+20000)out.push({id:79302+d*3,channelId:'route',title:dzL('📖 سورة الكهف','📖 Surat Al-Kahf'),body:dzL('النهارده الجمعة، اقرأ سورة الكهف','It’s Friday. Read Surat Al-Kahf'),extra:{qr:'kahf'},schedule:{at,allowWhileIdle:true}})}}
+ return out}
+function qrFromNotif(k){setTimeout(()=>{try{if(k==='kahf')openSurah(18,1);else if(k==='vod')quranData().then(()=>{const [s,a]=qrVod();openPage(pageOf(s,a),[s,a])});else qContinue()}catch(e){}},600)}
+function qrTheme(){const R=document.getElementById('qReader');if(!R)return;const P=qPos();let t=P.rt||'paper';if(t==='auto')t=(S.theme==='dark'||(S.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'paper';R.classList.toggle('qdark',t==='dark');R.classList.toggle('qblack',t==='dark'&&!!P.black)}
 function qrSaveHere(){const L=qPages()[qrCur],[s,a]=L[0];qSave(s,a)}
 function openSurah(n,a){quranData().then(()=>openPage(pageOf(n,a||1),a>1?[n,a]:null)).catch(()=>{})}
 function qFonts(){try{window._qfQuranClear&&window._qfQuranClear();window._qfAmiriQuran&&window._qfAmiriQuran()}catch(e){}}
@@ -4821,6 +4905,7 @@ async function doSchedule(){
   (((S.todo||{}).items)||[]).filter(x=>x.status!=='done'&&x.due&&x.time&&x.rem!=null).slice(0,900).forEach((x,i)=>{const [h,m]=x.time.split(':').map(Number),at=new Date(x.due+'T00:00');at.setHours(h,m-(x.rem||0),0,0);if(at.getTime()<=now+20000||at.getTime()>now+14*864e5)return;out.push({id:60000+i,channelId:'route',...(x.ph?{actionTypeId:'call',extra:{ph:x.ph,tdid:x.id}}:{extra:{tdid:x.id}}),title:(x.ph?'📞 ':'')+(x.pri>=3?'❗ ':'')+x.t,body:S.lang==='ar'?('مهمة · '+fmt(x.time)+(x.rem?' · بعد '+(x.rem>=1440?'يوم':x.rem>=60?'ساعة':x.rem+' دقيقة'):'')):('Task · '+fmt(x.time)),schedule:{at,allowWhileIdle:true}})});
   ((S.cal&&S.cal.ev)||[]).forEach((e,i)=>{if(e.allDay)return;const at=new Date(e.at-10*6e4);if(at.getTime()<=now+20000||at.getTime()>now+14*864e5)return;out.push({id:80000+i,channelId:'route',title:'📅 '+e.t,body:'In 10 minutes · '+clock12(e.at),schedule:{at,allowWhileIdle:true}})});
   {const c=dzCfg();if(c.rem){[['planT',0],['revT',1]].forEach(([key,o])=>{const [h,m]=(c[key]||'').split(':').map(Number);if(isNaN(h))return;for(let d=0;d<14;d++){const at=new Date();at.setHours(0,0,0,0);at.setDate(at.getDate()+d);at.setHours(h,m,0,0);if(at.getTime()<=Date.now()+20000)continue;const k=keyOf(at);if(o===0&&(S.plan||{})[k])continue;if(o===1&&d===0&&rec.review)continue;out.push({id:76000+d*2+o,channelId:'route',title:o===0?dzL('🎯 خطة النهارده','🎯 Today’s plan'):dzL('🌙 مراجعة اليوم','🌙 Day review'),body:o===0?dzL('إيه أهم 3 حاجات هتعملها النهارده؟ دقيقة واحدة.','What are your top 3 today? One minute.'):dzL('دقيقة تقفل بيها يومك، وتحدد أهم 3 لبكرة.','One minute to close your day and set tomorrow’s top 3.'),schedule:{at,allowWhileIdle:true}})}})}}
+  try{out.push(...qrNotifs())}catch(e){}
   try{const Lf=LF();Lf.he.meds.forEach((m,mi)=>m.times.forEach((tm,ti)=>{const [h,mm]=tm.split(':').map(Number);let j=0;for(let d=0;d<31&&j<5;d++){if(!medDue(m,tdAdd(today(),d)))continue;const at=new Date();at.setHours(0,0,0,0);at.setDate(at.getDate()+d);at.setHours(h,mm,0,0);if(at.getTime()<=Date.now()+20000)continue;const id=77000+((mi*4+ti)%140)*5+(j++);out.push({id,channelId:'route',title:'💊 '+m.name,body:lL('ميعاد الدوا','Time for your medicine'),schedule:{at,allowWhileIdle:true}})}}));
    Lf.mo.bills.forEach((b,bi)=>{for(let o=0;o<2;o++){const at=new Date();at.setDate(1);at.setMonth(at.getMonth()+o);at.setDate(b.day);at.setHours(10,0,0,0);if(at.getTime()<=Date.now()+20000)continue;out.push({id:78500+(bi%200)*2+o,channelId:'route',title:'🧾 '+b.name,body:lL('النهارده ميعاد الفاتورة: ','Bill due today: ')+b.amt+' '+Lf.mo.cur,schedule:{at,allowWhileIdle:true}})}})}catch(e){}
   Object.entries(S.adkRem||{}).forEach(([cat,tm])=>{const ci=ADK_CATS.findIndex(z=>z[0]===cat);if(ci<0||!tm)return;const [h,m]=tm.split(':').map(Number);for(let d=0;d<14;d++){const at=new Date();at.setHours(0,0,0,0);at.setDate(at.getDate()+d);at.setHours(h,m,0,0);if(at.getTime()<=now+20000)continue;if(d===0&&((rec.adk||{})._done||{})[cat])continue;out.push({id:75000+ci*20+d,channelId:'route',title:'📿 '+adkCatName(cat),body:S.lang==='ar'?'وقت '+adkCatName(cat)+'. افتح يومي وابدأ.':'Time for '+adkCatName(cat),schedule:{at,allowWhileIdle:true}})}});
@@ -4856,7 +4941,7 @@ function pcLater(k){const r=dayRec();r.pcx=r.pcx||{};r.pcx[k]=1;save();pcHide()}
 function togglePCheck(){const L=[60,30,120,0],cur=S.pcheck===false?0:(S.pcheckMin||60);const nx=L[(L.indexOf(cur)+1)%L.length];if(nx===0)S.pcheck=false;else{S.pcheck=true;S.pcheckMin=nx}save();renderSettings();scheduleNative();toast(pcLabel(),'mosque')}
 function pcLabel(){const ar=S.lang==='ar';if(S.pcheck===false)return ar?'متوقف':'Off';const m=S.pcheckMin||60;return ar?(m===30?'بعد ٣٠ دقيقة':m===60?'بعد ساعة':'بعد ساعتين'):(m===30?'After 30 min':m===60?'After 1 hour':'After 2 hours')}
 setTimeout(()=>pcShow(),2500);setInterval(()=>pcShow(),60000);locAutoCheck();document.addEventListener('visibilitychange',()=>{if(!document.hidden)locAutoCheck()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>pcShow(),800)});
-if(LN&&LN.addListener){try{LN.addListener('localNotificationActionPerformed',a=>{const n=a.notification||{},x=n.extra||{};if(x.ph&&a.actionId==='call'){setTimeout(()=>{location.href=phTel(x.ph)},300);return}if(x.tdid&&!x.pc){setTimeout(()=>{try{go('tasks');tdOpen(x.tdid)}catch(e){}},600);return}if(!x.pc)return;window._pcNid=n.id;
+if(LN&&LN.addListener){try{LN.addListener('localNotificationActionPerformed',a=>{const n=a.notification||{},x=n.extra||{};if(x.qr){qrFromNotif(x.qr);return}if(x.ph&&a.actionId==='call'){setTimeout(()=>{location.href=phTel(x.ph)},300);return}if(x.tdid&&!x.pc){setTimeout(()=>{try{go('tasks');tdOpen(x.tdid)}catch(e){}},600);return}if(!x.pc)return;window._pcNid=n.id;
  if(x.day!==today()){toast(S.lang==='ar'?'هذا التذكير ليوم سابق':'That reminder was for an earlier day','clock');return}
  if(['jamaah','ontime','late'].includes(a.actionId)){setTimeout(()=>pcLog(x.tid,a.actionId),400)}else{const t=S.tasks.find(y=>y.id===x.tid);if(t)setTimeout(()=>pcShow({t}),600)}})}catch(e){}}
 async function allowExact(){try{await LN.changeExactNotificationSetting();setTimeout(scheduleNative,1500)}catch(e){}}
@@ -5338,7 +5423,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=167;
+const APP_VERSION=168;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -5933,6 +6018,7 @@ if(IS_DESK){setTimeout(deskUpdCheck,20000);setInterval(deskUpdCheck,6*3600e3)}
 function handleBack(){if(document.getElementById('coach')){tipClose();return}if(document.body.classList.contains('obon')){if(obI>0)obGo(-1);return}if(document.body.classList.contains('lifeon')&&!document.querySelector('.sheet.on:not(.closing)')){lifeClose();return}if(document.body.classList.contains('guiding')){guideClose();return}if(document.body.classList.contains('adkreading')&&!document.querySelector('.sheet.on:not(.closing)')&&!(document.getElementById('celebrate')||{classList:{contains:()=>0}}).classList.contains('on')){adkRExit();return}if(document.body.classList.contains('reading')&&!document.querySelector('.sheet.on:not(.closing)')){closeReader();return}document.querySelectorAll('.sheet.closing').forEach(x=>x.classList.remove('closing','on'));const cel=document.getElementById('celebrate');if(cel&&cel.classList.contains('on')){cel.classList.remove('on');return}const vw=document.getElementById('viewer');if(vw&&vw.classList.contains('on')&&typeof closeViewer==='function'){closeViewer();return}const open=[...document.querySelectorAll('.sheet.on:not(.closing)')];
  if(document.getElementById('pickSheet').matches('.on:not(.closing)')){closePick();return}
  if(document.getElementById('dtSheet').matches('.on:not(.closing)')){closeDT();return}if(document.getElementById('askSheet').matches('.on:not(.closing)')){closeAsk();return}
+ {const qo=document.getElementById('qIdx');if(qo&&qo.classList.contains('on')&&!open.length){qxClose();return}}
  {const fv=document.getElementById('v-faith');if(fv&&fv.classList.contains('on')&&fTab!=='home'&&!open.length){fTab='home';renderFaith();scrollTo(0,0);return}}
  if(open.length){const top=open[open.length-1];if(top.id==='recSheet'&&typeof stopRec==='function')stopRec();else if(top.id==='scanSheet')stopScan();else closeSheets();return}
  const v=document.querySelector('.view.on');if(v&&v.id==='v-settings'){go(setFrom||'today');return}{const SUB={'v-prizes':'awards','v-review':'awards','v-ideas':(typeof ideaBack!=='undefined'&&ideaBack)||'journal'};if(v&&SUB[v.id]){go(String(SUB[v.id]).replace(/^v-/,''));return}}

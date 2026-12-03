@@ -1,7 +1,7 @@
 {
- "v": 167,
- "note": "Mushaf index has 6 tabs: Chapters, Quarters (all 240 quarters with your place), Khatmah (today's From/To, \"Complete this day\", all days), Bookmarks, Starred and Notes.",
- "note_ar": "فهرس المصحف بقى فيه 6 أقسام: السور، الأرباع (الـ240 ربع ومكانك فيهم)، الختمة (من ولحد النهارده، «خلّصت اليوم ده»، وكل الأيام)، العلامات، المميّزة، والملاحظات.",
+ "v": 168,
+ "note": "Mushaf reader: tap the page to show the toolbar (index, search, today, settings) and a page slider with a back button. New: search the whole Quran, Today with the verse of the day, dark or pure black pages, quarter highlighting, the quarter shown under each page, and reminders for the verse of the day, daily reading and Surat Al-Kahf on Fridays.",
+ "note_ar": "قارئ المصحف: اضغط على الصفحة يظهر شريط فيه الفهرس والبحث والنهارده والإعدادات، وشريط تحت للصفحات وزرار يرجّعك مكانك. وجديد: بحث في القرآن كله، «النهارده» بآية اليوم، صفحات داكنة أو سودا، تلوين الأرباع، والربع مكتوب تحت كل صفحة، وتذكيرات لآية اليوم وورد الختمة وسورة الكهف يوم الجمعة.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
