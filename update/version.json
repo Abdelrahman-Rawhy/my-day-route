@@ -1,7 +1,7 @@
 {
- "v": 171,
- "note": "Widget gallery: Settings → Home screen widgets now shows every widget with a preview, a text color and an \"Add to home screen\" button. 4 new widgets are coming with the next app update: big clock, clock with next prayer, the day in Arabic calligraphy, and verse of the day.",
- "note_ar": "معرض الويدجت: الإعدادات ← ويدجت الشاشة الرئيسية بقى بيوري كل الويدجت بشكلها، ولون للكلام، وزرار «ضيفه للشاشة». و4 ويدجت جديدة جاية مع تحديث التطبيق الجاي: ساعة كبيرة، الساعة والصلاة الجاية، اليوم بالخط العربي، وآية اليوم.",
+ "v": 172,
+ "note": "Works right anywhere in the world now. Your location comes from GPS (the city list is gone), and the place name is correct (Cairo, not Giza). Prayer times use your country's official method automatically (Egypt, Umm al-Qura, ISNA, Karachi, Turkey, Gulf, Malaysia and more), with a Hanafi Asr option and a safe rule for far-north countries. No GPS? Search for your city. Your location stays on your phone. Plus new animated drawings in the guides: shapes only, no people or animals, no sound.",
+ "note_ar": "التطبيق بقى يشتغل صح في أي بلد. موقعك بيتحدد بالـ GPS (قايمة المدن اتشالت)، واسم المكان بيظهر صح (القاهرة مش الجيزة). مواعيد الصلاة بتتحسب بطريقة بلدك الرسمية تلقائيًا (مصر، أم القرى، أمريكا الشمالية، كراتشي، تركيا، الخليج، ماليزيا وغيرهم)، وفيه اختيار العصر الحنفي، وقاعدة آمنة للبلاد البعيدة في الشمال. مفيش GPS؟ دوّر على مدينتك بالاسم. موقعك بيفضل على موبايلك. وكمان رسومات متحركة جديدة في الأدلة: أشكال بس، من غير أشخاص ولا حيوانات، ومن غير صوت.",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",
