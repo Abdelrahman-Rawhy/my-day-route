@@ -1,7 +1,7 @@
 {
- "v": 178,
- "note": "On/off switches now match your theme and color: silver in Black, brown in Cream, and your picked color when you choose one. Fixed: in Light and Cream, switches that were on looked off.",
- "note_ar": "زراير التشغيل والإيقاف بقت ماشية مع الثيم واللون: فضي في الأسود، بني في الكريمي، ولونك لو اخترت لون. واتصلّح: في الفاتح والكريمي الزرار المشغّل كان شكله مقفول.",
+ "v": 179,
+ "note": "Black theme polish: the update card, the About card, selected tabs and chips, progress bars and switches now match the black glass look (or your picked color). The phone version shows correctly (1.217).",
+ "note_ar": "تظبيطات للثيم الأسود: كارت التحديث وكارت «حول التطبيق» والتابات والاختيارات المحددة وشرايط التقدم والزراير بقت ماشية مع شكل الزجاج الأسود (أو لونك لو اخترت لون). ورقم نسخة الموبايل بقى بيظهر صح (1.217).",
  "apk": 216,
  "apk_note": "4 new home screen widgets: big clock, clock with next prayer countdown, today's name in Arabic calligraphy with both dates, and verse of the day. Add them from Settings → Home screen widgets.",
  "apk_note_ar": "4 ويدجت جديدة للشاشة الرئيسية: ساعة كبيرة، الساعة مع عدّاد الصلاة الجاية، اسم اليوم بالخط العربي مع التاريخين، وآية اليوم. ضيفهم من الإعدادات ← ويدجت الشاشة الرئيسية.",
