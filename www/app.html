@@ -1398,6 +1398,12 @@ html.cream .g-wk>small{color:#6B4706}
 .ayn{position:relative}.ayn.vstar{box-shadow:0 0 0 1.5px #FFFBF3,0 0 0 3px #CA8A04!important}
 .ayn.vnote::before{content:"";position:absolute;top:-.12em;inset-inline-end:-.12em;width:.32em;height:.32em;border-radius:50%;background:#D97706;border:1px solid #FFFBF3}
 .ayn i.vcb{position:absolute;bottom:-.18em;left:50%;transform:translateX(-50%);width:.5em;height:.22em;border-radius:2px}
+/* v166 share verses */
+.qs-ft{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}.qs-ft label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--mu);font-weight:700}.qs-ft select{margin:0}
+.qs-md{display:flex;flex-direction:column;border:1px solid var(--bd);border-radius:16px;overflow:hidden;margin-bottom:10px}
+.qs-md button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;border:0;border-top:1px solid var(--bd);background:transparent;color:var(--tx);font:inherit;font-size:15px;text-align:start}.qs-md button:first-child{border-top:0}
+.qs-md .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--bd2,var(--mu));box-sizing:border-box;flex:none}.qs-md button.on .rd{border:6px solid var(--a1)}
+.qs-tg{margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -3741,6 +3747,39 @@ function qvMarks(){const inner=document.getElementById('qrInner');if(!inner)retu
  inner.querySelectorAll('.ayn').forEach(e=>{const s=+e.dataset.s,a=+e.dataset.a;e.classList.remove('vstar','vnote');e.querySelectorAll('i.vcb').forEach(x=>x.remove());
   if(stars.some(x=>x.s===s&&x.a===a))e.classList.add('vstar');if(N[s+':'+a])e.classList.add('vnote');
   QB_C.forEach(([k,,,c])=>{const b=cb[k];if(b&&b.s===s&&b.a===a){const i=document.createElement('i');i.className='vcb';i.style.background=c;e.appendChild(i)}})})}
+// ===== v166 SHARE VERSES: From/To, image (Mushaf excerpt with a surah frame), text, or text without tashkeel =====
+let QPLAIN=null;async function qsPlainData(){if(QPLAIN)return QPLAIN;try{const d=await miscDB();const v=await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get('quranPlain');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(v&&v.c&&v.c.length===114)return QPLAIN=v}catch(e){}
+ for(const u of ['quran_plain.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/quran_plain.json']){try{const r=await fetch(u);if(r.ok){const j=await r.json();if(j&&j.c&&j.c.length===114){QPLAIN=j;try{const d=await miscDB();d.transaction('kv','readwrite').objectStore('kv').put(j,'quranPlain')}catch(e){}return j}}}catch(e){}}return null}
+function qsPlain(t){return String(t).replace(/ٱ/g,'ا').replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/g,'').replace(/\s+/g,' ').trim()}
+function qsOpen(s,a){window._qs={s,a,b:a,m:S.qsMode||'img',tag:!!S.qsTag};qsDraw()}
+function qsDraw(){const Q=window._qs,n=QD.c[Q.s-1][2].length,P=document.getElementById('askPanel'),opt=(lo,hi,v)=>{let h='';for(let i=lo;i<=hi;i++)h+=`<option value="${i}" ${i===v?'selected':''}>${SURAH_AR[Q.s-1]}: ${i}</option>`;return h};
+ const md=[['img',dzL('صورة','Image')],['txt',dzL('نص','Text')],['plain',dzL('نص من غير تشكيل','Text without tashkeel')]];
+ P.innerHTML=`<h3>${ic('share',18)}${dzL('مشاركة','Share')}</h3>
+ <div class="qs-ft"><label>${dzL('من','From')}<select onchange="window._qs.a=+this.value;if(window._qs.b<window._qs.a)window._qs.b=window._qs.a;if(window._qs.b>window._qs.a+29)window._qs.b=window._qs.a+29;qsDraw()">${opt(1,n,Q.a)}</select></label><label>${dzL('لحد','To')}<select onchange="window._qs.b=+this.value;qsDraw()">${opt(Q.a,Math.min(n,Q.a+29),Q.b)}</select></label></div>
+ <div class="qs-md" role="radiogroup">${md.map(([k,l])=>`<button role="radio" aria-checked="${Q.m===k}" class="${Q.m===k?'on':''}" onclick="window._qs.m='${k}';qsDraw()"><span class="rd"></span>${l}</button>`).join('')}</div>
+ <div class="setting qs-tg"><div class="info" style="flex:1"><b>${dzL('ضيف «من تطبيق يومي»','Add “Shared from Yawmi”')}</b><p>${dzL('سطر صغير في الآخر','A small line at the end')}</p></div><input type="checkbox" class="sw" aria-label="tag" ${Q.tag?'checked':''} onchange="window._qs.tag=this.checked"></div>
+ <div class="row"><button class="btn" onclick="qsGo()">${ic('share',17)}${dzL('شارك','Share')}</button><button class="btn ghost" onclick="ayahMenu(${Q.s},${Q.a})">${dzL('رجوع','Back')}</button></div>`;
+ document.getElementById('askSheet').classList.add('on');try{swSync&&swSync(P)}catch(e){}}
+function qsText(plain){const Q=window._qs,c=QD.c[Q.s-1],pc=plain&&QPLAIN?QPLAIN.c[Q.s-1]:null;let t='';for(let i=Q.a;i<=Q.b;i++){const v=plain?(pc?pc[i-1]:qsPlain(c[2][i-1])):c[2][i-1];t+=v+' ﴿'+i+'﴾ '}
+ t=t.trim()+'\n['+dzL('سورة ','Surah ')+SURAH_AR[Q.s-1]+': '+(Q.a===Q.b?Q.a:Q.a+'–'+Q.b)+']';if(Q.tag)t+='\n'+dzL('من تطبيق يومي','Shared from Yawmi');return t}
+async function qsGo(){const Q=window._qs;S.qsMode=Q.m;S.qsTag=Q.tag;save();closeAsk();if(Q.m==='img')qsImage();else{if(Q.m==='plain')await qsPlainData();adkShareText(qsText(Q.m==='plain'))}}
+async function qsImage(){const Q=window._qs,c=QD.c[Q.s-1],face=qvFont();qFonts();toast(dzL('بنجهّز الصورة…','Making the image…'),'share');
+ try{await document.fonts.load('48px '+face);await document.fonts.load('bold 40px Amiri')}catch(e){}
+ const W=1080,pad=84,fs=50,lh=fs*2.05,cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=10;
+ const words=[];for(let i=Q.a;i<=Q.b;i++){c[2][i-1].split(' ').forEach(w=>{if(w)words.push(w)});words.push('\u2067\uFD3F'+i+'\uFD3E\u2069')}
+ x.font=fs+'px '+face;x.direction='rtl';const maxW=W-pad*2-40,lines=[];let ln='';
+ words.forEach(w=>{const t=ln?ln+' '+w:w;if(x.measureText(t).width>maxW&&ln){lines.push(ln);ln=w}else ln=t});if(ln)lines.push(ln);
+ const basm=Q.a===1&&Q.s!==1&&Q.s!==9,top=pad+10+96+Math.round(lh*.95)+(basm?lh:0),H=Math.round(top+lines.length*lh+(Q.tag?150:110)+pad);cv.height=H;
+ const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#FFFBF2');g.addColorStop(1,'#F6EAD3');x.fillStyle=g;x.fillRect(0,0,W,H);
+ x.strokeStyle='#B08D4C';x.lineWidth=4;x.strokeRect(34,34,W-68,H-68);x.lineWidth=1.5;x.strokeRect(48,48,W-96,H-96);
+ const hx=pad+30,hy=pad+10,hw=W-2*(pad+30),hh=96;x.fillStyle='#EFE2C4';x.strokeStyle='#B08D4C';x.lineWidth=3;x.beginPath();x.roundRect?x.roundRect(hx,hy,hw,hh,48):x.rect(hx,hy,hw,hh);x.fill();x.stroke();
+ x.fillStyle='#5A3F14';x.textAlign='center';x.textBaseline='middle';x.font='bold 50px Amiri, '+face;x.fillText('سُورَةُ '+SURAH_AR[Q.s-1],W/2,hy+hh/2+4);
+ x.fillStyle='#2A1E0E';x.font=fs+'px '+face;x.textBaseline='alphabetic';let y=top;
+ if(basm){x.textAlign='center';x.fillText('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ',W/2,y);y+=lh}
+ lines.forEach((l,i)=>{x.textAlign=i===lines.length-1?'center':'right';x.fillText(l,i===lines.length-1?W/2:W-pad-20,y);y+=lh});
+ x.textAlign='center';x.fillStyle='#7A5A2A';x.font='34px Amiri, sans-serif';x.fillText('['+SURAH_AR[Q.s-1]+': '+(Q.a===Q.b?Q.a:Q.a+'–'+Q.b)+']',W/2,y+20);
+ if(Q.tag){x.font='28px sans-serif';x.fillStyle='#9A7D4E';x.fillText('من تطبيق يومي',W/2,y+80)}
+ cv.toBlob(b=>{if(b)shareBlob(b,'quran-'+Q.s+'-'+Q.a+'.png',dzL('مشاركة آية','Share verse'));else toast(dzL('معرفناش نعمل الصورة','Could not make the image'),'alert')},'image/png')}
 function qSave(n,a){const P=qPos();P.s=n;P.a=a;P.saved=1;const pg=QD.c[n-1][3][a-1],K=kh();qBmAdd(n,a,pg);if(pg>K.page)khAdd(pg-K.page);save();closeAsk();document.querySelectorAll('.ayah.qmark').forEach(x=>x.classList.remove('qmark'));const e=document.getElementById('ay'+a);if(e)e.classList.add('qmark');document.querySelectorAll('.qa.qmark').forEach(x=>x.classList.remove('qmark'));const e2=document.querySelector(`.qa[data-s="${n}"][data-a="${a}"]`);if(e2)e2.classList.add('qmark');toast(T('Place saved')+' – '+T('Page')+' '+arNum(pg),'book')}
 function qCopy(n,a){const t=QD.c[n-1][2][a-1]+' ﴿'+arNum(a)+'﴾ ['+SURAH_AR[n-1]+']';closeAsk();try{navigator.clipboard.writeText(t).then(()=>toast(T('Copied'),'check'))}catch(e){toast(T('Copied'),'check')}}
 const FTABS=[['home','Faith home','grid','amber'],['adhkar','Adhkar','sunrise','blue'],['mushaf','Mushaf','book','green'],['quran','Khatma','target','amber'],['tasbih','Tasbih','beads','violet'],['prayers','Prayers','mosque','teal'],['qibla','Qibla','pin','orange']];
@@ -5233,7 +5272,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=165;
+const APP_VERSION=166;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

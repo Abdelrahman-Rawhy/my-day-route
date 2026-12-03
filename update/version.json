@@ -1,7 +1,7 @@
 {
- "v": 165,
- "note": "Mushaf: long-press any verse for the new verse menu. Star it, put one of 4 colored bookmarks (red, yellow, green, blue) on it, or write a note. The page shows small marks on starred, bookmarked and noted verses.",
- "note_ar": "المصحف: اضغط مطوّل على أي آية تطلعلك قايمة جديدة. حط عليها نجمة، أو علامة من 4 ألوان (أحمر، أصفر، أخضر، أزرق)، أو اكتب ملاحظة. والصفحة بتوري علامات صغيرة على الآيات دي.",
+ "v": 166,
+ "note": "Mushaf: share verses from the verse menu. Pick From and To, then share a Mushaf-style image with the surah frame, the text, or the text without tashkeel.",
+ "note_ar": "المصحف: شارك الآيات من قايمة الآية. اختار «من» و«لحد»، وشارك صورة شبه المصحف ببرواز السورة، أو النص، أو النص من غير تشكيل.",
  "apk": 199,
  "apk_note": "Real alarm for naps and waking up: rings until you stop or snooze it, even on the lock screen.",
  "apk_note_ar": "منبّه حقيقي للقيلولة والصحيان: بيرن لحد ما توقفه أو تأجّله، حتى والشاشة مقفولة.",
