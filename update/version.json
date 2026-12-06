@@ -1,7 +1,7 @@
 {
- "v": 199,
- "note": "Khatma: new «Hizb» plan. Pick a quarter (rub'), half a hizb, or 1, 2 or 3 hizb a day.",
- "note_ar": "الختمة: خطة جديدة «بالأحزاب». تقدر تختار ربع، نص حزب، أو 1 أو 2 أو 3 أحزاب في اليوم.",
+ "v": 200,
+ "note": "Khatma: every way to divide the Mushaf. Plan by duration, juz, hizb, rub' (quarter), manzil or pages. Today's portion now shows where it starts and ends (surah and ayah) with the first words of each ayah.",
+ "note_ar": "الختمة: كل تقسيمات المصحف. خطط بالمدة أو الأجزاء أو الأحزاب أو الأرباع أو المنازل أو الصفحات. وورد النهارده بقى بيوضّح من أنهي سورة وآية لأنهي سورة وآية، مع أول كلمات من كل آية.",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
