@@ -1662,6 +1662,29 @@ body.tday .dv-st{margin-top:4px}body.tday .dv-st span:first-child{display:none}
 @keyframes dvPop{0%{transform:scale(.55);border-radius:50%}60%{transform:scale(1.18)}100%{transform:none;border-radius:8px}}
 .dv-s:active{transform:scale(.98)}.dv-s{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 @media (prefers-reduced-motion:reduce){.dvh-bell.soon::after,.dv-nd.cur::after,.dv-cb.pop,.dv-t.ok .dv-dot svg{animation:none}}
+/* ===== v188 app-wide feel (M3 Expressive): FAB menu, nav bounce, loaders ===== */
+#micFab{transition:border-radius .45s cubic-bezier(.34,1.56,.64,1),transform .35s,opacity .25s;background:var(--grad);box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
+#micFab svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+body.fabm #micFab{border-radius:50%;z-index:46}body.fabm #micFab svg{transform:rotate(135deg)}body.fabm #micFab.hid{transform:none;opacity:1;pointer-events:auto}
+.fabm-bg{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;border:0;padding:0}
+body.fabm .fabm-bg{opacity:1;pointer-events:auto}
+.fabm-l{position:fixed;right:18px;bottom:172px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+html[dir=rtl] .fabm-l{right:auto;left:18px;align-items:flex-start}
+.fabm-l button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:99px;border:0;background:var(--s1);color:var(--tx);font:inherit;font-size:15px;font-weight:700;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);opacity:0;transform:translateY(18px) scale(.85);transition:opacity .2s,transform .4s cubic-bezier(.34,1.56,.64,1)}
+html.glass .fabm-l button{background:color-mix(in srgb,var(--bg) 82%,var(--a1) 18%);border:1px solid var(--bd2)}
+.fabm-l button .ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
+body.fabm .fabm-l{pointer-events:auto}body.fabm .fabm-l button{opacity:1;transform:none}
+body.fabm .fabm-l button:nth-last-child(1){transition-delay:0s}body.fabm .fabm-l button:nth-last-child(2){transition-delay:.03s}body.fabm .fabm-l button:nth-last-child(3){transition-delay:.06s}body.fabm .fabm-l button:nth-last-child(4){transition-delay:.09s}body.fabm .fabm-l button:nth-last-child(5){transition-delay:.12s}
+.nav button.on{animation:navOn .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes navOn{0%{transform:scale(.86)}55%{transform:scale(1.06)}100%{transform:none}}
+.ld{display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 0}
+.ld-s{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a1) 22%,transparent)}
+.ld-s svg{width:34px;height:34px;fill:var(--a1);animation:ldSpin 1.4s cubic-bezier(.34,1.3,.64,1) infinite}
+@keyframes ldSpin{0%{transform:rotate(0) scale(.8)}50%{transform:rotate(180deg) scale(1.05)}100%{transform:rotate(360deg) scale(.8)}}
+.ld small{font-size:13px;color:var(--mu);font-weight:600}
+.skel{border-radius:14px;background:linear-gradient(90deg,var(--s2) 25%,color-mix(in srgb,var(--s2) 40%,var(--bd2)) 50%,var(--s2) 75%);background-size:200% 100%;animation:skel 1.3s linear infinite}
+@keyframes skel{0%{background-position:150% 0}100%{background-position:-50% 0}}
+@media (prefers-reduced-motion:reduce){.nav button.on,.ld-s svg,.skel{animation:none}.fabm-l button{transition:none}}
 html.black .celebrate{background:rgba(0,0,0,.85)}
 html.black .qreader.qdark{background:#000!important}
 </style>
@@ -1757,7 +1780,7 @@ html.black .qreader.qdark{background:#000!important}
 </section>
 <div class="sheet" id="recSheet" onclick="if(event.target===this)stopRec()"><div class="panel" id="recPanel"></div></div>
 <div class="sheet" id="ideaSheet" onclick="if(event.target===this)closeSheets()"><div class="panel" id="ideaPanel"></div></div>
-<button class="fab" id="micFab" onclick="startRec()" aria-label="Voice note"></button>
+<button class="fab" id="micFab" onclick="fabmToggle()" aria-label="Add" aria-expanded="false"></button>
 
 <!-- REVIEW -->
 <section class="view" id="v-review">
@@ -4013,7 +4036,7 @@ async function quranData(){if(QD)return QD;if(qLoading)return qLoading;qLoading=
 const arNum=n=>String(n);// Ahmed (Nov 17): Western digits 123 everywhere, not ١٢٣
 const latD=x=>String(x).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/٪/g,'%');
 function qPos(){S.qr=S.qr||{s:1,a:1,fs:26};return S.qr}
-function mushafHtml(){if(!QD){quranData().then(()=>{if(fTab==='mushaf')renderFaith()}).catch(()=>{const el=document.getElementById('faithBody');if(el&&fTab==='mushaf')el.innerHTML=`<div class="card"><b>${T('Could not load the Quran. Connect to the internet once, then it works offline.')}</b></div>`});return `<div class="card" style="text-align:center"><div class="sub">${T('Loading the Mushaf…')}</div></div>`}
+function mushafHtml(){if(!QD){quranData().then(()=>{if(fTab==='mushaf')renderFaith()}).catch(()=>{const el=document.getElementById('faithBody');if(el&&fTab==='mushaf')el.innerHTML=`<div class="card"><b>${T('Could not load the Quran. Connect to the internet once, then it works offline.')}</b></div>`});return `<div class="card">${ldHtml(T('Loading the Mushaf…'))}</div>`}
  return qView.s?surahHtml(qView.s):qxWrap()}
 // ===== v167 MUSHAF INDEX TABS: chapters, quarters, khatmah day plan, bookmarks, starred, notes =====
 const QMAQ=[[1,1],[2,26],[2,44],[2,60],[2,75],[2,92],[2,106],[2,124],[2,142],[2,158],[2,177],[2,189],[2,203],[2,219],[2,233],[2,243],[2,253],[2,263],[2,272],[2,283],[3,15],[3,33],[3,52],[3,75],[3,93],[3,113],[3,133],[3,153],[3,171],[3,186],[4,1],[4,12],[4,24],[4,36],[4,58],[4,74],[4,88],[4,100],[4,114],[4,135],[4,148],[4,163],[5,1],[5,12],[5,27],[5,41],[5,51],[5,67],[5,82],[5,97],[5,109],[6,13],[6,36],[6,59],[6,74],[6,95],[6,111],[6,127],[6,141],[6,151],[7,1],[7,31],[7,47],[7,65],[7,88],[7,117],[7,142],[7,156],[7,171],[7,189],[8,1],[8,22],[8,41],[8,61],[9,1],[9,19],[9,34],[9,46],[9,60],[9,75],[9,93],[9,111],[9,122],[10,11],[10,26],[10,53],[10,71],[10,90],[11,6],[11,24],[11,41],[11,61],[11,84],[11,108],[12,7],[12,30],[12,53],[12,77],[12,101],[13,5],[13,19],[13,35],[14,10],[14,28],[15,1],[15,50],[16,1],[16,30],[16,51],[16,75],[16,90],[16,111],[17,1],[17,23],[17,50],[17,70],[17,99],[18,17],[18,32],[18,51],[18,75],[18,99],[19,22],[19,59],[20,1],[20,55],[20,83],[20,111],[21,1],[21,29],[21,51],[21,83],[22,1],[22,19],[22,38],[22,60],[23,1],[23,36],[23,75],[24,1],[24,21],[24,35],[24,53],[25,1],[25,21],[25,53],[26,1],[26,52],[26,111],[26,181],[27,1],[27,27],[27,56],[27,82],[28,12],[28,29],[28,51],[28,76],[29,1],[29,26],[29,46],[30,1],[30,31],[30,54],[31,22],[32,11],[33,1],[33,18],[33,31],[33,51],[33,60],[34,10],[34,24],[34,46],[35,15],[35,41],[36,28],[36,60],[37,22],[37,83],[37,145],[38,21],[38,52],[39,8],[39,32],[39,53],[40,1],[40,21],[40,41],[40,66],[41,9],[41,25],[41,47],[42,13],[42,27],[42,51],[43,24],[43,57],[44,17],[45,12],[46,1],[46,21],[47,10],[47,33],[48,18],[49,1],[49,14],[50,27],[51,31],[52,24],[53,26],[54,9],[55,1],[56,1],[56,75],[57,16],[58,1],[58,14],[59,11],[60,7],[62,1],[63,4],[65,1],[66,1],[67,1],[68,1],[69,1],[70,19],[72,1],[73,20],[75,1],[76,19],[78,1],[80,1],[82,1],[84,1],[87,1],[90,1],[94,1],[100,9]];
@@ -4227,7 +4250,7 @@ async function qtGet(s){if(QTAF[s])return QTAF[s];try{const d=await miscDB();con
 function qtOpen(s,a){window._qtA=[s,a];const P=document.getElementById('askPanel'),n=QD.c[s-1][2].length;
  P.innerHTML=`<div class="va-h"><h3>${dzL('تفسير ','Tafsir ')}${qvRef(s,a)}</h3><button class="iconbtn" onclick="qtShare()" aria-label="${dzL('مشاركة','Share')}">${ic('share',17)}</button></div>
  <div class="va-tx qt-ay" style="font-family:'${qvFont()}',serif">${esc(QD.c[s-1][2][a-1])} <span class="ano">﴿${a}﴾</span></div>
- <div class="qt-tx selok" id="qtTx"><span class="sub">${dzL('بنحمّل التفسير…','Loading the tafsir…')}</span></div>
+ <div class="qt-tx selok" id="qtTx">${ldHtml(dzL('بنحمّل التفسير…','Loading the tafsir…'))}</div>
  <div class="sub qt-src">${dzL('التفسير الميسّر، مجمع الملك فهد لطباعة المصحف الشريف','Tafsir Al-Muyassar, King Fahd Glorious Quran Printing Complex')}</div>
  <div class="row"><button class="btn ghost" ${a<n?'':'disabled'} onclick="qtOpen(${s},${a+1})">${dzL('الآية الجاية','Next verse')}</button><button class="btn ghost" ${a>1?'':'disabled'} onclick="qtOpen(${s},${a-1})">${dzL('اللي قبلها','Previous')}</button></div>
  <div class="row"><button class="btn" onclick="ayahMenu(${s},${a})">${dzL('رجوع','Back')}</button></div>`;
@@ -4596,6 +4619,21 @@ function rvLabel(){const v=S.routeView==='day'?'day':S.routeView==='list'?'list'
 function rvMenu(){const v=S.routeView==='day'?'day':S.routeView==='list'?'list':'path';openMenu(dzL('شكل المسار','Route view'),[{k:'day',label:dzL('حوالين الصلاة','Around the prayers'),sub:dzL('اليوم مقسوم بين الصلوات','Your day split between prayers'),icon:'sun',c:'amber',on:v==='day'},{k:'path',label:dzL('مسار','Path'),sub:dzL('خطوات على طريق زي اللعبة','Steps on a game-like path'),icon:'map',c:'violet',on:v==='path'},{k:'list',label:dzL('قائمة','List'),sub:dzL('كل الخطوات تحت بعض','Every step in one list'),icon:'list',c:'teal',on:v==='list'}],k=>setRouteView(k))}
 setInterval(()=>{if(document.hidden||!dvOn())return;const m=dvNowM();if(m===window._dvMn)return;window._dvMn=m;const V=document.getElementById('v-today');if(!V||!V.classList.contains('on')||document.querySelector('.sheet.on'))return;try{dvPaint();const r=document.getElementById('route');if(r)r.innerHTML=dvRouteHtml(sorted(),dayRec())}catch(e){}},20000);
 
+// ===== v188 FAB menu (M3 Expressive): one «+» for voice note, step, task, habit, dhikr =====
+function fabmItems(){return[
+ ['mic','pink',dzL('ملاحظة صوتية','Voice note'),()=>startRec()],
+ ['plus','violet',dzL('خطوة في يومي','Step in my day'),()=>{go('today');openQuick()}],
+ ['check','teal',dzL('مهمة','Task'),()=>{go('tasks');tdNewOn(today())}],
+ ['target','amber',dzL('عادة','Habit'),()=>{go('goals');openNewGoal('habit')}],
+ ['moon','green',dzL('أذكار','Adhkar'),()=>{go('faith');fTab='adhkar';renderFaith()}]]}
+function fabmOpen(){let l=document.getElementById('fabmL');if(!l){const bg=document.createElement('button');bg.className='fabm-bg';bg.id='fabmBg';bg.setAttribute('aria-label',dzL('اقفل','Close'));bg.onclick=fabmClose;l=document.createElement('div');l.className='fabm-l';l.id='fabmL';document.body.append(bg,l)}
+ l.innerHTML=fabmItems().map((x,i)=>`<button onclick="fabmGo(${i})"><span class="ico c-${x[1]}">${ic(x[0],18)}</span>${x[2]}</button>`).join('');
+ requestAnimationFrame(()=>document.body.classList.add('fabm'));const f=document.getElementById('micFab');if(f){f.setAttribute('aria-expanded','true');f.setAttribute('aria-label',dzL('اقفل القائمة','Close menu'))}buzz()}
+function fabmClose(){document.body.classList.remove('fabm');const f=document.getElementById('micFab');if(f){f.setAttribute('aria-expanded','false');f.setAttribute('aria-label',dzL('إضافة','Add'))}}
+function fabmToggle(){document.body.classList.contains('fabm')?fabmClose():fabmOpen()}
+function fabmGo(i){const x=fabmItems()[i];fabmClose();if(x)setTimeout(x[3],140)}
+{const _hb=handleBack;handleBack=function(){if(document.body.classList.contains('fabm')){fabmClose();return}return _hb.apply(this,arguments)}}
+function ldHtml(t){return `<div class="ld" role="status"><span class="ld-s"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="${DVH_COOKIE}"/></svg></span>${t?`<small>${t}</small>`:''}</div>`}
 addEventListener('resize',()=>drawPathLine());
 
 // ===== GAME: levels + titles, daily/weekly quests, Hijri-month seasons, streak shields, family weekly league =====
@@ -5870,7 +5908,7 @@ async function homeBackupNow(silent,vidsOverride){const H=S.home;if(!silent){if(
 async function listHomeFiles(){const r=await dav('PROPFIND','',null,{Depth:'1'});const x=new DOMParser().parseFromString(await r.text(),'application/xml');const out=[];
  for(const resp of x.getElementsByTagNameNS('*','response')){const href=decodeURIComponent((resp.getElementsByTagNameNS('*','href')[0]||{}).textContent||'');const name=href.split('/').filter(Boolean).pop()||'';if(!/^MyDayRoute-\d{4}-\d{2}-\d{2}\.mdr$/.test(name))continue;
   const size=+((resp.getElementsByTagNameNS('*','getcontentlength')[0]||{}).textContent||0);out.push({name,size})}return out}
-async function listHome(){const box=document.getElementById('hsList');if(!(await saveHome(false)))return;box.innerHTML='<div class="sub">Loading…</div>';
+async function listHome(){const box=document.getElementById('hsList');if(!(await saveHome(false)))return;box.innerHTML=ldHtml(T('Loading…'));
  try{const f=(await listHomeFiles()).sort((a,b)=>b.name.localeCompare(a.name));box.innerHTML=f.length?f.map(x=>`<div class="li"><span class="ico c-green" style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center">${ic('rotate',14)}</span><span class="t">${x.name.replace('MyDayRoute-','').replace('.mdr','')}<div class="meta">${fmtSize(x.size)}</div></span><button class="btn ghost" style="padding:7px 12px;font-size:12px" onclick="restoreHome('${x.name}',this)">Restore</button></div>`).join(''):'<div class="sub">No backups on the server yet.</div>'}
  catch(e){box.innerHTML=`<div class="sub" style="color:var(--red)">${esc(e.message)}</div>`}}
 async function restoreHome(name,btn){if(!btn.dataset.sure){askConfirm(dzL('ترجّع النسخة دي؟ هتستبدل بياناتك الحالية.','Restore this backup? It replaces your current data.'),dzL('رجّعها','Restore'),()=>{btn.dataset.sure=1;restoreHome(name,btn)},1);return}
@@ -5882,7 +5920,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=187;
+const APP_VERSION=188;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6580,7 +6618,7 @@ dtEnhance(document);new MutationObserver(ms=>{for(const m of ms)m.addedNodes.for
  DOMTokenList.prototype.remove=function(...c){const el=own.get(this);if(el&&c.length===1&&c[0]==='on'&&this.contains('on')&&!this.contains('closing')&&!document.hidden){SFX('down');A.call(this,'closing');clearTimeout(el._ct);el._ct=setTimeout(()=>{R.call(this,'on','closing')},270);return}return R.apply(this,c)};
  DOMTokenList.prototype.add=function(...c){const el=own.get(this);if(el&&c.includes('on')){if(!this.contains('on')){const pn=el.querySelector&&el.querySelector('.panel');if(pn)pn.classList.remove('opened')}if(!this.contains('on')||this.contains('closing'))SFX('up');clearTimeout(el._ct);R.call(this,'closing')}return A.apply(this,c)};
  document.querySelectorAll('.sheet,#celebrate,#viewer').forEach(sh=>own.set(sh.classList,sh));window._smoothReg=el=>{if(el)own.set(el.classList,el)}}
-applyTheme();hydrateIcons();{const f=document.getElementById('micFab');if(f)f.innerHTML=ic('mic',26)}
+applyTheme();hydrateIcons();{const f=document.getElementById('micFab');if(f){f.innerHTML=ic('plus',28);f.setAttribute('aria-label',dzL('إضافة','Add'))}}
 applyWidgetChecks();render();applyLang();checkBadges();if(IS_APP)scheduleNative();bioInit();setTimeout(fbInit,50);setTimeout(autoHomeBackup,15000);
 if(new Date().getDay()===5&&new Date().getHours()>=12&&S.lastReport!==today())setTimeout(()=>{S.lastReport=today();save();openReview('week');toast('Your weekly review is ready','chart')},1500);
 </script>
