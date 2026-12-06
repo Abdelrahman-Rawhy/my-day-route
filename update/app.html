@@ -5642,7 +5642,7 @@ async function doSync(){if(syncing||!isAcct()||!S.mk)return;syncing=true;
 // and arrays of objects with an id → one unit per item + an order unit (path/@o). Each unit has a stamp [time, sig] in S._mt;
 // a deleted unit keeps [time,'-'] (tombstone, pruned after 90 days). Devices merge per unit: newer time wins.
 // Cloud: users/{uid}/sync/{doc}, doc = 'm' (main) | 'g' (gym) | 'd2026-11' (history month), each = sealJ(MK,{u,t}). Writes are transactions that merge with what's there.
-const SY_LOCAL=new Set(['mk','jkRaw','timer','notified','famSeen','famSeenBy','famSeenOpen','chatRead','lastSync','theme','style','fs','vib','sound','tapSnd','psound','ps2','notif','notifNativeInit','wg','wgOcc','tips','thMig','colMig','wipe1','guide1','ob1','bkAt','bkSnooze','autoUpd','home','bio','appLock','jLock','pirate']);
+const SY_LOCAL=new Set(['mk','jkRaw','timer','notified','famSeen','famSeenBy','famSeenOpen','chatRead','lastSync','lang','theme','style','fs','vib','sound','tapSnd','psound','ps2','notif','notifNativeInit','wg','wgOcc','tips','thMig','colMig','wipe1','guide1','ob1','bkAt','bkSnooze','autoUpd','home','bio','appLock','jLock','pirate']);
 const SY_SET=/^history\/[^/]+\/(done|skip|moved)$/;
 const SY_DEPTH={history:3,life:3,plan:2,todo:1,wkPlan:2,dz:2,game:2,qr:2,kh:1,cal:1,ob:1,mods:1,adkRem:1,adkFav:1,tHide:1,cds:1};
 var SYR={},syBusy=false,syAgain=false,syUnsub=null,syJUnsub=null,syReady=false,syT2=null,syUid=null;
@@ -5924,7 +5924,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=189;
+const APP_VERSION=190;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
