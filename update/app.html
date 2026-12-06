@@ -5475,7 +5475,7 @@ const PN_AR={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'ال
 function pcName(k,day){if(k==='dhuhr'&&isFri(day||new Date()))return S.lang==='ar'?'الجمعة':"Jumu'ah";return S.lang==='ar'?PN_AR[k]:PN_EN[k]}
 function pcTitle(k,day){return S.lang==='ar'?'صلّيت '+pcName(k,day)+'؟':'Did you pray '+pcName(k,day)+'?'}
 let _pcReg=false;async function pcRegister(){if(_pcReg||!LN||!LN.registerActionTypes)return;const ar=S.lang==='ar';
- await LN.registerActionTypes({types:[{id:'call',actions:[{id:'call',title:ar?'📞 اتصل':'📞 Call',foreground:true}]},{id:'pcheck',actions:(()=>{const A=[{id:'masjid',title:ar?'🕌 في المسجد':'🕌 At the mosque'},{id:'jamaah',title:ar?'👥 جماعة':"👥 Jama'ah"},{id:'ontime',title:ar?'🕐 في وقتها':'🕐 On time'}];return ar?A.reverse():A})()}]});_pcReg=true}
+ await LN.registerActionTypes({types:[{id:'call',actions:[{id:'call',title:ar?'📞 اتصل':'📞 Call',foreground:true}]},{id:'pcheck',actions:(()=>{const A=[{id:'masjid',title:ar?'في المسجد':'Mosque'},{id:'jamaah',title:ar?'جماعة':"Jama'ah"},{id:'ontime',title:ar?'في وقتها':'On time'}];return ar?A.reverse():A})()}]});_pcReg=true}
 function pcBody(k,pt,w,day){const ar=S.lang==='ar',nx=w&&w[2],nn=nx==='sunrise'?(ar?'الشروق':'sunrise'):nx?pcName(nx,day):'';const tail=nx&&pt[nx]?(ar?'، والوقت لحد '+nn+' '+fmt(pt[nx]):' · until '+nn+' '+fmt(pt[nx])):(ar?'، والوقت لحد نص الليل':' · until midnight');return (ar?'الأذان كان '+fmt(pt[k]):'Adhan was at '+fmt(pt[k]))+tail+(ar?'. متأخرة أو فاتتك؟ افتح الإشعار.':'. Late or missed? Tap to open.')}
 function pcLog(tid,q){const t=S.tasks.find(x=>x.id===tid);if(!t)return;const r=dayRec();if(q==='missed'){r.pmiss=r.pmiss||{};r.pmiss[t.prayer]=1;save();pcHide();toast(S.lang==='ar'?'اقضِها الآن، ثم سجّلها «متأخرة»':'Make it up now, then log it as late','rotate');return}
  if(!r.done.includes(tid))toggle(tid);setPQ(t.prayer,q);pcHide();try{LN&&LN.cancel({notifications:[{id:window._pcNid||0}]})}catch(e){}}
@@ -5977,7 +5977,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=201;
+const APP_VERSION=202;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
