@@ -2919,6 +2919,7 @@ function moreMenu(){const L0=['ib','he','mo','le'].some(modOn);const it=[{k:'awa
  if(modOn('journal'))it.push({k:'journal',label:dzL('اليوميات','Journal'),sub:dzL('خاصة، على موبايلك بس','Private, on your phone only'),icon:'book',c:'violet'});
  if(L0)it.push({k:'life',label:dzL('حياتي','My life'),sub:dzL('العبادات والصحة والأدوية','Worship, health and medicines'),icon:'sparkles',c:'teal'});
  it.push({k:'settings',label:dzL('الإعدادات','Settings'),sub:dzL('الشكل، التنبيهات، والشكل الكامل','Look, reminders, full mode'),icon:'settings',c:'violet'});
+ {const cv=document.body.classList.contains('lifeon')?'life':((document.querySelector('.view.on')||{}).id||'').slice(2);const al={review:'awards',ideas:'journal'}[cv]||cv;it.forEach(x=>x.on=x.k===al)}
  openMenu(dzL('أنا','Me'),it,k=>{if(k==='pts')ptsGuide();else if(k==='life')lifeOpen(['ib','he','mo','le'].find(modOn));else go(k)})}
 function simpleSet(on){S.simple=!!on;S.smpSeen=1;save();try{modApply();tsApply();render();renderSettings()}catch(e){}if(!on&&document.querySelector('.view.on#v-more'))go('today');toast(on?dzL('الشكل البسيط اشتغل','Simple mode on'):dzL('الشكل الكامل رجع','Full mode is back'),'sparkles')}
 function smpIntroHtml(){if(S.smpSeen||!isSimple())return'';return `<div class="card smp-in"><span class="ico c-violet">${ic('sparkles',20)}</span><div style="flex:1;min-width:0"><b>${dzL('يومي بقى أبسط','Yawmi is simpler now')}</b><p>${dzL('الرئيسية فيها المهم بس: الصلوات، الجاي، أهم 3، ومهامك. الباقي في «أنا» تحت. كل بياناتك زي ما هي.','Today shows only what matters: prayers, what’s next, your top 3 and tasks. The rest is under «Me». All your data is kept.')}</p><div class="row2"><button class="btn" onclick="S.smpSeen=1;save();render()">${dzL('تمام','OK')}</button><button class="btn ghost" onclick="simpleSet(false)">${dzL('رجّع الشكل الكامل','Bring back full mode')}</button></div></div></div>`}
@@ -5979,7 +5980,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=205;
+const APP_VERSION=206;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
