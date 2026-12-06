@@ -1,7 +1,7 @@
 {
- "v": 218,
- "note": "Sub-tasks everywhere: tap a goal step or a task's sub-task to add sub-tasks inside it, as deep as you like. On the computer, right-click does what long-press does on the phone.",
- "note_ar": "مهام فرعية في كل حتة: دوس على خطوة الهدف أو على مهمة فرعية جوه مهمة وضيف جواها مهام فرعية، لأي عمق. وعلى الكمبيوتر الكليك اليمين بيعمل اللي بتعمله الضغطة الطويلة على الموبايل.",
+ "v": 219,
+ "note": "Cleaner sheets: «Add link», «Add a step» and «Add a sub-task» are one small button; the fields appear only when you tap it. After an update the app opens straight on your page, with no jump from Today.",
+ "note_ar": "الشاشات بقت أنضف: «ضيف لينك» و«ضيف خطوة» و«ضيف مهمة فرعية» بقوا زرار صغير، والخانات بتظهر بس لما تدوس عليه. وبعد التحديث التطبيق بيفتح على صفحتك على طول من غير ما يعدّي على الرئيسية.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
