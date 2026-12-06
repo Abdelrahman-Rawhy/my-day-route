@@ -1,7 +1,7 @@
 {
- "v": 188,
- "note": "One «+» button now: tap it for a voice note, a step in your day, a task, a habit or the adhkar. Tabs bounce when you switch, and loading screens use a new moving shape.",
- "note_ar": "زرار «+» واحد: دوس عليه لملاحظة صوتية، خطوة في يومك، مهمة، عادة، أو الأذكار. والتابات بتنط لما تتنقّل بينها، وشاشات التحميل بقى فيها شكل بيتحرك.",
+ "v": 189,
+ "note": "Fix: on wide screens and the Windows app, the sun and the prayer dots on the arc stay round.",
+ "note_ar": "إصلاح: على الشاشات العريضة وبرنامج الويندوز، الشمس ونقط الصلوات على الخط بقت مدوّرة ومش مفرودة.",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",

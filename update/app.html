@@ -1616,8 +1616,11 @@ body.simple .nav button:is([data-v=journal],[data-v=family],[data-v=awards]){dis
 .dvh-bell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:var(--bg)}
 .dvh-bell.soon::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--a1);animation:dvPulse 1.8s ease-out infinite}
 @keyframes dvPulse{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.45);opacity:0}}
-.dvh-arc{display:block;width:100%;height:86px;margin:8px 0 6px;overflow:visible}
-html[dir=rtl] .dvh-arc{transform:scaleX(-1)}
+.dvh-aw{position:relative;height:86px;margin:8px 4px 6px}html[dir=rtl] .dvh-aw{transform:scaleX(-1)}
+.dvh-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.dvh-arc *{vector-effect:non-scaling-stroke}
+.dvh-aw i{position:absolute;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box;background:var(--bg);border:2px solid var(--mu)}
+.dvh-aw i.ok{background:var(--a1);border-color:var(--a1)}.dvh-aw i.cur{width:13px;height:13px;border:3px solid var(--a1)}.dvh-aw i.miss{border:2px dashed #C2410C}
+.dvh-aw i.now{border:0;width:18px;height:18px}.dvh-aw i.sun{background:var(--gold);box-shadow:0 0 12px 2px var(--gold)}.dvh-aw i.moon{background:var(--mu);width:14px;height:14px}
 .dvh-arc .hz{stroke:var(--bd2,var(--bd));stroke-width:1.5;stroke-dasharray:4 5}
 .dvh-arc .ln{fill:none;stroke:var(--bd2,var(--bd));stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .dvh-arc .lnd{fill:none;stroke:var(--a1);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
@@ -4577,9 +4580,10 @@ function dvhArc(st,n){const P=PT||{},f=dvM(P.fajr),is=dvM(P.isha);if(f<0||is<0)r
  const X=m=>Math.round((m-x0)/(x1-x0)*W*10)/10,Y=m=>{let s=Math.sin(Math.PI*(m-sr)/(ss-sr));if(m<sr||m>ss)s*=.35;return Math.round((hz-A*s)*10)/10};
  const pts=[];for(let m=x0;m<=x1;m+=8)pts.push(X(m)+' '+Y(m));pts.push(X(x1)+' '+Y(x1));
  const nm=Math.max(x0,Math.min(x1,n)),dn=[];for(let m=x0;m<=nm;m+=8)dn.push(X(m)+' '+Y(m));dn.push(X(nm)+' '+Y(nm));
- const dots=st.map(x=>x.at>=0?`<circle class="pd ${x.cls}" cx="${X(x.at)}" cy="${Y(x.at)}" r="${x.cls==='cur'?6:4.5}"/>`:'').join('');
+ const T=y=>Math.round((y+8)/(H+4)*1000)/10,L=x=>Math.round(x/W*1000)/10;
+ const dots=st.map(x=>x.at>=0?`<i class="pd ${x.cls}" style="left:${L(X(x.at))}%;top:${T(Y(x.at))}%"></i>`:'').join('');
  const day=n>=sr&&n<=ss;
- return `<svg class="dvh-arc" viewBox="0 -8 ${W} ${H+4}" preserveAspectRatio="none" aria-hidden="true"><line class="hz" x1="0" y1="${hz}" x2="${W}" y2="${hz}"/><path class="ln" d="M${pts.join(' L')}"/><path class="lnd" d="M${dn.join(' L')}"/>${dots}<circle class="now ${day?'sun':'moon'}" cx="${X(nm)}" cy="${Y(nm)}" r="${day?9:7}"/></svg>`}
+ return `<div class="dvh-aw" aria-hidden="true"><svg class="dvh-arc" viewBox="0 -8 ${W} ${H+4}" preserveAspectRatio="none"><line class="hz" x1="0" y1="${hz}" x2="${W}" y2="${hz}"/><path class="ln" d="M${pts.join(' L')}"/><path class="lnd" d="M${dn.join(' L')}"/></svg>${dots}<i class="now ${day?'sun':'moon'}" style="left:${L(X(nm))}%;top:${T(Y(nm))}%"></i></div>`}
 function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
  const st=DV_K.map(k=>{const t=list.find(x=>x.prayer===k),d=!!(t&&rec.done.includes(t.id)),w=typeof pcWin==='function'?pcWin(P,k):null;return{k,t,d,at:dvM(P[k]),open:!!(w&&n>=dvM(P[k])&&n<w[1])}});
  let hi=st.find(x=>x.open&&!x.d&&x.t),hiNow=!!hi;if(!hi)hi=st.find(x=>x.at>n);
@@ -5920,7 +5924,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=188;
+const APP_VERSION=189;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
