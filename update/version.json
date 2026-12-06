@@ -1,7 +1,7 @@
 {
- "v": 244,
- "note": "The big + button shows on every page (not only Today), and the progress bars in Faith are clearly visible in every theme.",
- "note_ar": "زرار + الكبير بقى ظاهر في كل الصفحات (مش الرئيسية بس)، وشرايط التقدّم في الإيمانيات بقت باينة في كل الثيمات.",
+ "v": 245,
+ "note": "Phone updates download in the background like the Play Store: tap «Later» and keep using the app. A small pill at the top shows the progress, and the installer opens when it's done.",
+ "note_ar": "تحديثات الموبايل بتتنزّل في الخلفية زي متجر جوجل: دوس «لاحقاً» وكمّل استخدام التطبيق. شريط صغير فوق بيبيّن التقدّم، والتثبيت بيفتح لما يخلص.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
