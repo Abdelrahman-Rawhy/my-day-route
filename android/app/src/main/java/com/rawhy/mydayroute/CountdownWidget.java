@@ -88,7 +88,7 @@ public class CountdownWidget extends AppWidgetProvider {
             rv.setTextViewText(ROWS[i][1], c.optString("e"));
             rv.setTextViewText(ROWS[i][2], c.optString("n"));
             rv.setTextViewText(ROWS[i][3], dayText(data, d));
-            rv.setTextColor(ROWS[i][3], d == 0 ? 0xFFFBBF24 : i == 0 ? 0xFFFF7A3D : 0xFF6B8CFF);
+            rv.setTextColor(ROWS[i][3], d == 0 ? 0xFFFBBF24 : 0xFFFFFFFF);
         }
         return rv;
     }
@@ -122,7 +122,7 @@ public class CountdownWidget extends AppWidgetProvider {
                 row.setTextViewText(R.id.w_r_e, c.optString("e"));
                 row.setTextViewText(R.id.w_r_n, c.optString("n"));
                 row.setTextViewText(R.id.w_r_d, dayText(data, d));
-                row.setTextColor(R.id.w_r_d, d == 0 ? 0xFFFBBF24 : i == 0 ? 0xFFFF7A3D : 0xFF6B8CFF);
+                row.setTextColor(R.id.w_r_d, d == 0 ? 0xFFFBBF24 : 0xFFFFFFFF);
                 row.setOnClickFillInIntent(R.id.w_row, new android.content.Intent());
                 b.addItem((c.optString("n") + i).hashCode(), row);
             }

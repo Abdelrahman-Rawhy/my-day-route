@@ -2,9 +2,9 @@
  "v": 201,
  "note": "Khatma made easy: pick a plan from a simple list (240 days = one quarter a day … 3 days = 10 juz), then where to start (beginning, any juz, or your place). Portions now follow the real Mushaf quarters, so Juz 2 starts exactly at Al-Baqarah 142. The verse menu is cleaner: the ayah is highlighted on the page, and bookmarks, play, tafsir and notes are grouped.",
  "note_ar": "الختمة بقت أسهل: اختار خطة من قايمة بسيطة (240 يوم = ربع في اليوم … 3 أيام = 10 أجزاء)، وبعدين تبدأ منين (أول المصحف، أي جزء، أو مكانك). الورد بقى ماشي على أرباع المصحف الحقيقية، فالجزء التاني يبدأ بالظبط من البقرة 142. وقايمة الآية بقت أنضف: الآية بتنور في الصفحة، والعلامات والتشغيل والتفسير والملاحظات متجمعة.",
- "apk": 228,
- "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
- "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
+ "apk": 252,
+ "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
+ "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
  "desk": 4,
  "desk_note": "TickTick-style widgets: pin them to the desktop, pick a list, add tasks from the widget, and a prayer countdown on the taskbar.",
  "desk_note_ar": "ويدجت زي TickTick: تتثبّت على سطح المكتب، تختار القائمة، تضيف مهام منها، وعدّاد الصلاة على شريط المهام."
