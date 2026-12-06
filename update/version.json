@@ -1,7 +1,7 @@
 {
- "v": 228,
- "note": "Focus timer: pick a preset or your own focus and break minutes, and choose to stop or keep going after the break. The rings under the timer count today's rounds by themselves. Number boxes have no + and −, just type. Lists have more space.",
- "note_ar": "مؤقت التركيز: اختار نوع جاهز أو دقايق التركيز والراحة بنفسك، واختار تقف ولا تكمّل لوحدك بعد الراحة. والدواير تحت المؤقت بتعدّ جولات النهارده لوحدها. خانات الأرقام من غير + و −، اكتب على طول. والقوايم فيها مسافات أكتر.",
+ "v": 229,
+ "note": "Focus timer: pick a preset or your own minutes, stop or keep going after the break, and the rings count today's rounds by themselves. Every 2 rounds it asks if you want a long break. Number boxes have no + and −, just type. Lists have more space.",
+ "note_ar": "مؤقت التركيز: اختار نوع جاهز أو دقايقك، وتقف ولا تكمّل بعد الراحة، والدواير بتعدّ جولات النهارده لوحدها. وكل جولتين بيسألك لو محتاج راحة طويلة. خانات الأرقام من غير + و −، اكتب على طول. والقوايم فيها مسافات أكتر.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

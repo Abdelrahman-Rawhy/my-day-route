@@ -3468,6 +3468,12 @@ function tmSheet(){const D=window._tmD,n=v=>S.lang==='ar'?arNum(v):v,P=document.
  document.getElementById('askSheet').classList.add('on')}
 function tmOther(k){const D=window._tmD;askNumber(k==='f'?L('دقايق التركيز (٥–١٨٠)','Focus minutes (5–180)'):L('دقايق الراحة (٠–٦٠)','Break minutes (0–60)'),D[k],v=>{D[k]=Math.round(v);setTimeout(tmSheet,300)},k==='f'?5:0,k==='f'?180:60,1)}
 function tmSave(){const D=window._tmD;window._tmD=null;S.rounds=D.r;S.timer.rd=0;closeAsk();presetTimer(D.f,D.b)}
+function lbMin(){return Math.min(30,Math.max(15,(S.breakMin||5)*3))}
+function lbAsk(){const T=S.timer;if(T.mode!=='break'||!T.running||document.querySelector('#askSheet.on'))return;const n=v=>S.lang==='ar'?arNum(v):v,P=document.getElementById('askPanel'),c=dayRec().sessions||0;
+ P.innerHTML=`<h3>${L('محتاج راحة طويلة؟','Need a long break?')}</h3><p class="sub">${L('خلّصت '+n(c)+' جولات النهارده، ما شاء الله. الراحة الطويلة بتخلّي الجولة الجاية أقوى.','You finished '+c+' rounds today, MashaAllah. A long break makes the next round stronger.')}</p>
+ <div class="mn-grp"><button class="pk-o mn" onclick="lbSet('long')"><span class="ico c-teal mn-i">${ic('coffee',18)}</span><span class="tx">${L('راحة طويلة','Long break')}<small>${L(n(lbMin())+' دقيقة',lbMin()+' minutes')}</small></span></button><button class="pk-o mn" onclick="lbSet('norm')"><span class="ico c-violet mn-i">${ic('clock',18)}</span><span class="tx">${L('راحة عادية','Normal break')}<small>${L(n(S.breakMin||5)+' دقايق',(S.breakMin||5)+' minutes')}</small></span></button><button class="pk-o mn" onclick="lbSet('skip')"><span class="ico c-amber mn-i">${ic('zap',18)}</span><span class="tx">${L('من غير راحة','No break')}<small>${L('ابدأ الجولة الجاية على طول','Start the next round now')}</small></span></button></div>`;
+ document.getElementById('askSheet').classList.add('on')}
+function lbSet(k){const T=S.timer;closeAsk();if(T.mode!=='break')return;if(k==='long'){T.left=lbMin()*60;T.endAt=Date.now()+T.left*1000;toast(L('استريح '+lbMin()+' دقيقة','Rest for '+lbMin()+' minutes'),'coffee')}else if(k==='skip'){T.rd=(T.rd||0);T.mode='focus';T.left=FOCUS_S();T.endAt=Date.now()+FOCUS_S()*1000;T.running=true;toast(L('يلا نركّز','Back to focus'),'zap')}save();drawTimer()}
 function timeLeft(){const T=S.timer;return T.running?Math.max(0,Math.round((T.endAt-Date.now())/1000)):T.left}
 // v132 GOALS: focus timer sits at the top; compact (duration + Start) when idle, full dial while running or when opened
 function tCardSync(){const c=document.getElementById('tCard');if(!c)return;const T=S.timer,moved=T.left!==(T.mode==='focus'?FOCUS_S():BREAK_S());const full=T.running||moved||window._tExp;c.classList.toggle('tmin',!full);
@@ -3495,7 +3501,7 @@ function startPause(){const T=S.timer;if(T.running){T.left=timeLeft();T.running=
 function resetTimer(){focusPartial();S.timer.rd=0;S.timer.running=false;S.timer.mode='focus';S.timer.left=FOCUS_S();save();drawTimer()}
 function timerTick(){const T=S.timer;if(!T.running)return;if(timeLeft()>0){if(document.getElementById('v-goals').classList.contains('on'))drawTimer();return}
  if(T.mode==='focus'){const r=dayRec();r.focus=r.focus||{};const fg=S.goals.find(x=>x.id===T.cat),ft=String(T.cat).startsWith('task:')&&S.tasks.find(x=>'task:'+x.id===T.cat),ar=fg?fg.area:String(T.cat).startsWith('area:')?T.cat.slice(5):ft?taskArea(ft):AREAS[T.cat]?T.cat:'personal';if(ft){r.tfocus=r.tfocus||{};r.tfocus[ft.id]=(r.tfocus[ft.id]||0)+(S.focusMin||25)}r.focus[ar]=(r.focus[ar]||0)+(S.focusMin||25);if(fg){r.gfocus=r.gfocus||{};r.gfocus[fg.id]=(r.gfocus[fg.id]||0)+(S.focusMin||25)}r.sessions=(r.sessions||0)+1;S.totalSessions++;
-  {const rn=S.rounds||1,last=(T.rd||0)+1>=rn;if((!last||rn===1)&&BREAK_S()>0){T.mode='break';T.left=BREAK_S();T.endAt=Date.now()+BREAK_S()*1000}else if(!last){T.rd=(T.rd||0)+1;T.mode='focus';T.left=FOCUS_S();T.endAt=Date.now()+FOCUS_S()*1000}else{T.rd=0;T.mode='focus';T.running=false;T.left=FOCUS_S()}}bell();notify('Focus session done','Take a '+(S.breakMin||5)+'-minute break.');addPts(sessPts(),'Focus session complete! Break time','lightbulb')}
+  {const rn=S.rounds||1,last=(T.rd||0)+1>=rn;if((!last||rn===1)&&BREAK_S()>0){T.mode='break';T.left=BREAK_S();T.endAt=Date.now()+BREAK_S()*1000;if(r.sessions>=2&&r.sessions%2===0)setTimeout(lbAsk,900)}else if(!last){T.rd=(T.rd||0)+1;T.mode='focus';T.left=FOCUS_S();T.endAt=Date.now()+FOCUS_S()*1000}else{T.rd=0;T.mode='focus';T.running=false;T.left=FOCUS_S()}}bell();notify('Focus session done','Take a '+(S.breakMin||5)+'-minute break.');addPts(sessPts(),'Focus session complete! Break time','lightbulb')}
  else{const rn=S.rounds||1;T.rd=(T.rd||0)+1;if(T.rd<rn){T.mode='focus';T.left=FOCUS_S();T.endAt=Date.now()+FOCUS_S()*1000;T.running=true;bell();notify(L('الجولة ','Round ')+(T.rd+1),L('يلا نركّز تاني','Back to focus'));toast(L('الجولة '+(T.rd+1)+' من '+rn,'Round '+(T.rd+1)+' of '+rn),'clock');save();render();return}
   T.rd=0;T.mode='focus';T.running=false;T.left=FOCUS_S();bell();notify('Break over','Ready for another focus session?');toast(rn>1?L('خلّصت كل الجولات، ما شاء الله','All rounds done, MashaAllah'):'Break over. Ready for the next session?','clock');save();render()}}
 setInterval(()=>timerTick(),1000);
@@ -6039,7 +6045,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=228;
+const APP_VERSION=229;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
