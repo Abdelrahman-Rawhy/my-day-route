@@ -1,7 +1,7 @@
 {
- "v": 194,
- "note": "The «+» menu is easier to read: the screen behind it dims and blurs, the buttons are solid, and the icons are bright.",
- "note_ar": "قائمة «+» بقت أوضح: الشاشة اللي وراها بتغمق وتتغبّش، والزراير بقت سادة، والأيقونات ألوانها واضحة.",
+ "v": 195,
+ "note": "The countdown is back, live in the prayer card: time left to the next prayer, ticking every second (during prayer time it counts down to the next one). The «+» menu has more space between its buttons and no longer touches the close button.",
+ "note_ar": "العدّاد رجع، شغّال جوه كارت الصلاة: الوقت الباقي على الصلاة الجاية بالثانية (وفي وقت الصلاة بيعدّ للي بعدها). وقائمة «+» بقى فيها مسافات أكبر ومبقتش لازقة في زرار القفل.",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",

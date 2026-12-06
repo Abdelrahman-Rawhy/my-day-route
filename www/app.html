@@ -1613,6 +1613,8 @@ body.simple .nav button:is([data-v=journal],[data-v=family],[data-v=awards]){dis
 .dvh-tx{min-width:0}.dvh-tx small{display:block;font-size:12px;font-weight:800;letter-spacing:.6px;color:var(--mu);text-transform:uppercase}
 .dvh-tx h2{margin:2px 0 0;font-size:34px;font-weight:900;line-height:1.15;color:var(--tx)}
 .dvh-tx p{margin:2px 0 0;font-size:14.5px;font-weight:700;color:var(--tx);opacity:.85}
+.dvh-cd{display:inline-flex;align-items:baseline;gap:8px;margin-top:10px;padding:7px 14px;border-radius:99px;background:color-mix(in srgb,var(--a1) 18%,transparent);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent)}
+.dvh-cd span{font-size:12.5px;font-weight:700;color:var(--mu)}.dvh-cd b{font-size:20px;font-weight:900;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate}
 .dvh-bell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:var(--bg)}
 .dvh-bell.soon::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--a1);animation:dvPulse 1.8s ease-out infinite}
 @keyframes dvPulse{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.45);opacity:0}}
@@ -1671,7 +1673,7 @@ body.tday .dv-st{margin-top:4px}body.tday .dv-st span:first-child{display:none}
 body.fabm #micFab{border-radius:50%;z-index:46}body.fabm #micFab svg{transform:rotate(135deg)}body.fabm #micFab.hid{transform:none;opacity:1;pointer-events:auto}
 .fabm-bg{position:fixed;inset:0;z-index:44;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s;border:0;padding:0}
 body.fabm .fabm-bg{opacity:1;pointer-events:auto}
-.fabm-l{position:fixed;right:18px;bottom:172px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.fabm-l{position:fixed;right:18px;bottom:190px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:14px;pointer-events:none}
 html[dir=rtl] .fabm-l{right:auto;left:18px;align-items:flex-start}
 .fabm-l button{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:99px;border:0;background:var(--s1);color:var(--tx);font:inherit;font-size:15px;font-weight:700;box-shadow:0 8px 24px -8px rgba(0,0,0,.45);opacity:0;transform:translateY(18px) scale(.85);transition:opacity .2s,transform .4s cubic-bezier(.34,1.56,.64,1)}
 .fabm-l button,html.glass .fabm-l button{background:color-mix(in srgb,var(--bg) 86%,var(--a1) 14%);border:1px solid var(--bd2);-webkit-backdrop-filter:none;backdrop-filter:none}html.light .fabm-l button{background:#fff}
@@ -4595,6 +4597,8 @@ function dvhArc(st,n){const P=PT||{},f=dvM(P.fajr),is=dvM(P.isha);if(f<0||is<0||
  const dots=st.map((x,i)=>`<i class="pd ${x.cls}" style="left:${L(K[i+1].x)}%;top:${T(K[i+1].y)}%"></i>`).join('');
  const day=n>=sr&&n<=ss;
  return `<div class="dvh-aw" aria-hidden="true"><svg class="dvh-arc" viewBox="0 -8 ${W} ${H+4}" preserveAspectRatio="none"><line class="hz" x1="0" y1="${hz}" x2="${W}" y2="${hz}"/><path class="ln" d="${pl(all)}"/><path class="lnd" d="${pl(done)}"/></svg>${dots}<i class="now ${day?'sun':'moon'}" style="left:${L(np[0])}%;top:${T(np[1])}%"></i></div>`}
+function dvhFmt(to){const d=new Date(),s=Math.max(0,to*60-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
+setInterval(()=>{if(document.hidden)return;const e=document.getElementById('dvhCd');if(!e)return;const to=+e.dataset.to;e.textContent=dvhFmt(to);const d=new Date();if(to*60-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())<=0&&!e._r){e._r=1;setTimeout(()=>{try{dvPaint()}catch(x){}},1500)}},1000);
 function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
  const st=DV_K.map(k=>{const t=list.find(x=>x.prayer===k),d=!!(t&&rec.done.includes(t.id)),w=typeof pcWin==='function'?pcWin(P,k):null;return{k,t,d,at:dvM(P[k]),open:!!(w&&n>=dvM(P[k])&&n<w[1])}});
  let hi=st.find(x=>x.open&&!x.d&&x.t),hiNow=!!hi;if(!hi)hi=st.find(x=>x.at>n);
@@ -4603,7 +4607,9 @@ function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
   const lb=dvPN(x.k)+'، '+(x.d?dzL('اتصلّت','prayed'):sub);
   return `<button class="dv-t ${x.cls}" ${x.t?`onclick="pathTap('${x.t.id}')"`:'disabled'} aria-label="${esc(lb)}"><span class="dv-dot">${dvhShape(x.cls,x.d)}</span><b>${dvPN(x.k)}</b><small>${x.cur?sub:(P[x.k]?fmt(P[x.k]).replace(/ (ص|م|AM|PM)$/,''):'')}</small></button>`}).join('');
  const soon=hi&&(hiNow||hi.at-n<=15);
- const top=hi?`<div class="dvh-top"><div class="dvh-tx"><small>${hiNow?dzL('وقت الصلاة دلوقتي','Prayer time now'):dzL('الصلاة الجاية','Next prayer')}</small><h2>${dvPN(hi.k)}</h2><p>${hiNow?dzL('سجّلها لما تصلّي','Log it when you pray'):(ar?'بعد ':'in ')+dvLeft(hi.at-n)+(ar?'، ':' · ')+fmt(P[hi.k])}</p></div><span class="dvh-bell ${soon?'soon':''}">${ic('bell',20)}</span></div>`
+ const _ni=hi?DV_K.indexOf(hi.k):-1,_w=hi&&hiNow&&typeof pcWin==='function'?pcWin(P,hi.k):null,cdTo=hi?(hiNow?(_ni<4?dvM(P[DV_K[_ni+1]]):(_w?_w[1]:-1)):hi.at):-1;
+ const cdLbl=hi?(hiNow?(_ni<4?(ar?'باقي على '+dvPN(DV_K[_ni+1]):'Until '+dvPN(DV_K[_ni+1])):dzL('باقي على آخر الوقت','Time left')):(ar?'باقي على '+dvPN(hi.k):'Time to '+dvPN(hi.k))):'';
+ const top=hi?`<div class="dvh-top"><div class="dvh-tx"><small>${hiNow?dzL('وقت الصلاة دلوقتي','Prayer time now'):dzL('الصلاة الجاية','Next prayer')}</small><h2>${dvPN(hi.k)}</h2><p>${hiNow?dzL('سجّلها لما تصلّي','Log it when you pray'):fmt(P[hi.k])}</p>${cdTo>=0?`<div class="dvh-cd"><span>${cdLbl}</span><b id="dvhCd" data-to="${cdTo}">${dvhFmt(cdTo)}</b></div>`:''}</div><span class="dvh-bell ${soon?'soon':''}">${ic('bell',20)}</span></div>`
   :`<div class="dvh-top"><div class="dvh-tx"><small>${dzL('النهارده','Today')}</small><h2>${st.every(x=>x.d)?dzL('صلّيت الخمس صلوات','All 5 prayers done'):dzL('خلصت صلوات النهارده','Today\'s prayers are over')}</h2><p>${dzL('الفجر بكرة','Fajr is tomorrow')}${P.fajr?(ar?'، ':' · ')+fmt(P.fajr):''}</p></div><span class="dvh-bell">${ic('moon',20)}</span></div>`;
  const done=rec.done.filter(id=>list.some(t=>t.id===id)).length;
  return `<div class="card dv-hero">${top}${dvhArc(st,n)}<div class="dv-pr">${tiles}</div></div>`
@@ -5935,7 +5941,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=194;
+const APP_VERSION=195;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6381,7 +6387,7 @@ function prayerSchedule(days=3){const c=curCity(),out=[];for(let i=-1;i<days;i++
 function nextPrayer(){const now=Date.now(),L=prayerSchedule(2);const i=L.findIndex(x=>x.t>now);return{next:L[i],prev:L[i-1]}}
 function nextStep(){const now=new Date(),rec=dayRec(),list=sorted().filter(t=>!t.prayer&&!rec.done.includes(t.id));
  const up=list.map(t=>({t,at:atTime(now,effTime(t)).getTime()}));const fut=up.find(x=>x.at>now.getTime());const cur=up.filter(x=>x.at<=now.getTime()).pop();return{fut,cur}}
-const hms=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+const hms=ms=>{ms=Math.max(0,ms);const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 const clock12=t=>new Date(t).toLocaleTimeString(LOC(),{hour12:true,hour:'numeric',minute:'2-digit'});
 // v113 (Ahmed: «كل الخطوات تمت، حاسس ممكن تكون احسن»): with a prayers-only route the card always said «All steps done 🎉» even with nothing done.
 // Now: undone top-3 item → own steps left later → no own steps (add one) → real day progress.
