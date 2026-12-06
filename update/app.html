@@ -5986,7 +5986,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=214;
+const APP_VERSION=215;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6070,22 +6070,26 @@ async function updateAll(){const b=document.getElementById('updAllBtn'),ar=S.lan
   // 2) app part
   if(j.v>APP_VERSION){if(!IS_APP){set(L('تحديث','Update'));toast(ar?'أعد تحميل الصفحة لتحصل على الإصدار '+arNum(j.v):'Reload the page to get version '+j.v,'rocket');return}
    set(ic('rotate',16)+L('بننزّل…','Downloading…'),1);if((+localStorage.getItem('appV')||0)<j.v){const h=await (await updFetch('app.html')).text();if(!h.includes('APP_VERSION='+j.v+';'))throw 0;localStorage.setItem('appHtml',h);localStorage.setItem('appV',String(j.v))}
-   localStorage.setItem('updNote',(ar&&j.note_ar)||j.note||'');localStorage.setItem('justUpd',String(j.v));toast(L('بنحدّث…','Updating…'),'rocket');setTimeout(()=>location.href='index.html',600);return}
+   localStorage.setItem('updNote',(ar&&j.note_ar)||j.note||'');localStorage.setItem('justUpd',String(j.v));toast(L('بنحدّث…','Updating…'),'rocket');setTimeout(()=>updRestart(),600);return}
   set(ic('check',16)+L('محدّث','Up to date'));toast(L('كل حاجة محدّثة ✓','Everything is up to date ✓'),'check');setTimeout(()=>set(T('Update')),3000)
  }catch(e){set(L('حاول تاني','Try again'));toast(L('تعذّر الفحص، تأكد من الإنترنت','Could not check. Check your internet.'),'alert')}}
 function showUpdate(note){if(document.getElementById('updBox'))return;const b=document.createElement('div');b.id='updBox';b.className='upd';const ar=S.lang==='ar';
  const pts=String(note||'').split(/(?<=[.!؟])\s+/).map(x=>x.trim()).filter(Boolean);
- b.innerHTML=`<div class="upd-h"><span class="upd-ic">${ic('rocket',22,'draw')}</span><div><b>${T('Update ready')}</b><small>${ar?'ما الجديد':"What's new"}</small></div></div><ul class="upd-l">${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="upd-b"><button class="btn ghost" onclick="const u=document.getElementById('updBox');u.classList.add('bye');setTimeout(()=>u.remove(),220)">${ar?'لاحقًا':'Later'}</button><button class="btn" onclick="location.href='index.html'">${ar?'إعادة تشغيل':'Restart'}</button></div>`;document.body.appendChild(b)}
+ b.innerHTML=`<div class="upd-h"><span class="upd-ic">${ic('rocket',22,'draw')}</span><div><b>${T('Update ready')}</b><small>${ar?'ما الجديد':"What's new"}</small></div></div><ul class="upd-l">${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="upd-b"><button class="btn ghost" onclick="const u=document.getElementById('updBox');u.classList.add('bye');setTimeout(()=>u.remove(),220)">${ar?'لاحقًا':'Later'}</button><button class="btn" onclick="updRestart()">${ar?'إعادة تشغيل':'Restart'}</button></div>`;document.body.appendChild(b)}
 // v118 (Ahmed: «updates are slow, I have to click manual»): check every 5 min while open; apply a downloaded update at the next calm moment:
 // coming back after 15 s away, or switching tabs — never inside a sheet, reader, typing or a running timer.
+function updRestart(){try{const v=((document.querySelector('.view.on')||{}).id||'v-today').slice(2);localStorage.setItem('resumeAt',JSON.stringify({v,f:typeof fTab!=='undefined'?fTab:null,y:scrollY,t:Date.now()}))}catch(e){}location.href='index.html'}
 function updApply(){if(S.autoUpd===false||!IS_APP)return false;if((+localStorage.getItem('appV')||0)<=APP_VERSION)return false;
  const busy=document.querySelector('.sheet.on')||['reading','adkreading','lifeon','guiding','obon'].some(c=>document.body.classList.contains(c))||(document.getElementById('chatScreen')||{classList:{contains:()=>0}}).classList.contains('on')||(document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName))||(S.timer&&S.timer.running)||rec_;
- if(busy)return false;localStorage.setItem('justUpd',String(localStorage.getItem('appV')));location.href='index.html';return true}
+ if(busy)return false;localStorage.setItem('justUpd',String(localStorage.getItem('appV')));updRestart();return true}
 if(IS_APP){setTimeout(checkUpdate,2500);setInterval(()=>{if(!document.hidden)checkUpdate()},5*6e4);let _hidAt=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){_hidAt=Date.now();return}
  // a downloaded update is applied quietly when you come back after 3+ minutes away (like store apps)
  if(_hidAt&&Date.now()-_hidAt>15000&&updApply())return;
  checkUpdate()})
- setTimeout(()=>{if(S.autoUpd!==false&&APKU&&APKU.setAuto)APKU.setAuto({on:true}).catch(()=>{});const ju=localStorage.getItem('justUpd');if(ju&&+ju===APP_VERSION){localStorage.removeItem('justUpd');const n=localStorage.getItem('updNote');if(n)showUpdated(n)}},2000)}
+ let _lastIn=Date.now();['pointerdown','keydown','wheel','touchstart'].forEach(ev=>addEventListener(ev,()=>{_lastIn=Date.now()},{passive:true}));setInterval(()=>{if(!document.hidden&&Date.now()-_lastIn>45000)updApply()},15000)
+  setTimeout(()=>{if(S.autoUpd!==false&&APKU&&APKU.setAuto)APKU.setAuto({on:true}).catch(()=>{});const ju=localStorage.getItem('justUpd');if(ju&&+ju===APP_VERSION){localStorage.removeItem('justUpd');const n=localStorage.getItem('updNote');if(n)showUpdated(n)}},2000)}
+// v215: after an update restart, come back to the same page
+try{const ra=JSON.parse(localStorage.getItem('resumeAt')||'null');localStorage.removeItem('resumeAt');if(ra&&Date.now()-ra.t<120000&&ra.v&&ra.v!=='today'){setTimeout(()=>{try{if(ra.f&&typeof fTab!=='undefined')fTab=ra.f;go(ra.v);setTimeout(()=>scrollTo(0,ra.y||0),250)}catch(e){}},400)}else if(ra&&Date.now()-ra.t<120000)setTimeout(()=>scrollTo(0,ra.y||0),650)}catch(e){}
 function showUpdated(note){if(document.getElementById('updBox'))return;const ar=S.lang==='ar',b=document.createElement('div');b.id='updBox';b.className='upd';
  const pts=String(note||'').split(/(?<=[.!؟])\s+/).map(x=>x.trim()).filter(Boolean);
  b.innerHTML=`<div class="upd-h"><span class="upd-ic">${ic('check',22,'draw')}</span><div><b>${ar?'التطبيق اتحدّث':'App updated'}</b><small>${ar?'ما الجديد':"What's new"}</small></div></div><ul class="upd-l">${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="upd-b"><button class="btn" onclick="const u=document.getElementById('updBox');u.classList.add('bye');setTimeout(()=>u.remove(),220)">${ar?'تمام':'OK'}</button></div>`;document.body.appendChild(b)}
