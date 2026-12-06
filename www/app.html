@@ -1668,7 +1668,8 @@ body.tday .dv-st{margin-top:4px}body.tday .dv-st span:first-child{display:none}
 .dv-cb.pop{animation:dvPop .55s cubic-bezier(.34,1.56,.64,1)}
 @keyframes dvPop{0%{transform:scale(.55);border-radius:50%}60%{transform:scale(1.18)}100%{transform:none;border-radius:8px}}
 .dv-s:active{transform:scale(.98)}.dv-s{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-/* v204 simple menus */.mn-grp{border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:6px}.mn-grp .pk-o.mn{margin:0!important;border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:58px;padding:8px 14px!important}.mn-grp .pk-o.mn:first-child{border-top:0!important}.mn-grp .pk-o.mn.on{background:var(--s2)!important}.mn-grp .pk-o.mn .rd{border:0!important;background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;color:var(--a1)}.mn-grp .pk-o.mn:not(.on) .rd{display:none}.mn-grp .mn-i{width:36px!important;height:36px!important;border-radius:11px!important}
+/* v204 simple menus */.mn-grp{border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:6px}.mn-grp .pk-o.mn{margin:0!important;border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:58px;padding:8px 14px!important}.mn-grp .pk-o.mn:first-child{border-top:0!important}.mn-grp .pk-o.mn.on{background:var(--s2)!important}.mn-grp .pk-o.mn .rd{border:0!important;background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;color:var(--a1)}.mn-grp .pk-o.mn:not(.on) .rd{display:none}.mn-grp .pk-o.mn .tm{margin-inline-start:auto;color:var(--mu);font-size:13px}.mn-grp .pk-o.mn .tx{flex:1}.mn-grp+.pk-h{margin-top:14px}.mn-grp .mn-i{width:36px!important;height:36px!important;border-radius:11px!important}
+/* v210 timer spacing */.tring{margin:24px auto 18px!important}.tring .clock{font-size:36px!important;letter-spacing:-.5px!important;line-height:1.1}.tring .mode{max-width:120px;text-align:center;line-height:1.35;font-size:11.5px!important;margin-top:6px!important}
 /* v203 calm */.aurora{display:none!important}.dvh-bell.soon::after,.dv-nd.cur::after{display:none!important}.dv-t.ok .dv-dot svg{animation:none!important}.dv-t .dv-dot .ck{z-index:1}.dv-dot .ck svg,.dv-nd .ck svg{position:static!important;width:18px!important;height:18px!important;animation:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.dvh-bell.soon::after,.dv-nd.cur::after,.dv-cb.pop,.dv-t.ok .dv-dot svg{animation:none}}
 /* ===== v188 app-wide feel (M3 Expressive): FAB menu, nav bounce, loaders ===== */
@@ -3585,8 +3586,8 @@ let pickSel=null;
 function selLabel(sel){if(sel.dataset.title)return sel.dataset.title;let p=sel.previousElementSibling;if(p&&p.tagName==='LABEL')return p.textContent.trim();const f=sel.options[0];if(f&&(f.disabled||f.value===''))return f.textContent.trim();return T('Choose')}
 function openPick(sel){pickSel=sel;const P=document.getElementById('pickPanel');P.classList.remove('nosel');let h=`<h3>${esc(selLabel(sel))}</h3>`;
  const opt=o=>{if(o.disabled||(o.value===''&&o.index===0&&!o.textContent.trim()))return'';let t=o.textContent.trim(),tm='';const m=t.match(/^(\d{1,2}:\d\d\s?(?:AM|PM|ص|م)?)\s*·\s*(.+)$/);if(m){tm=m[1];t=m[2]}
-  const on=o.selected&&!(o.value===''&&o.index===0);return `<button class="pk-o ${on?'on':''}" onclick="pickVal(${o.index})"><span class="rd">${on?ic('check',13,'',3):''}</span><span class="tx">${esc(t)}</span>${tm?`<span class="tm">${esc(tm)}</span>`:''}</button>`};
- [...sel.children].forEach(c=>{if(c.tagName==='OPTGROUP'){h+=`<div class="pk-h">${esc(c.label)}</div>`+[...c.children].map(opt).join('')}else if(c.tagName==='OPTION'){if(c.index===0&&(c.disabled||c.value==='')&&sel.options.length>1&&c.textContent.trim()===selLabel(sel))return;h+=opt(c)}});
+  const on=o.selected&&!(o.value===''&&o.index===0);return `<button class="pk-o mn ${on?'on':''}" onclick="pickVal(${o.index})"><span class="tx">${esc(t)}</span>${tm?`<span class="tm">${esc(tm)}</span>`:''}<span class="rd">${on?ic('check',18,'',3):''}</span></button>`};
+ let loose='';const fl=()=>{if(loose){h+=`<div class="mn-grp">${loose}</div>`;loose=''}};[...sel.children].forEach(c=>{if(c.tagName==='OPTGROUP'){fl();h+=`<div class="pk-h">${esc(c.label)}</div><div class="mn-grp">`+[...c.children].map(opt).join('')+'</div>'}else if(c.tagName==='OPTION'){if(c.index===0&&(c.disabled||c.value==='')&&sel.options.length>1&&c.textContent.trim()===selLabel(sel))return;loose+=opt(c)}});fl();
  P.innerHTML=h;document.getElementById('pickSheet').classList.add('on');buzz()}
 function pickVal(i){const sel=pickSel;closePick();if(!sel)return;sel.selectedIndex=i;sel.dispatchEvent(new Event('input',{bubbles:true}));sel.dispatchEvent(new Event('change',{bubbles:true}))}
 function closePick(){document.getElementById('pickSheet').classList.remove('on');pickSel=null}
@@ -5353,7 +5354,7 @@ function taskArea(t){const n=t.name+' '+t.icon;return /quran|pray|adhkar|kahf|sa
 function focusOptions(){const c=S.timer.cat,o=(v,n)=>`<option value="${esc(v)}" ${c===v?'selected':''}>${esc(n)}</option>`;
  const G=S.goals.filter(g=>!g.archived&&!g.done),rec=dayRec(),TS=sorted().filter(t=>!t.prayer&&!rec.done.includes(t.id));let h='',known=false;
  const grp=(label,items)=>{if(!items.length)return'';return`<optgroup label="${esc(T(label))}">${items.join('')}</optgroup>`};
- const gi=[...G.filter(g=>g.type!=='habit').map(g=>o(g.id,g.title)),...G.filter(g=>g.type==='habit').map(g=>o(g.id,'↻ '+g.title))];
+ const gi=[...G.filter(g=>g.type!=='habit').map(g=>o(g.id,g.title)),...G.filter(g=>g.type==='habit'&&g.id===c).map(g=>o(g.id,'↻ '+g.title))];
  const ti=TS.map(t=>o('task:'+t.id,fmt(effTime(t))+' · '+T(t.name)));
  const ai=Object.entries(AREAS).map(([k,[n]])=>o('area:'+k,T(n)));
  known=G.some(g=>g.id===c)||TS.some(t=>'task:'+t.id===c)||String(c).startsWith('area:');
@@ -5982,7 +5983,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=209;
+const APP_VERSION=211;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
