@@ -1,7 +1,7 @@
 {
- "v": 208,
- "note": "Khatma: start from a specific page or ayah. The sun on the prayer curve glows again.",
- "note_ar": "الختمة: تبدأ من صفحة أو آية معيّنة. والشمس على منحنى الصلوات رجعت تنوّر.",
+ "v": 209,
+ "note": "On the computer, prayer sound says «System: your computer's notification sound» instead of «Phone».",
+ "note_ar": "على الكمبيوتر، صوت الصلاة بقى «الجهاز: صوت إشعار الكمبيوتر» بدل «الموبايل».",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
