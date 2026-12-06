@@ -1,7 +1,7 @@
 {
- "v": 243,
- "note": "When you scroll down a long page, a small ↑ button appears to jump back to the top.",
- "note_ar": "لما تنزل في صفحة طويلة، بيظهر زرار ↑ صغير يطلعك لفوق على طول.",
+ "v": 244,
+ "note": "The big + button shows on every page (not only Today), and the progress bars in Faith are clearly visible in every theme.",
+ "note_ar": "زرار + الكبير بقى ظاهر في كل الصفحات (مش الرئيسية بس)، وشرايط التقدّم في الإيمانيات بقت باينة في كل الثيمات.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
