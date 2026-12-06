@@ -1,7 +1,7 @@
 {
- "v": 232,
- "note": "One «Update» button in Settings checks everything (the app, the phone version and the Windows app) and installs what you need. On the computer, Windows updates install from inside the app.",
- "note_ar": "زرار «تحديث» واحد في الإعدادات بيفحص كل حاجة (التطبيق ونسخة الموبايل وتطبيق الويندوز) ويثبّت اللي محتاجه. وعلى الكمبيوتر تحديثات الويندوز بتتثبّت من جوه التطبيق.",
+ "v": 233,
+ "note": "Arabic text in the English app (and English in the Arabic app) now reads in its own direction: journal, tasks, goals and notes.",
+ "note_ar": "الكلام العربي في التطبيق الإنجليزي (والإنجليزي في التطبيق العربي) بقى بيتقري في اتجاهه الصح: اليوميات والمهام والأهداف والملاحظات.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
