@@ -73,3 +73,4 @@ Please open an issue first for big changes.
 Yawmi's own code is under the [MIT License](LICENSE).
 
 Third-party parts keep their own licenses: qrcode-generator (MIT), jsQR (Apache-2.0), the Scheherazade New font (SIL Open Font License, see `licenses/`). The Quran text comes from the King Fahd Complex Hafs edition via [fawazahmed0/quran-api](https://github.com/fawazahmed0/quran-api); check those sources for their terms.
+- Mushaf quarter (rubʿ) boundaries from [quran-meta](https://github.com/quran-center/quran-meta) (MIT)
