@@ -1669,7 +1669,7 @@ body.tday .dv-st{margin-top:4px}body.tday .dv-st span:first-child{display:none}
 @keyframes dvPop{0%{transform:scale(.55);border-radius:50%}60%{transform:scale(1.18)}100%{transform:none;border-radius:8px}}
 .dv-s:active{transform:scale(.98)}.dv-s{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 /* v204 simple menus */.mn-grp{border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:6px}.mn-grp .pk-o.mn{margin:0!important;border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;min-height:58px;padding:8px 14px!important}.mn-grp .pk-o.mn:first-child{border-top:0!important}.mn-grp .pk-o.mn.on{background:var(--s2)!important}.mn-grp .pk-o.mn .rd{border:0!important;background:none!important;box-shadow:none!important;width:auto!important;height:auto!important;color:var(--a1)}.mn-grp .pk-o.mn:not(.on) .rd{display:none}.mn-grp .mn-i{width:36px!important;height:36px!important;border-radius:11px!important}
-/* v203 calm */.aurora{display:none!important}.dvh-bell.soon::after,.dv-nd.cur::after{display:none!important}.dvh-aw i.sun{box-shadow:none!important}.dvh-arc .now.sun{filter:none!important}.dv-t.ok .dv-dot svg{animation:none!important}.dv-t .dv-dot .ck{z-index:1}.dv-dot .ck svg,.dv-nd .ck svg{position:static!important;width:18px!important;height:18px!important;animation:none!important;transform:none!important}
+/* v203 calm */.aurora{display:none!important}.dvh-bell.soon::after,.dv-nd.cur::after{display:none!important}.dv-t.ok .dv-dot svg{animation:none!important}.dv-t .dv-dot .ck{z-index:1}.dv-dot .ck svg,.dv-nd .ck svg{position:static!important;width:18px!important;height:18px!important;animation:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.dvh-bell.soon::after,.dv-nd.cur::after,.dv-cb.pop,.dv-t.ok .dv-dot svg{animation:none}}
 /* ===== v188 app-wide feel (M3 Expressive): FAB menu, nav bounce, loaders ===== */
 #micFab{transition:border-radius .45s cubic-bezier(.34,1.56,.64,1),transform .35s,opacity .25s;background:var(--grad);box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
@@ -5982,7 +5982,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=207;
+const APP_VERSION=208;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
