@@ -1,11 +1,11 @@
 {
- "v": 231,
- "note": "On the computer, new Windows versions install from inside the app with one button.",
- "note_ar": "على الكمبيوتر، نسخ الويندوز الجديدة بتتثبّت من جوه التطبيق بزرار واحد.",
+ "v": 232,
+ "note": "One «Update» button in Settings checks everything (the app, the phone version and the Windows app) and installs what you need. On the computer, Windows updates install from inside the app.",
+ "note_ar": "زرار «تحديث» واحد في الإعدادات بيفحص كل حاجة (التطبيق ونسخة الموبايل وتطبيق الويندوز) ويثبّت اللي محتاجه. وعلى الكمبيوتر تحديثات الويندوز بتتثبّت من جوه التطبيق.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
- "desk": 5,
- "desk_note": "No more empty File, Edit, View, Window, Help bar when you press Alt.",
- "desk_note_ar": "شريط File و Edit و View و Window و Help الفاضي مبقاش بيظهر لما تدوس Alt."
+ "desk": 6,
+ "desk_note": "Updates now install from inside the app: tap «Update now» and Yawmi updates itself and reopens. The empty menu bar on Alt is gone too.",
+ "desk_note_ar": "التحديثات بقت بتتثبّت من جوه التطبيق: دوس «حدّث دلوقتي» ويومي يحدّث نفسه ويفتح تاني. والشريط الفاضي اللي بيظهر بـ Alt اتشال كمان."
 }

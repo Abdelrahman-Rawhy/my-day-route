@@ -6052,7 +6052,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=231;
+const APP_VERSION=232;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6127,12 +6127,14 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 // ===== one button for every update: the app part and the phone version =====
 async function updAllLabel(){const t=document.getElementById('updAllTxt');if(!t)return;const ar=S.lang==='ar',inf=await apkInfo();
- const nm=inf&&inf.name?'\u2066'+String(inf.name)+'\u2069':'';t.textContent=(ar?'إصدار '+arNum(APP_VERSION):'Version '+APP_VERSION)+(nm?(ar?' — موبايل ':' — phone ')+nm:'')}
+ const nm=inf&&inf.name?'\u2066'+String(inf.name)+'\u2069':'';const dv=IS_DESK&&window.yawmiDesk.version?'\u2066'+window.yawmiDesk.version+'\u2069':'';t.textContent=(ar?'إصدار '+arNum(APP_VERSION):'Version '+APP_VERSION)+(nm?(ar?' — موبايل ':' — phone ')+nm:'')+(dv?(ar?' — ويندوز ':' — Windows ')+dv:'')+(ar?'. زرار واحد بيفحص كل حاجة ويحدّث اللي محتاجه.':'. One button checks everything and installs what you need.')}
 function setAutoUpd(on){S.autoUpd=!!on;save();if(APKU&&APKU.setAuto)APKU.setAuto({on:!!on}).catch(()=>{});updAllLabel();toast(on?L('التحديث التلقائي اشتغل','Automatic updates on'):L('التحديث التلقائي اتقفل','Automatic updates off'),'rocket')}
 async function updateAll(){const b=document.getElementById('updAllBtn'),ar=S.lang==='ar';const set=(h,dis)=>{if(b){b.innerHTML=h;b.disabled=!!dis}};set(ic('rotate',16)+L('بنفحص…','Checking…'),1);
  try{const j=await (await updFetch('version.json')).json();
   // 1) phone version first (it already contains the newest app part)
   if(IS_NATIVE&&j.apk){const inf=await apkInfo();if(!inf||+inf.code<j.apk){set(L('نسخة جديدة','New version'));showApk(j,inf);setTimeout(()=>apkGo(),300);return}}
+  // 1b) Windows app (the shell): install it from inside the app
+  if(IS_DESK&&j.desk){const have=+String(window.yawmiDesk.version||'0.0.0').split('.')[2]||0;if(j.desk>have){set(ic('rotate',16)+L('بنحدّث الويندوز…','Updating Windows app…'),1);deskSelfUpd();return}}
   // 2) app part
   if(j.v>APP_VERSION){if(!IS_APP){set(L('تحديث','Update'));toast(ar?'أعد تحميل الصفحة لتحصل على الإصدار '+arNum(j.v):'Reload the page to get version '+j.v,'rocket');return}
    set(ic('rotate',16)+L('بننزّل…','Downloading…'),1);if((+localStorage.getItem('appV')||0)<j.v){const h=await (await updFetch('app.html')).text();if(!h.includes('APP_VERSION='+j.v+';'))throw 0;localStorage.setItem('appHtml',h);localStorage.setItem('appV',String(j.v))}
