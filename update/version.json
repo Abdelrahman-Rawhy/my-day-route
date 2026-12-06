@@ -1,7 +1,7 @@
 {
- "v": 245,
- "note": "Phone updates download in the background like the Play Store: tap «Later» and keep using the app. A small pill at the top shows the progress, and the installer opens when it's done.",
- "note_ar": "تحديثات الموبايل بتتنزّل في الخلفية زي متجر جوجل: دوس «لاحقاً» وكمّل استخدام التطبيق. شريط صغير فوق بيبيّن التقدّم، والتثبيت بيفتح لما يخلص.",
+ "v": 246,
+ "note": "Phone updates download in the background: once the download starts, the button says «Hide», so you can keep using the app while a small pill at the top shows the progress. «Later» before downloading still means not now.",
+ "note_ar": "تحديثات الموبايل بتتنزّل في الخلفية: أول ما التنزيل يبدأ الزرار بيبقى «إخفاء»، فتكمّل استخدام التطبيق وشريط صغير فوق بيبيّن التقدّم. و«لاحقاً» قبل التنزيل معناها مش دلوقتي.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

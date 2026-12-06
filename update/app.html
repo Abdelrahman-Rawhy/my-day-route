@@ -6081,7 +6081,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=245;
+const APP_VERSION=246;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6120,8 +6120,8 @@ function showApk(j,inf){if(document.getElementById('apkBox'))return;const ar=S.l
  const pts=String(note).split(/(?<=[.!؟])\s+/).map(x=>x.trim()).filter(Boolean),b=document.createElement('div');b.id='apkBox';b.className='upd';b.dataset.apk=String(+j.apk||0);apkWant=+j.apk||0;
  b.innerHTML=`<div class="upd-h"><span class="upd-ic">${ic('rocket',22,'draw')}</span><div><b>${L('نسخة جديدة من التطبيق','New app version')}</b><small>${L('محتاجة تثبيت مرة واحدة','Needs one install')}</small></div></div>${pts.length?`<ul class="upd-l">${pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
  <div class="apk-p" id="apkProg" hidden><div class="apk-bar"><i id="apkBarI"></i></div><small id="apkPct"></small></div>
- <div class="upd-b"><button class="btn ghost" onclick="apkLater(${+j.apk})">${L('لاحقًا','Later')}</button><button class="btn" id="apkGo" onclick="apkGo()">${ic('rocket',16)}${L('نزّل التحديث','Download update')}</button></div>
- <p class="apk-h">${inf?L('تقدر تدوس «لاحقاً» وتكمّل استخدام التطبيق، التنزيل هيكمّل في الخلفية. بياناتك كلها هتفضل زي ما هي.','You can tap «Later» and keep using the app; it keeps downloading in the background. All your data stays.'):L('هيفتح رابط التنزيل. افتح الملف واضغط «تحديث». بياناتك هتفضل زي ما هي.','This opens the download link. Open the file and tap «Update». Your data stays.')}</p>`;
+ <div class="upd-b"><button class="btn ghost" id="apkLaterB" onclick="apkLater(${+j.apk})">${apkBusy?L('إخفاء','Hide'):L('لاحقًا','Later')}</button><button class="btn" id="apkGo" onclick="apkGo()">${ic('rocket',16)}${L('نزّل التحديث','Download update')}</button></div>
+ <p class="apk-h">${inf?L('وقت التنزيل تقدر تدوس «إخفاء» وتكمّل استخدام التطبيق، والتنزيل هيكمّل في الخلفية. بياناتك كلها هتفضل زي ما هي.','While it downloads, tap «Hide» and keep using the app; it keeps downloading in the background. All your data stays.'):L('هيفتح رابط التنزيل. افتح الملف واضغط «تحديث». بياناتك هتفضل زي ما هي.','This opens the download link. Open the file and tap «Update». Your data stays.')}</p>`;
  document.body.appendChild(b)}
 function apkPill(p){let e=document.getElementById('apkPill');if(p<0){if(e)e.remove();return}if(!e){e=document.createElement('button');e.id='apkPill';e.className='apk-pill';e.onclick=()=>{try{showApk({apk:apkWant,apk_note:'',apk_note_ar:''},{});setTimeout(()=>{const b=document.getElementById('apkGo'),pr=document.getElementById('apkProg');if(b){b.disabled=true;b.innerHTML=L('بننزّل…','Downloading…')}if(pr)pr.hidden=false;const i=document.getElementById('apkBarI');if(i)i.style.width=(window._apkP||0)+'%'},50)}catch(x){}};document.body.appendChild(e)}e.innerHTML=ic('rocket',14)+'<span>'+L('تحديث ','Update ')+(S.lang==='ar'?arNum(p):p)+'%</span><i style="width:'+p+'%"></i>'}
 function apkLater(v){if(apkBusy){const u=document.getElementById('apkBox');if(u){u.classList.add('bye');setTimeout(()=>u.remove(),220)}apkPill(window._apkP||0);toast(L('بيكمّل تنزيل في الخلفية، وهيفتح التثبيت لما يخلص','Downloading in the background; it will open the installer when done'),'rocket');return}localStorage.setItem('apkLater',v+':'+today());const u=document.getElementById('apkBox');if(u){u.classList.add('bye');setTimeout(()=>u.remove(),220)}}
@@ -6130,7 +6130,7 @@ let apkBusy=false,apkWaitPerm=false,apkWant=0;
 async function apkGo(){if(apkBusy)return;const go=document.getElementById('apkGo'),pr=document.getElementById('apkProg');apkWant=+(document.getElementById('apkBox')||{}).dataset?.apk||apkWant;
  if(!APKU||!APKU.download){openExt(APK_URL);return}// older app: no built-in updater yet
  if(apkWant&&localStorage.getItem('apkFile')===String(apkWant)){if(go){go.onclick=apkInstall;go.innerHTML=ic('check',16)+L('ثبّت','Install')}return apkInstall()}
- apkBusy=true;if(go){go.disabled=true;go.innerHTML=L('بننزّل…','Downloading…')}if(pr)pr.hidden=false;
+ apkBusy=true;{const lb=document.getElementById('apkLaterB');if(lb)lb.textContent=L('إخفاء','Hide')}if(go){go.disabled=true;go.innerHTML=L('بننزّل…','Downloading…')}if(pr)pr.hidden=false;
  let h=null;try{h=await APKU.addListener('progress',e=>{const p=e&&e.pct>=0?e.pct:null;if(p!=null){window._apkP=p;if(!document.getElementById('apkBox'))apkPill(p)}const q=p,i=document.getElementById('apkBarI'),t=document.getElementById('apkPct');if(i&&p!=null)i.style.width=p+'%';if(t)t.textContent=p!=null?(S.lang==='ar'?arNum(p):p)+'%':((e.got/1048576).toFixed(1)+' MB')})}catch(e){}
  let ok=false;try{await APKU.download({url:APK_URL});ok=true}catch(e){}
  try{if(h&&h.remove)h.remove()}catch(e){}apkBusy=false;apkPill(-1);
