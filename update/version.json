@@ -1,7 +1,7 @@
 {
- "v": 192,
- "note": "Small fix: the icon in «Today's plan» is a soft rounded chip now, not a tight square.",
- "note_ar": "إصلاح صغير: أيقونة «خطة النهارده» بقت في دايرة ناعمة مدوّرة بدل المربع الضيق.",
+ "v": 193,
+ "note": "Prayer arc redone: each dot sits right above its prayer, the curve is smooth, and missed prayers show a clear orange dot. Date boxes are shorter («Mon, Nov 23») with a calendar icon, and in English times show AM/PM instead of «م».",
+ "note_ar": "خط الصلوات اتظبط: كل نقطة فوق صلاتها بالظبط، والخط ناعم، والصلاة اللي فاتت نقطتها برتقاني واضح. وخانات التاريخ بقت أقصر («الإثنين، 23 نوفمبر») بأيقونة نتيجة، وفي الإنجليزي الوقت AM/PM بدل «م».",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
