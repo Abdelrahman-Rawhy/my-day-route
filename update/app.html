@@ -1690,6 +1690,8 @@ body.fabm .fabm-l button:nth-last-child(1){transition-delay:0s}body.fabm .fabm-l
 @media (prefers-reduced-motion:reduce){.nav button.on,.ld-s svg,.skel{animation:none}.fabm-l button{transition:none}}
 /* v191: hide scroll bars everywhere (scrolling still works) */
 html,body,*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{width:0!important;height:0!important;display:none}
+/* v192: rounded icon chip in Today's plan (was a tight square) */
+.dz-plan .ico{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center}.dz-plan .dz-ph .ico{width:34px;height:34px;border-radius:12px}
 html.black .celebrate{background:rgba(0,0,0,.85)}
 html.black .qreader.qdark{background:#000!important}
 </style>
@@ -5926,7 +5928,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=191;
+const APP_VERSION=192;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

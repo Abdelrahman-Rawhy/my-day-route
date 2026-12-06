@@ -1,7 +1,7 @@
 {
- "v": 191,
- "note": "Cleaner look: scroll bars are hidden everywhere (scrolling still works with your finger, mouse wheel or touchpad).",
- "note_ar": "شكل أنضف: شريط التمرير اتخبّى في كل مكان (والتمرير لسه شغّال بصباعك أو بعجلة الماوس أو التاتش باد).",
+ "v": 192,
+ "note": "Small fix: the icon in «Today's plan» is a soft rounded chip now, not a tight square.",
+ "note_ar": "إصلاح صغير: أيقونة «خطة النهارده» بقت في دايرة ناعمة مدوّرة بدل المربع الضيق.",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
