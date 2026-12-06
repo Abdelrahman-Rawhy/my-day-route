@@ -2278,7 +2278,7 @@ function dzL(a,e){return deskify(S.lang==='ar'?a:e)}
 const BIDI_AR=/[؀-ۿݐ-ݿ]/,BIDI_FS=/[A-Za-z؀-ۿݐ-ݿ]/;
 function bidiFix(){const rtl=document.documentElement.dir==='rtl';document.querySelectorAll('input:not([dir]):not([type=number]):not([type=url]):not([type=email]):not([type=tel]),textarea:not([dir])').forEach(e=>e.setAttribute('dir','auto'));
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const v=n.nodeValue;if(!v||v.length<2)continue;const m=v.match(BIDI_FS);if(!m)continue;const isAr=BIDI_AR.test(m[0]);if(isAr===rtl)continue;
-  const p=n.parentElement;if(!p||p.hasAttribute('dir')||p.closest('svg,script,style,[contenteditable],.va-tx,.qa,.ayah,#qReader'))continue;const d=getComputedStyle(p).display;if(d==='flex'||d==='grid'||d==='inline-flex'||d==='inline-grid')continue;p.setAttribute('dir','auto')}}
+  const p=n.parentElement;if(!p||p.hasAttribute('dir')||p.closest('svg,script,style,[contenteditable],.va-tx,.qa,.ayah,#qReader'))continue;if(!(v.length>=45||v.includes('\n')||p.closest('#jViewBody,#v-journal')))continue;const d=getComputedStyle(p).display;if(d==='flex'||d==='grid'||d==='inline-flex'||d==='inline-grid')continue;p.setAttribute('dir','auto')}}
 {let _bf;new MutationObserver(()=>{clearTimeout(_bf);_bf=setTimeout(bidiFix,150)}).observe(document.documentElement,{childList:true,subtree:true});setTimeout(bidiFix,900)}
 function dzK(off){const d=new Date();d.setDate(d.getDate()+(off||0));return keyOf(d)}
 function dzPlan(k){S.plan=S.plan||{};return S.plan[k||today()]||null}
@@ -6075,7 +6075,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=237;
+const APP_VERSION=238;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

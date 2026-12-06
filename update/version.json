@@ -1,7 +1,7 @@
 {
- "v": 237,
- "note": "Worship reminders, App features and Today cards: tap to turn each one on or off right in the list. A check means on; off items look faded, no On/Off words. The «Did you pray?» notification is in short lines.",
- "note_ar": "تذكيرات العبادة وميزات التطبيق وكروت الرئيسية: دوس تشغّل أو تقفل جوه القايمة على طول. علامة الصح يعني شغّال، والمقفول باهت، من غير كلمة شغّال/مقفول. وإشعار «صلّيت؟» بقى سطور قصيرة.",
+ "v": 238,
+ "note": "Fix: short Arabic task names in the English app stay in the normal row layout; only journal entries and long notes switch direction.",
+ "note_ar": "إصلاح: أسماء المهام العربي القصيرة في التطبيق الإنجليزي رجعت لشكلها العادي، والاتجاه بيتغيّر بس في اليوميات والملاحظات الطويلة.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
