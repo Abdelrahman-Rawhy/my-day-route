@@ -1,7 +1,7 @@
 {
- "v": 225,
- "note": "The bell on the prayer card opens your prayer reminders and sounds.",
- "note_ar": "الجرس اللي في كارت الصلاة بيفتح تنبيهات وأصوات الصلاة.",
+ "v": 227,
+ "note": "Focus timer: pick a preset, focus minutes, break minutes and rounds (shown as rings under the timer); the next round starts by itself after the break. Number boxes have no + and −, just type. Lists have more space between rows.",
+ "note_ar": "مؤقت التركيز: اختار نوع جاهز، ودقايق التركيز والراحة وعدد الجولات (بتظهر دواير تحت المؤقت)، والجولة الجاية بتبدأ لوحدها بعد الراحة. خانات الأرقام من غير + و −، اكتب على طول. والقوايم فيها مسافات أكتر بين السطور.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
