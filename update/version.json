@@ -1,7 +1,7 @@
 {
- "v": 241,
- "note": "Clearer countdown at night: «Isha time ends in…» instead of «Time left». The sunrise and sunset labels sit beside the line.",
- "note_ar": "العدّاد بالليل بقى أوضح: «باقي على آخر وقت العشاء» بدل «باقي على آخر الوقت». وكلمة الشروق والغروب بقت جنب الخط.",
+ "v": 242,
+ "note": "Today's tasks: «Overdue» or the time sits on its own small line under the task name.",
+ "note_ar": "مهام النهارده: «متأخرة» أو الميعاد بقى في سطر صغير لوحده تحت اسم المهمة.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
