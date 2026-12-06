@@ -12,9 +12,9 @@ import org.json.JSONObject;
 /** Big clock: hours over minutes in thin numbers, with the date under them. The system keeps the time live. */
 public class ClockWidget extends AppWidgetProvider {
     private static final RouteWidgetBase.Variant[] VARIANTS = {
-        new RouteWidgetBase.Variant(R.layout.widget_clock, 100f, 100f, 46),
-        new RouteWidgetBase.Variant(R.layout.widget_clock, 140f, 200f, 78),
-        new RouteWidgetBase.Variant(R.layout.widget_clock, 200f, 300f, 118),
+        new RouteWidgetBase.Variant(R.layout.widget_clock, 100f, 100f, 40),
+        new RouteWidgetBase.Variant(R.layout.widget_clock, 140f, 200f, 64),
+        new RouteWidgetBase.Variant(R.layout.widget_clock, 200f, 300f, 100),
     };
 
     static int textColor(JSONObject data) {

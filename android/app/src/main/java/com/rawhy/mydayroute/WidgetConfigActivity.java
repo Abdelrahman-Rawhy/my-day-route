@@ -26,7 +26,7 @@ public class WidgetConfigActivity extends Activity {
     private String kind = "";
     private String style = "glass";
     private int op = 2, rad = 3, pad = 2;
-    private boolean scroll = false;
+    private boolean scroll = true;
     private LinearLayout previewBox;
     private TextView[] styleBtns = new TextView[2], modeBtns = new TextView[2];
     private TextView opVal, radVal, padVal;
@@ -53,7 +53,7 @@ public class WidgetConfigActivity extends Activity {
         op = look.optInt("o", 2);
         rad = look.optInt("r", 3);
         pad = look.optInt("p", 2);
-        scroll = look.optBoolean("scroll", false);
+        scroll = look.optBoolean("scroll", true);
         getWindow().setStatusBarColor(Color.BLACK);
         getWindow().setNavigationBarColor(Color.BLACK);
         setContentView(build());

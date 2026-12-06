@@ -53,7 +53,7 @@ public final class WidgetKit {
             out.put("o", c != null && c.has("o") ? c.optInt("o") : w == null ? 2 : w.optInt("o", 2));
             out.put("r", c != null && c.has("r") ? c.optInt("r") : w == null ? 3 : w.optInt("r", 3));
             out.put("p", c != null && c.has("p") ? c.optInt("p") : w == null ? 2 : w.optInt("p", 2));
-            out.put("scroll", c != null && c.optBoolean("scroll", false));
+            out.put("scroll", c == null || c.optBoolean("scroll", true));
         } catch (Exception ignored) {
         }
         return out;
@@ -61,7 +61,7 @@ public final class WidgetKit {
 
     static boolean scrollable(Context ctx, int widgetId) {
         JSONObject c = cfg(ctx, widgetId);
-        return c != null && c.optBoolean("scroll", false) && android.os.Build.VERSION.SDK_INT >= 31;
+        return (c == null || c.optBoolean("scroll", true)) && android.os.Build.VERSION.SDK_INT >= 31;
     }
 
     static int bgRes(Context ctx, String s, int r, int o) {

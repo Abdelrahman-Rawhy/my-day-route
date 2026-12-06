@@ -101,6 +101,7 @@ public abstract class RouteWidgetBase extends AppWidgetProvider {
         RTL.put(R.layout.widget_route_s, R.layout.widget_route_s_rtl);
         RTL.put(R.layout.widget_route_w, R.layout.widget_route_w_rtl);
         RTL.put(R.layout.widget_route, R.layout.widget_route_rtl);
+        RTL.put(R.layout.widget_route_m, R.layout.widget_route_m_rtl);
         RTL.put(R.layout.widget_prayer_s, R.layout.widget_prayer_s_rtl);
         RTL.put(R.layout.widget_prayer, R.layout.widget_prayer_rtl);
     }
