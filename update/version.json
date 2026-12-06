@@ -1,7 +1,7 @@
 {
- "v": 234,
- "note": "New prayer reminders in Settings: «Before the adhan» (5 to 30 minutes, to get ready and make wudu) and «Iqama» (auto times like most mosques, or your own).",
- "note_ar": "تنبيهات صلاة جديدة في الإعدادات: «قبل الأذان» (من 5 لـ 30 دقيقة عشان تجهّز وتتوضّى) و«الإقامة» (مواعيد تلقائية زي أغلب المساجد، أو اللي تختاره).",
+ "v": 236,
+ "note": "Worship reminders turn on and off right in the list. The «Did you pray?» notification is split into short lines, easier to read.",
+ "note_ar": "تذكيرات العبادة بتتشغّل وتتقفل جوه القايمة على طول. وإشعار «صلّيت؟» بقى سطور قصيرة أريح للعين.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

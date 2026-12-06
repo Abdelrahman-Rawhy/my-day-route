@@ -2996,12 +2996,13 @@ function wrItems(){const W=WR(),R=((S.qr||{}).rem)||{};return[
  {k:'fri',label:dzL('الجمعة وساعة الإجابة','Friday and the hour of dua'),sub:dzL('سنن الجمعة الصبح، وساعة قبل المغرب','Friday sunnahs in the morning, an hour before Maghrib'),icon:'mosque',c:'green',on:!!W.fri},
  {k:'kahf',label:dzL('سورة الكهف','Surat Al-Kahf'),sub:dzL('الجمعة الساعة 1 الظهر','Friday at 1 PM'),icon:'book',c:'teal',on:!!R.kahf},
  {k:'fast',label:dzL('صيام السنة ورمضان','Sunnah and Ramadan fasts'),sub:dzL('الليلة اللي قبلها 9:30م، ووقت السحور','The night before at 9:30 PM, and at suhoor'),icon:'moon',c:'violet',on:S.fastRem!==false}]}
-function wrMenu(){openMenu(dzL('تذكيرات العبادة','Worship reminders'),wrItems(),k=>{const W=WR();
+function wrMenu(){openMenu(dzL('تذكيرات العبادة','Worship reminders'),wrItems(),wrPick,wrItems)}
+function wrPick(k){const W=WR();
  if(k==='thj'){openMenu(dzL('قيام الليل','Night prayer'),[{k:'third',label:dzL('أول الثلث الأخير','Start of the last third'),sub:dzL('الأفضل، بيتحسب من المغرب للفجر','Best; worked out from Maghrib to Fajr'),icon:'moon',c:'indigo',on:W.thj==='third'||W.thj===true},{k:'pre',label:dzL('قبل الفجر بساعة','1 hour before Fajr'),icon:'clock',c:'violet',on:W.thj==='pre'},{k:'off',label:dzL('مقفول','Off'),icon:'x',c:'red',on:!W.thj}],v=>{W.thj=v==='off'?false:v;wrDone()});return}
- if(k==='kahf'){S.qr=S.qr||{};S.qr.rem=S.qr.rem||{};S.qr.rem.kahf=!S.qr.rem.kahf;wrDone();return}
- if(k==='fast'){S.fastRem=S.fastRem===false;try{fastRemPaint()}catch(e){}wrDone();return}
- W[k]=!W[k];wrDone()})}
-function wrDone(){save();try{scheduleNative()}catch(e){}try{wrPaint()}catch(e){}toast(dzL('اتحفظ','Saved'),'bell');setTimeout(wrMenu,250)}
+ if(k==='kahf'){S.qr=S.qr||{};S.qr.rem=S.qr.rem||{};S.qr.rem.kahf=!S.qr.rem.kahf;wrDone(1);return}
+ if(k==='fast'){S.fastRem=S.fastRem===false;try{fastRemPaint()}catch(e){}wrDone(1);return}
+ W[k]=!W[k];wrDone(1)}
+function wrDone(stay){save();try{scheduleNative()}catch(e){}try{wrPaint()}catch(e){}buzz();if(!stay){toast(dzL('اتحفظ','Saved'),'bell');setTimeout(wrMenu,250)}}
 function wrPaint(){const el=document.getElementById('wrSub');if(el){const n=wrItems().filter(x=>x.on).length;el.textContent=dzL('التهجد، الضحى، الأذكار، الجمعة، الصيام. شغّال '+n+' من 7','Tahajjud, Duha, adhkar, Friday, fasting. On: '+n+' of 7')}}
 function toggleFastRem(){S.fastRem=S.fastRem===false;save();fastRemPaint();doSchedule&&doSchedule();toast(S.fastRem?dzL('تذكير الصيام اشتغل','Fasting reminders on'):dzL('تذكير الصيام اتقفل','Fasting reminders off'),'moon')}
 function fastRemPaint(){try{wrPaint()}catch(e){}const b=document.getElementById('fastBtn');if(b){b.classList.toggle('on',S.fastRem!==false);b.classList.add('swb')}}
@@ -4436,10 +4437,10 @@ async function qsImage(){const Q=window._qs,c=QD.c[Q.s-1],face=qvFont();qFonts()
 function qSave(n,a){const P=qPos();P.s=n;P.a=a;P.saved=1;const pg=QD.c[n-1][3][a-1],K=kh();qBmAdd(n,a,pg);if(pg>K.page)khAdd(pg-K.page);save();closeAsk();document.querySelectorAll('.ayah.qmark').forEach(x=>x.classList.remove('qmark'));const e=document.getElementById('ay'+a);if(e)e.classList.add('qmark');document.querySelectorAll('.qa.qmark').forEach(x=>x.classList.remove('qmark'));const e2=document.querySelector(`.qa[data-s="${n}"][data-a="${a}"]`);if(e2)e2.classList.add('qmark');toast(T('Place saved')+' – '+T('Page')+' '+arNum(pg),'book')}
 function qCopy(n,a){const t=QD.c[n-1][2][a-1]+' ﴿'+arNum(a)+'﴾ ['+SURAH_AR[n-1]+']';closeAsk();try{navigator.clipboard.writeText(t).then(()=>toast(T('Copied'),'check'))}catch(e){toast(T('Copied'),'check')}}
 const FTABS=[['home','Faith home','grid','amber'],['adhkar','Adhkar','sunrise','blue'],['mushaf','Mushaf','book','green'],['quran','Khatma','target','amber'],['tasbih','Tasbih','beads','violet'],['prayers','Prayers','mosque','teal'],['qibla','Qibla','pin','orange']];
-function openMenu(title,items,cb){window._mItems=items;window._mCb=cb;const P=document.getElementById('pickPanel');
+function openMenu(title,items,cb,stay){window._mItems=items;window._mCb=cb;window._mStay=stay||null;window._mTitle=title;const P=document.getElementById('pickPanel');
  P.innerHTML=`<h3>${esc(title)}</h3><div class="mn-grp">`+items.map((it,i)=>`<button class="pk-o mn ${it.on?'on':''}" onclick="menuPick(${i})">${it.icon?`<span class="ico c-${it.c||'violet'} mn-i">${ic(it.icon,18)}</span>`:''}<span class="tx">${esc(it.label)}${it.sub?`<small>${esc(it.sub)}</small>`:''}</span><span class="rd">${it.on?ic('check',18,'',3):''}</span></button>`).join('')+'</div>';
  P.classList.toggle('nosel',!items.some(x=>x.on));document.getElementById('pickSheet').classList.add('on');buzz()}
-function menuPick(i){const it=(window._mItems||[])[i],cb=window._mCb;closePick();if(it&&cb)setTimeout(()=>cb(it.k),120)}
+function menuPick(i){const it=(window._mItems||[])[i],cb=window._mCb,st=window._mStay;if(st&&it&&it.k!=='thj'){if(Date.now()-(window._mpT||0)<350)return;window._mpT=Date.now();cb(it.k);const P=document.getElementById('pickPanel'),y=P.scrollTop;openMenu(window._mTitle,st(),cb,st);P.scrollTop=y;return}closePick();if(it&&cb)setTimeout(()=>cb(it.k),120)}
 function adkMenu(){const st=adkState();openMenu(S.lang==='ar'?'اختر الأذكار':'Choose adhkar',ADK_CATS.map(([k,n,i])=>{const cc=st[k]||{},l=adhkarList(k),dn=l.filter((x,j)=>(cc[j]||0)>=x.n).length;return{k,label:n,sub:'\u2066'+dn+' / '+l.length+'\u2069'+(dn===l.length?' ✓':''),icon:i,c:COLOR[i]||'violet',on:k===adkCat}}),k=>{adkCat=k;renderFaith()})}
 
 // ===== Tasks (TickTick-style): inbox, lists, tags, priority, due/reminder/repeat, smart views, list/kanban/calendar =====
@@ -5541,7 +5542,7 @@ async function doSchedule(){
   if(S.pcheck!==false){const mins=S.pcheckMin||60;
    for(let d=0;d<14;d++){const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()+d);const pt=prayerTimes(day,c[1],c[2]);
     S.tasks.filter(t=>t.prayer&&PN_AR[t.prayer]).forEach((t,j)=>{if(!onDay(t,day))return;if(d===0&&rec.done.includes(t.id))return;const w=pcWin(pt,t.prayer);if(!w)return;const at=new Date(day);at.setHours(0,w[0],0,0);if(at.getTime()<=now+20000)return;
-     out.push({id:50000+d*10+j,channelId:'route',actionTypeId:'pcheck',extra:{pc:t.prayer,tid:t.id,day:keyOf(day)},title:pcTitle(t.prayer,day),body:pcBody(t.prayer,pt,w,day),schedule:{at,allowWhileIdle:true}})})}}
+     out.push({id:50000+d*10+j,channelId:'route',actionTypeId:'pcheck',extra:{pc:t.prayer,tid:t.id,day:keyOf(day)},title:pcTitle(t.prayer,day),body:pcBody(t.prayer,pt,w,day),largeBody:pcBody(t.prayer,pt,w,day),schedule:{at,allowWhileIdle:true}})})}}
   (((S.todo||{}).items)||[]).filter(x=>x.status!=='done'&&x.due&&x.time&&x.rem!=null).slice(0,900).forEach((x,i)=>{const [h,m]=x.time.split(':').map(Number),at=new Date(x.due+'T00:00');at.setHours(h,m-(x.rem||0),0,0);if(at.getTime()<=now+20000||at.getTime()>now+14*864e5)return;out.push({id:60000+i,channelId:'route',...(x.ph?{actionTypeId:'call',extra:{ph:x.ph,tdid:x.id}}:{extra:{tdid:x.id}}),title:(x.ph?'📞 ':'')+(x.pri>=3?'❗ ':'')+x.t,body:S.lang==='ar'?('مهمة · '+fmt(x.time)+(x.rem?' · بعد '+(x.rem>=1440?'يوم':x.rem>=60?'ساعة':x.rem+' دقيقة'):'')):('Task · '+fmt(x.time)),schedule:{at,allowWhileIdle:true}})});
   ((S.cal&&S.cal.ev)||[]).forEach((e,i)=>{if(e.allDay)return;const at=new Date(e.at-10*6e4);if(at.getTime()<=now+20000||at.getTime()>now+14*864e5)return;out.push({id:80000+i,channelId:'route',title:'📅 '+e.t,body:'In 10 minutes · '+clock12(e.at),schedule:{at,allowWhileIdle:true}})});
   {const c=dzCfg();if(c.rem){[['planT',0],['revT',1]].forEach(([key,o])=>{const [h,m]=(c[key]||'').split(':').map(Number);if(isNaN(h))return;for(let d=0;d<14;d++){const at=new Date();at.setHours(0,0,0,0);at.setDate(at.getDate()+d);at.setHours(h,m,0,0);if(at.getTime()<=Date.now()+20000)continue;const k=keyOf(at);if(o===0&&(S.plan||{})[k])continue;if(o===1&&d===0&&rec.review)continue;out.push({id:76000+d*2+o,channelId:'route',title:o===0?dzL('🎯 خطة النهارده','🎯 Today’s plan'):dzL('🌙 مراجعة اليوم','🌙 Day review'),body:o===0?dzL('إيه أهم 3 حاجات هتعملها النهارده؟ دقيقة واحدة.','What are your top 3 today? One minute.'):dzL('دقيقة تقفل بيها يومك، وتحدد أهم 3 لبكرة.','One minute to close your day and set tomorrow’s top 3.'),schedule:{at,allowWhileIdle:true}})}})}}
@@ -5564,7 +5565,7 @@ function pcName(k,day){if(k==='dhuhr'&&isFri(day||new Date()))return S.lang==='a
 function pcTitle(k,day){return S.lang==='ar'?'صلّيت '+pcName(k,day)+'؟':'Did you pray '+pcName(k,day)+'?'}
 let _pcReg=false;async function pcRegister(){if(_pcReg||!LN||!LN.registerActionTypes)return;const ar=S.lang==='ar';
  await LN.registerActionTypes({types:[{id:'call',actions:[{id:'call',title:ar?'📞 اتصل':'📞 Call',foreground:true}]},{id:'pcheck',actions:(()=>{const A=[{id:'masjid',title:ar?'في المسجد':'Mosque'},{id:'jamaah',title:ar?'جماعة':"Jama'ah"},{id:'ontime',title:ar?'في وقتها':'On time'}];return ar?A.reverse():A})()}]});_pcReg=true}
-function pcBody(k,pt,w,day){const ar=S.lang==='ar',nx=w&&w[2],nn=nx==='sunrise'?(ar?'الشروق':'sunrise'):nx?pcName(nx,day):'';const tail=nx&&pt[nx]?(ar?'، والوقت لحد '+nn+' '+fmt(pt[nx]):' · until '+nn+' '+fmt(pt[nx])):(ar?'، والوقت لحد نص الليل':' · until midnight');return (ar?'الأذان كان '+fmt(pt[k]):'Adhan was at '+fmt(pt[k]))+tail+(ar?'. متأخرة أو فاتتك؟ افتح الإشعار.':'. Late or missed? Tap to open.')}
+function pcBody(k,pt,w,day){const ar=S.lang==='ar',nx=w&&w[2],nn=nx==='sunrise'?(ar?'الشروق':'sunrise'):nx?pcName(nx,day):'';const tail=nx&&pt[nx]?(ar?'الوقت لحد '+nn+' '+fmt(pt[nx]):'Time left until '+nn+' '+fmt(pt[nx])):(ar?'الوقت لحد نص الليل':'Time left until midnight');return (ar?'🕌 الأذان كان '+fmt(pt[k]):'🕌 Adhan was at '+fmt(pt[k]))+'\n⏳ '+tail+'\n'+(ar?'متأخرة أو فاتتك؟ افتح الإشعار.':'Late or missed? Tap to open.')}
 function pcLog(tid,q){const t=S.tasks.find(x=>x.id===tid);if(!t)return;const r=dayRec();if(q==='missed'){r.pmiss=r.pmiss||{};r.pmiss[t.prayer]=1;save();pcHide();toast(S.lang==='ar'?'اقضِها الآن، ثم سجّلها «متأخرة»':'Make it up now, then log it as late','rotate');return}
  if(!r.done.includes(tid))toggle(tid);setPQ(t.prayer,q);pcHide();try{LN&&LN.cancel({notifications:[{id:window._pcNid||0}]})}catch(e){}}
 function pcHide(){const el=document.getElementById('pcPill');if(el){el.classList.remove('on');setTimeout(()=>el.remove(),300)}}
@@ -6072,7 +6073,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=234;
+const APP_VERSION=236;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
