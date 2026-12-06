@@ -33,6 +33,19 @@ jobs:
           npm ci
           npx cap sync android
 
+      - name: Signing key from secrets (if set)
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PROPS: ${{ secrets.ANDROID_KEYSTORE_PROPS }}
+        run: |
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | base64 -d > android/app/mydayroute.keystore
+            printf '%s\n' "$KS_PROPS" > android/app/keystore.properties
+            echo "Using the signing key from GitHub secrets"
+          else
+            echo "Secrets not set: using the signing key in the repo"
+          fi
+
       - name: Build signed APK
         run: |
           cd android
