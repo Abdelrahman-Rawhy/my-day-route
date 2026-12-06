@@ -31,8 +31,8 @@ public final class SelfUpdate {
     private SelfUpdate() {}
 
     static final String PREFS = "self_update";
-    static final String APK_URL = "https://github.com/Abdelrahman-Rawhy/my-day-route/releases/latest/download/MyDayRoute.apk";
-    static final String VERSION_URL = "https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/version.json?ref=main";
+    static final String APK_URL = "https://github.com/Abdelrahman-Rawhy/yawmi/releases/latest/download/MyDayRoute.apk";
+    static final String VERSION_URL = "https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/version.json?ref=main";
     static final int JOB_ID = 7301;
     static volatile boolean foreground = false;
 
