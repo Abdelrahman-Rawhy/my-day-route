@@ -1,7 +1,7 @@
 // Yawmi for Windows: a small Electron shell around the same web app the phone runs (www/).
 // The app is served from 127.0.0.1 on a fixed port so its saved data (localStorage / IndexedDB) always has the same origin.
 // The web layer updates itself from GitHub like on the phone; this shell only changes when desktop/ changes.
-const {app,BrowserWindow,Tray,Menu,Notification,ipcMain,nativeImage,shell,dialog,session}=require('electron');
+const {app,BrowserWindow,Tray,Menu,Notification,ipcMain,nativeImage,shell,dialog,session,net}=require('electron');
 const http=require('http'),path=require('path'),fs=require('fs');
 
 const PORT=47219,HOST='127.0.0.1',ORIGIN=`http://${HOST}:${PORT}`;
@@ -111,6 +111,17 @@ ipcMain.handle('ln',(e,op,arg)=>{
  if(op==='schedule'){(arg||[]).forEach(n=>{if(!n||n.id==null)return;clearOne(n.id);const d=(+n.at||0)-Date.now();
   if(d<-60000)return;if(d>20*864e5)return;timers.set(n.id,{n,h:setTimeout(()=>fire(n),Math.max(0,d))})});return true}
  return null});
+// v1.0.6: update the Windows app from inside the app: download the new installer, run it silently, it reopens Yawmi.
+const UPD_URL='https://github.com/Abdelrahman-Rawhy/yawmi/releases/download/desktop-latest/Yawmi-Setup.exe';
+ipcMain.handle('self-update',e=>new Promise((resolve)=>{const os=require('os'),cp=require('child_process'),f=path.join(os.tmpdir(),'Yawmi-Setup-'+Date.now()+'.exe');
+ const send=p=>{try{e.sender.send('upd-prog',p)}catch(x){}};
+ const req=net.request({url:UPD_URL,redirect:'follow'});
+ req.on('response',res=>{if(res.statusCode!==200){resolve({ok:false,err:'http '+res.statusCode});return}
+  const tot=+(res.headers['content-length']||0);let got=0;const out=fs.createWriteStream(f);
+  res.on('data',c=>{got+=c.length;out.write(c);if(tot)send(Math.round(got/tot*100))});
+  res.on('end',()=>{out.end(()=>{send(100);try{cp.spawn(f,['/S','--force-run'],{detached:true,stdio:'ignore'}).unref()}catch(x){resolve({ok:false,err:String(x)});return}resolve({ok:true});setTimeout(()=>{quitting=true;app.quit()},800)})});
+  res.on('error',x=>resolve({ok:false,err:String(x)}))});
+ req.on('error',x=>resolve({ok:false,err:String(x)}));req.end()}));
 ipcMain.handle('login',(e,op,v)=>{if(op==='set')setLogin(v);return loginOn()});
 
 app.whenReady().then(async()=>{if(!gotLock)return;

@@ -17,6 +17,8 @@ contextBridge.exposeInMainWorld('yawmiDesk',{
   addListener:(ev,cb)=>{if(ev==='localNotificationActionPerformed'&&typeof cb==='function')subs.push(cb);return {remove:()=>{}}},
   removeAllListeners:async()=>{subs.length=0}
  },
+ installUpdate:()=>ipcRenderer.invoke('self-update'),
+ onUpdProg:cb=>{if(typeof cb==='function')ipcRenderer.on('upd-prog',(e,p)=>cb(p))},
  version:((process.argv||[]).find(a=>a.startsWith('--yawmi-ver='))||'').slice(12),
  widgetData:d=>{try{ipcRenderer.send('wdata',JSON.parse(JSON.stringify(d)))}catch(e){}},
  addWidget:t=>ipcRenderer.invoke('w-add',t),
