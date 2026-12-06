@@ -1,7 +1,7 @@
 {
- "v": 202,
- "note": "Prayer check notification: shorter buttons (Mosque · Jama'ah · On time) so none get cut off.",
- "note_ar": "إشعار «صليت؟»: أزرار أقصر (في المسجد · جماعة · في وقتها) عشان محدش يتقص.",
+ "v": 203,
+ "note": "Calmer look: done prayers are a simple circle with a check mark (no more star shape), and the glowing background colors and pulsing rings are gone.",
+ "note_ar": "شكل أهدى: الصلاة اللي خلصت بقت دايرة بسيطة جواها علامة صح (بدل شكل النجمة)، والألوان المنورة في الخلفية والدواير اللي بتنبض اتشالت.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

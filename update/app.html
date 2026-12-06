@@ -1668,6 +1668,7 @@ body.tday .dv-st{margin-top:4px}body.tday .dv-st span:first-child{display:none}
 .dv-cb.pop{animation:dvPop .55s cubic-bezier(.34,1.56,.64,1)}
 @keyframes dvPop{0%{transform:scale(.55);border-radius:50%}60%{transform:scale(1.18)}100%{transform:none;border-radius:8px}}
 .dv-s:active{transform:scale(.98)}.dv-s{transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+/* v203 calm */.aurora{display:none!important}.dvh-bell.soon::after,.dv-nd.cur::after{display:none!important}.dvh-aw i.sun{box-shadow:none!important}.dvh-arc .now.sun{filter:none!important}.dv-t.ok .dv-dot svg{animation:none!important}.dv-t .dv-dot .ck{z-index:1}.dv-dot .ck svg,.dv-nd .ck svg{position:static!important;width:18px!important;height:18px!important;animation:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.dvh-bell.soon::after,.dv-nd.cur::after,.dv-cb.pop,.dv-t.ok .dv-dot svg{animation:none}}
 /* ===== v188 app-wide feel (M3 Expressive): FAB menu, nav bounce, loaders ===== */
 #micFab{transition:border-radius .45s cubic-bezier(.34,1.56,.64,1),transform .35s,opacity .25s;background:var(--grad);box-shadow:0 12px 30px -8px rgba(0,0,0,.5)}
@@ -4594,7 +4595,7 @@ function dvSegName(k,cur){const ar=S.lang==='ar';if(k==='pre')return dzL('قبل
 function dvLeft(min){const h=Math.floor(min/60),m=min%60;return h+':'+String(m).padStart(2,'0')}
 // v187 Today v2: next-prayer hero with the sun's arc + prayer badges, bento stats (M3 Expressive)
 const DVH_COOKIE='M100 50L99 54L96 58L93 62L91 65L91 69L91 74L90 78L88 82L85 85L80 86L76 87L72 88L69 91L66 94L63 97L59 99L54 99L50 97L46 95L42 93L38 93L34 94L29 95L25 93L22 90L20 86L18 82L16 78L13 76L9 74L5 71L3 67L3 63L4 58L5 54L6 50L5 46L4 42L3 37L3 33L5 29L9 26L13 24L16 22L18 18L20 14L22 10L25 7L29 5L34 6L38 7L42 7L46 5L50 3L54 1L59 1L63 3L66 6L69 9L72 12L76 13L80 14L85 15L88 18L90 22L91 27L91 31L91 35L93 38L96 42L99 46Z';
-function dvhShape(cls,check){return `<svg viewBox="0 0 100 100" aria-hidden="true">${cls==='ok'?`<path class="sh" d="${DVH_COOKIE}"/>`:`<circle class="sh" cx="50" cy="50" r="${cls==='up'||cls==='miss'?40:44}"/>`}</svg>`+(check?`<span class="ck">${ic('check',15,'',3.4)}</span>`:'')}
+function dvhShape(cls,check){return `<svg viewBox="0 0 100 100" aria-hidden="true"><circle class="sh" cx="50" cy="50" r="${cls==='ok'?46:cls==='up'||cls==='miss'?40:44}"/></svg>`+(check||cls==='ok'?`<span class="ck">${ic('check',cls==='ok'?18:15,'',3.4)}</span>`:'')}
 function dvhArc(st,n){const P=PT||{},f=dvM(P.fajr),is=dvM(P.isha);if(f<0||is<0||st.some(x=>x.at<0))return'';
  const sr=dvM(P.sunrise)>=0?dvM(P.sunrise):f+85,ss=dvM(P.maghrib)>=0?dvM(P.maghrib):is-80,W=320,H=96,hz=66,A=50;
  const el=m=>{let s=Math.sin(Math.PI*(m-sr)/(ss-sr));if(m<sr||m>ss)s=Math.max(-1,s)*.45;return s},Y=m=>hz-A*el(m);
@@ -5977,7 +5978,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=202;
+const APP_VERSION=203;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
