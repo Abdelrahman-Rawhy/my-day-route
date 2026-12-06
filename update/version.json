@@ -5,7 +5,7 @@
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
- "desk": 4,
- "desk_note": "TickTick-style widgets: pin them to the desktop, pick a list, add tasks from the widget, and a prayer countdown on the taskbar.",
- "desk_note_ar": "ويدجت زي TickTick: تتثبّت على سطح المكتب، تختار القائمة، تضيف مهام منها، وعدّاد الصلاة على شريط المهام."
+ "desk": 5,
+ "desk_note": "No more empty File, Edit, View, Window, Help bar when you press Alt.",
+ "desk_note_ar": "شريط File و Edit و View و Window و Help الفاضي مبقاش بيظهر لما تدوس Alt."
 }
