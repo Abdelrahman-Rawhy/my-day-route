@@ -4040,7 +4040,7 @@ window._qfAmiriQuran=()=>{if(window._qfAmiriQurand)return;window._qfAmiriQurand=
 setTimeout(()=>{try{const _g=go;go=function(v){const r=_g.apply(this,arguments);if(v==='faith'&&!QD&&!qLoading)(window.requestIdleCallback||(f=>setTimeout(f,600)))(()=>{quranData().catch(()=>{});try{qFonts()}catch(e){}},{timeout:3000});return r}}catch(e){}},0);
 async function quranData(){if(QD)return QD;if(qLoading)return qLoading;qLoading=(async()=>{
  try{const d=await miscDB();const v=await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get('quran13b');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(v&&v.c&&v.c.length===114&&v.L)return QD=v}catch(e){}
- let j=null;for(const u of ['quran.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/quran.json']){try{const r=await fetch(u);if(r.ok){j=await r.json();if(j&&j.c&&j.c.length===114)break;j=null}}catch(e){}}
+ let j=null;for(const u of ['quran.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/quran.json']){try{const r=await fetch(u);if(r.ok){j=await r.json();if(j&&j.c&&j.c.length===114)break;j=null}}catch(e){}}
  if(!j)throw new Error('offline');try{const d=await miscDB();d.transaction('kv','readwrite').objectStore('kv').put(j,'quran13b')}catch(e){}return QD=j})();
  try{return await qLoading}finally{qLoading=null}}
 const arNum=n=>String(n);// Ahmed (Nov 17): Western digits 123 everywhere, not ١٢٣
@@ -4256,7 +4256,7 @@ function quPlayTo(s,a){const n=QD.c[s-1][2].length,pg=pageOf(s,a),L=qPages()[pg]
 // tafsir
 const QTAF={};
 async function qtGet(s){if(QTAF[s])return QTAF[s];try{const d=await miscDB();const v=await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get('tafM'+s);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(v&&v.t)return QTAF[s]=v}catch(e){}
- for(const u of ['tafsir/m/'+s+'.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/tafsir/m/'+s+'.json']){try{const r=await fetch(u);if(r.ok){const j=await r.json();if(j&&j.t){QTAF[s]=j;try{const d=await miscDB();d.transaction('kv','readwrite').objectStore('kv').put(j,'tafM'+s)}catch(e){}return j}}}catch(e){}}return null}
+ for(const u of ['tafsir/m/'+s+'.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/tafsir/m/'+s+'.json']){try{const r=await fetch(u);if(r.ok){const j=await r.json();if(j&&j.t){QTAF[s]=j;try{const d=await miscDB();d.transaction('kv','readwrite').objectStore('kv').put(j,'tafM'+s)}catch(e){}return j}}}catch(e){}}return null}
 function qtOpen(s,a){window._qtA=[s,a];const P=document.getElementById('askPanel'),n=QD.c[s-1][2].length;
  P.innerHTML=`<div class="va-h"><h3>${dzL('تفسير ','Tafsir ')}${qvRef(s,a)}</h3><button class="iconbtn" onclick="qtShare()" aria-label="${dzL('مشاركة','Share')}">${ic('share',17)}</button></div>
  <div class="va-tx qt-ay" style="font-family:'${qvFont()}',serif">${esc(QD.c[s-1][2][a-1])} <span class="ano">﴿${a}﴾</span></div>
@@ -4312,7 +4312,7 @@ function qvMarks(){const inner=document.getElementById('qrInner');if(!inner)retu
   QB_C.forEach(([k,,,c])=>{const b=cb[k];if(b&&b.s===s&&b.a===a){const i=document.createElement('i');i.className='vcb';i.style.background=c;e.appendChild(i)}})})}
 // ===== v166 SHARE VERSES: From/To, image (Mushaf excerpt with a surah frame), text, or text without tashkeel =====
 let QPLAIN=null;async function qsPlainData(){if(QPLAIN)return QPLAIN;try{const d=await miscDB();const v=await new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get('quranPlain');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)});if(v&&v.c&&v.c.length===114)return QPLAIN=v}catch(e){}
- for(const u of ['quran_plain.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/quran_plain.json']){try{const r=await fetch(u);if(r.ok){const j=await r.json();if(j&&j.c&&j.c.length===114){QPLAIN=j;try{const d=await miscDB();d.transaction('kv','readwrite').objectStore('kv').put(j,'quranPlain')}catch(e){}return j}}}catch(e){}}return null}
+ for(const u of ['quran_plain.json','https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/quran_plain.json']){try{const r=await fetch(u);if(r.ok){const j=await r.json();if(j&&j.c&&j.c.length===114){QPLAIN=j;try{const d=await miscDB();d.transaction('kv','readwrite').objectStore('kv').put(j,'quranPlain')}catch(e){}return j}}}catch(e){}}return null}
 function qsPlain(t){return String(t).replace(/ٱ/g,'ا').replace(/[ؐ-ًؚ-ٰٟۖ-ۭ࣓-ࣿ]/g,'').replace(/\s+/g,' ').trim()}
 function qsOpen(s,a){window._qs={s,a,b:a,m:S.qsMode||'img',tag:!!S.qsTag};qsDraw()}
 function qsDraw(){const Q=window._qs,n=QD.c[Q.s-1][2].length,P=document.getElementById('askPanel'),opt=(lo,hi,v)=>{let h='';for(let i=lo;i<=hi;i++)h+=`<option value="${i}" ${i===v?'selected':''}>${SURAH_AR[Q.s-1]}: ${i}</option>`;return h};
@@ -5072,7 +5072,7 @@ async function startChallenge(m){closeSheets();try{await famRef().collection('ch
 
 // ================= SHARE FILES (achievement cards, PDF) =================
 async function shareBlob(blob,name,title){
- const APK='https://github.com/Abdelrahman-Rawhy/my-day-route/releases/latest/download/MyDayRoute.apk';let lastErr='';
+ const APK='https://github.com/Abdelrahman-Rawhy/yawmi/releases/latest/download/MyDayRoute.apk';let lastErr='';
  if(IS_NATIVE&&SHP){
   if(FSP){try{const b64=await new Promise((r,j)=>{const fr=new FileReader();fr.onload=()=>r(String(fr.result).split(',')[1]);fr.onerror=()=>j(new Error('read'));fr.readAsDataURL(blob)});
     const fname=name.replace(/[^\w.\-]/g,'_');await FSP.writeFile({path:fname,directory:'CACHE',data:b64,recursive:true});const u=await FSP.getUri({path:fname,directory:'CACHE'});
@@ -5941,10 +5941,10 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=197;
-const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/';
+const APP_VERSION=198;
+const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
-async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/my-day-route/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
+async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
  return fetch(UPD+f+'?t='+Date.now(),{cache:'no-store'})}
 
 function verLabel(){setTimeout(apkVerLabel,0);const ar=S.lang==='ar',v=Math.max(APP_VERSION,+localStorage.getItem('appV')||0);return (ar?'الإصدار ':'Version ')+(ar?arNum(APP_VERSION):APP_VERSION)+(v>APP_VERSION?(ar?' · التحديث '+arNum(v)+' جاهز':' · update '+v+' ready'):'')}
@@ -5970,7 +5970,7 @@ async function checkUpdate(){
 }
 
 // ===== New phone-app (APK) versions: the app downloads it and opens Android's installer =====
-const APK_URL='https://github.com/Abdelrahman-Rawhy/my-day-route/releases/latest/download/MyDayRoute.apk';
+const APK_URL='https://github.com/Abdelrahman-Rawhy/yawmi/releases/latest/download/MyDayRoute.apk';
 const APKU=IS_NATIVE&&CAP.isPluginAvailable&&CAP.isPluginAvailable('ApkUpdater')?((CAP.Plugins&&CAP.Plugins.ApkUpdater)||(CAP.registerPlugin&&CAP.registerPlugin('ApkUpdater'))):null;
 async function apkInfo(){if(!APKU||!APKU.getInfo)return null;try{return await APKU.getInfo()}catch(e){return null}}
 // version.json: apk = the build number that brought native changes (widgets, name…); apk_note / apk_note_ar = what it adds
@@ -6226,7 +6226,7 @@ async function shareFamQR(){try{await document.fonts.ready}catch(e){}const W=108
 let scanStream=null,scanRaf=null,scanDet=null,scanBusy=false;
 async function qrDecoder(){if(scanDet)return scanDet;
  try{if('BarcodeDetector' in window){const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code')){const d=new BarcodeDetector({formats:['qr_code']});return scanDet=async src=>{const r=await d.detect(src);return r[0]?r[0].rawValue:null}}}}catch(e){}
- if(!window.jsQR){try{await loadScript('lib/jsQR.js')}catch(e){try{await loadScript('https://raw.githubusercontent.com/Abdelrahman-Rawhy/my-day-route/main/update/jsQR.js')}catch(e2){}}}
+ if(!window.jsQR){try{await loadScript('lib/jsQR.js')}catch(e){try{await loadScript('https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/jsQR.js')}catch(e2){}}}
  if(window.jsQR){const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});return scanDet=async src=>{const w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;if(!w||!h)return null;const k=Math.min(1,900/Math.max(w,h));cv.width=Math.round(w*k);cv.height=Math.round(h*k);cx.drawImage(src,0,0,cv.width,cv.height);const r=jsQR(cx.getImageData(0,0,cv.width,cv.height).data,cv.width,cv.height,{inversionAttempts:'attemptBoth'});return r?r.data:null}}
  return null}
 async function openScan(){const p=document.getElementById('scanPanel');
@@ -6469,8 +6469,8 @@ function wgCdAdd(){const n=(document.getElementById('wgCdN').value||'').trim(),d
  if(!n||!d){toast(L('اكتب الاسم واختار التاريخ','Add a name and a date'),'calendar');return}S.cds=S.cds||[];S.cds.push({id:uid(),n,d,e,yearly:y});save();pushWidget();openWidgetSet();toast(L('اتضاف العدّاد','Countdown added'),'check')}
 function wgCdDel(i){(S.cds||[]).splice(i,1);save();pushWidget();openWidgetSet()}
 // links from the widgets: com.rawhy.mydayroute://open/<where>
-// v134 invite links (like Telegram): https://abdelrahman-rawhy.github.io/my-day-route/j/#CODE → com.rawhy.mydayroute://open/join/CODE
-const JOIN_URL='https://abdelrahman-rawhy.github.io/my-day-route/j/';
+// v134 invite links (like Telegram): https://abdelrahman-rawhy.github.io/yawmi/j/#CODE → com.rawhy.mydayroute://open/join/CODE
+const JOIN_URL='https://abdelrahman-rawhy.github.io/yawmi/j/';
 async function joinFromLink(code){code=normCode(code);if(!CODE_RE.test(code)){toast(dzL('لينك الدعوة ناقص. اطلب من صاحب العيلة يبعته تاني.','The invite link is incomplete. Ask for it again.'),'alert');return}
  if(S.famCode===code){go('family');toast(dzL('إنت في العيلة دي بالفعل','You are already in this family'),'users');return}
  for(let i=0;i<40&&!(FB&&FB.ok&&FB.uid);i++)await new Promise(r=>setTimeout(r,250));
@@ -6562,7 +6562,7 @@ if(IS_DESK){if(window.yawmiDesk.onWidgetAction)window.yawmiDesk.onWidgetAction(d
  const _sv=save;save=function(){_sv();clearTimeout(window._dwT);window._dwT=setTimeout(pushWidget,500)}}
 async function deskUpdCheck(){if(!IS_DESK)return;try{const j=await (await updFetch('version.json')).json();const have=+String(window.yawmiDesk.version||'0.0.0').split('.')[2]||0;
  if(!j.desk||j.desk<=have||localStorage.getItem('deskSeen')===String(j.desk))return;localStorage.setItem('deskSeen',String(j.desk));
- askConfirm(L('فيه نسخة جديدة من يومي للكمبيوتر','A new Yawmi for Windows is out')+((S.lang==='ar'?j.desk_note_ar:j.desk_note)?'. '+(S.lang==='ar'?j.desk_note_ar:j.desk_note):'')+L(' نزّلها وافتحها، وبياناتك هتفضل زي ما هي.',' Download and open it; your data stays.'),L('نزّل','Download'),()=>{window.open('https://github.com/Abdelrahman-Rawhy/my-day-route/releases/download/desktop-latest/Yawmi-Setup.exe','_blank')})}catch(e){}}
+ askConfirm(L('فيه نسخة جديدة من يومي للكمبيوتر','A new Yawmi for Windows is out')+((S.lang==='ar'?j.desk_note_ar:j.desk_note)?'. '+(S.lang==='ar'?j.desk_note_ar:j.desk_note):'')+L(' نزّلها وافتحها، وبياناتك هتفضل زي ما هي.',' Download and open it; your data stays.'),L('نزّل','Download'),()=>{window.open('https://github.com/Abdelrahman-Rawhy/yawmi/releases/download/desktop-latest/Yawmi-Setup.exe','_blank')})}catch(e){}}
 if(IS_DESK){setTimeout(deskUpdCheck,20000);setInterval(deskUpdCheck,6*3600e3)}
 function handleBack(){if(document.getElementById('coach')){tipClose();return}if(document.body.classList.contains('obon')){if(obI>0)obGo(-1);return}if(document.body.classList.contains('lifeon')&&!document.querySelector('.sheet.on:not(.closing)')){lifeClose();return}if(document.body.classList.contains('guiding')){guideClose();return}if(document.body.classList.contains('adkreading')&&!document.querySelector('.sheet.on:not(.closing)')&&!(document.getElementById('celebrate')||{classList:{contains:()=>0}}).classList.contains('on')){adkRExit();return}if(document.body.classList.contains('reading')&&!document.querySelector('.sheet.on:not(.closing)')){closeReader();return}document.querySelectorAll('.sheet.closing').forEach(x=>x.classList.remove('closing','on'));const cel=document.getElementById('celebrate');if(cel&&cel.classList.contains('on')){cel.classList.remove('on');return}const vw=document.getElementById('viewer');if(vw&&vw.classList.contains('on')&&typeof closeViewer==='function'){closeViewer();return}const open=[...document.querySelectorAll('.sheet.on:not(.closing)')];
  if(document.getElementById('pickSheet').matches('.on:not(.closing)')){closePick();return}
