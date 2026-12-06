@@ -1,7 +1,7 @@
 {
- "v": 198,
- "note": "Behind the scenes: Yawmi's code now lives at github.com/Abdelrahman-Rawhy/yawmi and is open source (MIT). Updates come from there. Nothing changes for you.",
- "note_ar": "من ورا الكواليس: كود يومي بقى على github.com/Abdelrahman-Rawhy/yawmi ومفتوح المصدر (MIT)، والتحديثات بتيجي من هناك. مفيش حاجة هتتغيّر عندك.",
+ "v": 199,
+ "note": "Khatma: new «Hizb» plan. Pick a quarter (rub'), half a hizb, or 1, 2 or 3 hizb a day.",
+ "note_ar": "الختمة: خطة جديدة «بالأحزاب». تقدر تختار ربع، نص حزب، أو 1 أو 2 أو 3 أحزاب في اليوم.",
  "apk": 228,
  "apk_note": "Widgets: Western digits, Arabic dates on the clocks, drawn progress rings, tasbih from the Faith widget, verse and dhikr fading, next prayer after the route is done.",
  "apk_note_ar": "الويدجت: أرقام إنجليزي، تاريخ عربي في الساعة، دواير تقدّم مرسومة، تسبيح من ويدجت الإيمانيات، آية اليوم وذكر اليوم بيتبدّلوا، والصلاة الجاية بعد ما المسار يخلص.",
