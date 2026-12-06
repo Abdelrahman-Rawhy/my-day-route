@@ -1617,7 +1617,7 @@ body.simple .nav button:is([data-v=journal],[data-v=family],[data-v=awards]){dis
 .dvh-tx p{margin:2px 0 0;font-size:14.5px;font-weight:700;color:var(--tx);opacity:.85}
 .dvh-cd{display:inline-flex;align-items:baseline;gap:8px;margin-top:10px;padding:7px 14px;border-radius:99px;background:color-mix(in srgb,var(--a1) 18%,transparent);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent)}
 .dvh-cd span{font-size:12.5px;font-weight:700;color:var(--mu)}.dvh-cd b{font-size:20px;font-weight:900;color:var(--tx);font-variant-numeric:tabular-nums;letter-spacing:.5px;direction:ltr;unicode-bidi:isolate}
-.dvh-bell{position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:var(--bg)}
+.dvh-bell{border:0;cursor:pointer;position:relative;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:var(--bg)}
 .dvh-bell.soon::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--a1);animation:dvPulse 1.8s ease-out infinite}
 @keyframes dvPulse{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.45);opacity:0}}
 .dvh-aw{position:relative;height:90px;margin:10px 0 2px}html[dir=rtl] .dvh-aw{transform:scaleX(-1)}
@@ -4653,6 +4653,7 @@ function dvhArc(st,n){const P=PT||{},f=dvM(P.fajr),is=dvM(P.isha);if(f<0||is<0||
  const dots=st.map((x,i)=>`<i class="pd ${x.cls}" style="left:${L(K[i+1].x)}%;top:${T(K[i+1].y)}%"></i>`).join('');
  const day=n>=sr&&n<=ss;
  return `<div class="dvh-aw" aria-hidden="true"><svg class="dvh-arc" viewBox="0 -8 ${W} ${H+4}" preserveAspectRatio="none"><defs><linearGradient id="dvG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${Math.max(1,np[0]).toFixed(1)}" y2="0"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".55" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:${day?'#FBBF24':(document.documentElement.classList.contains('light')||document.documentElement.classList.contains('cream')?'#64748B':'#E8EAF2')}"/></linearGradient></defs><line class="hz" x1="0" y1="${hz}" x2="${W}" y2="${hz}"/><path class="ln" d="${pl(all)}"/><path class="lnd ${day?'sun':'moon'}" d="${pl(done)}" style="stroke:url(#dvG)"/></svg>${dots}<i class="now ${day?'sun':'moon'}" style="left:${L(np[0])}%;top:${T(np[1])}%"></i></div>`}
+function dvBell(){go('settings');setTimeout(()=>{const e=document.getElementById('sg-alerts')||document.getElementById('sg-faith');if(e)e.scrollIntoView({behavior:'smooth',block:'start'})},250)}
 function dvhFmt(to){const d=new Date(),s=Math.max(0,to*60-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 setInterval(()=>{if(document.hidden)return;const e=document.getElementById('dvhCd');if(!e)return;const to=+e.dataset.to;e.textContent=dvhFmt(to);const d=new Date();if(to*60-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())<=0&&!e._r){e._r=1;setTimeout(()=>{try{dvPaint()}catch(x){}},1500)}},1000);
 function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
@@ -4665,7 +4666,7 @@ function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
  const soon=hi&&(hiNow||hi.at-n<=15);
  const _ni=hi?DV_K.indexOf(hi.k):-1,_w=hi&&hiNow&&typeof pcWin==='function'?pcWin(P,hi.k):null,cdTo=hi?(hiNow?(_ni<4?dvM(P[DV_K[_ni+1]]):(_w?_w[1]:-1)):hi.at):-1;
  const cdLbl=hi?(hiNow?(_ni<4?(ar?'باقي على '+dvPN(DV_K[_ni+1]):'Until '+dvPN(DV_K[_ni+1])):dzL('باقي على آخر الوقت','Time left')):(ar?'باقي على '+dvPN(hi.k):'Time to '+dvPN(hi.k))):'';
- const top=hi?`<div class="dvh-top"><div class="dvh-tx"><small>${hiNow?dzL('وقت الصلاة دلوقتي','Prayer time now'):dzL('الصلاة الجاية','Next prayer')}</small><h2>${dvPN(hi.k)}</h2><p>${hiNow?dzL('سجّلها لما تصلّي','Log it when you pray'):fmt(P[hi.k])}</p>${cdTo>=0?`<div class="dvh-cd"><span>${cdLbl}</span><b id="dvhCd" data-to="${cdTo}">${dvhFmt(cdTo)}</b></div>`:''}</div><span class="dvh-bell ${soon?'soon':''}">${ic('bell',20)}</span></div>`
+ const top=hi?`<div class="dvh-top"><div class="dvh-tx"><small>${hiNow?dzL('وقت الصلاة دلوقتي','Prayer time now'):dzL('الصلاة الجاية','Next prayer')}</small><h2>${dvPN(hi.k)}</h2><p>${hiNow?dzL('سجّلها لما تصلّي','Log it when you pray'):fmt(P[hi.k])}</p>${cdTo>=0?`<div class="dvh-cd"><span>${cdLbl}</span><b id="dvhCd" data-to="${cdTo}">${dvhFmt(cdTo)}</b></div>`:''}</div><button class="dvh-bell ${soon?'soon':''}" onclick="dvBell()" aria-label="${dzL('تنبيهات الصلاة','Prayer reminders')}" title="${dzL('تنبيهات الصلاة','Prayer reminders')}">${ic('bell',20)}</button></div>`
   :`<div class="dvh-top"><div class="dvh-tx"><small>${dzL('النهارده','Today')}</small><h2>${st.every(x=>x.d)?dzL('صلّيت الخمس صلوات','All 5 prayers done'):dzL('خلصت صلوات النهارده','Today\'s prayers are over')}</h2><p>${dzL('الفجر بكرة','Fajr is tomorrow')}${P.fajr?(ar?'، ':' · ')+fmt(P.fajr):''}</p></div><span class="dvh-bell">${ic('moon',20)}</span></div>`;
  const done=rec.done.filter(id=>list.some(t=>t.id===id)).length;
  return `<div class="card dv-hero">${top}${dvhArc(st,n)}<div class="dv-pr">${tiles}</div></div>`
@@ -6026,7 +6027,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=224;
+const APP_VERSION=225;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

@@ -1,7 +1,7 @@
 {
- "v": 224,
- "note": "Fixes: today's reminder text shows in Arabic again, and the moon is easy to see in the light and cream themes.",
- "note_ar": "إصلاحات: كلام تذكير النهارده رجع يظهر بالعربي، والقمر بقى باين في الثيم الفاتح والكريمي.",
+ "v": 225,
+ "note": "The bell on the prayer card opens your prayer reminders and sounds.",
+ "note_ar": "الجرس اللي في كارت الصلاة بيفتح تنبيهات وأصوات الصلاة.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

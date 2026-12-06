@@ -32,6 +32,7 @@ function createWindow(){
  win=new BrowserWindow({width:1320,height:860,minWidth:420,minHeight:560,show:false,autoHideMenuBar:true,backgroundColor:'#F6EFE2',title:'Yawmi',
   icon:path.join(__dirname,'build','icon.png'),
   webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true,spellcheck:false,backgroundThrottling:false,additionalArguments:['--yawmi-ver='+app.getVersion()]}});
+ win.removeMenu();
  win.loadURL(ORIGIN+'/index.html');
  win.once('ready-to-show',()=>{if(!startHidden)win.show()});
  // Links: keep the app inside the window, open everything else (web, tel:, mailto:, whatsapp) outside.
