@@ -23,7 +23,7 @@
 ## Install (Android)
 
 Download the latest APK:
-**https://github.com/Abdelrahman-Rawhy/yawmi/releases/latest/download/MyDayRoute.apk**
+**https://github.com/Abdelrahman-Rawhy/my-day-route/releases/latest/download/MyDayRoute.apk**
 
 Open it and allow "Install unknown apps" when Android asks. Then allow notifications, and in **Settings → Exact-time alarms** tap **Allow** so reminders ring on the minute.
 
