@@ -1,7 +1,7 @@
 {
- "v": 221,
- "note": "On the computer, Today's plan says «+ Plan my day» instead of a lone +.",
- "note_ar": "على الكمبيوتر، خطة النهارده بقت «+ خطّط يومك» بدل علامة + لوحدها.",
+ "v": 222,
+ "note": "The prayer curve lights up toward the sun (gold) in the day and the moon (silver) at night.",
+ "note_ar": "منحنى الصلوات بينوّر ناحية الشمس (دهبي) بالنهار وناحية القمر (فضي) بالليل.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

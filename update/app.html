@@ -1674,6 +1674,7 @@ body.tday .dv-st{margin-top:4px}body.tday .dv-st span:first-child{display:none}
 /* v214 link reorder */.lnks>.lnk{transition:transform .18s ease;position:relative}.lnks>.lnk.dragging{transition:none;z-index:5}.lnks>.lnk .st-grip{flex:none;touch-action:none;cursor:grab;color:var(--mu)}
 /* v210 timer spacing */.tring{margin:24px auto 18px!important}.tring .clock{font-size:36px!important;letter-spacing:-.5px!important;line-height:1.1}.tring .mode{max-width:120px;text-align:center;line-height:1.35;font-size:11.5px!important;margin-top:6px!important}
 /* v221 desk labels */.dz-go em{display:none}html.desk .dz-plan .dz-go{width:auto!important;padding:0 16px!important;gap:6px;display:inline-flex;align-items:center}html.desk .dz-go em{display:inline;font-style:normal;font-weight:700;font-size:14px;white-space:nowrap}
+/* v222 line glow */.dvh-arc .lnd.sun{filter:drop-shadow(0 0 3px rgba(251,191,36,.55))}.dvh-arc .lnd.moon{filter:drop-shadow(0 0 3px rgba(232,234,242,.5))}
 /* v220 moon glow */.dvh-aw i.moon{background:#E8EAF2!important;box-shadow:0 0 12px 3px rgba(232,234,242,.65)!important}.dvh-arc .now.moon{fill:#E8EAF2;filter:drop-shadow(0 0 6px rgba(232,234,242,.8))}
 /* v203 calm */.aurora{display:none!important}.dvh-bell.soon::after,.dv-nd.cur::after{display:none!important}.dv-t.ok .dv-dot svg{animation:none!important}.dv-t .dv-dot .ck{z-index:1}.dv-dot .ck svg,.dv-nd .ck svg{position:static!important;width:18px!important;height:18px!important;animation:none!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.dvh-bell.soon::after,.dv-nd.cur::after,.dv-cb.pop,.dv-t.ok .dv-dot svg{animation:none}}
@@ -4649,7 +4650,7 @@ function dvhArc(st,n){const P=PT||{},f=dvM(P.fajr),is=dvM(P.isha);if(f<0||is<0||
  const T=y=>Math.round((y+8)/(H+4)*1000)/10,L=x=>Math.round(x/W*1000)/10;
  const dots=st.map((x,i)=>`<i class="pd ${x.cls}" style="left:${L(K[i+1].x)}%;top:${T(K[i+1].y)}%"></i>`).join('');
  const day=n>=sr&&n<=ss;
- return `<div class="dvh-aw" aria-hidden="true"><svg class="dvh-arc" viewBox="0 -8 ${W} ${H+4}" preserveAspectRatio="none"><line class="hz" x1="0" y1="${hz}" x2="${W}" y2="${hz}"/><path class="ln" d="${pl(all)}"/><path class="lnd" d="${pl(done)}"/></svg>${dots}<i class="now ${day?'sun':'moon'}" style="left:${L(np[0])}%;top:${T(np[1])}%"></i></div>`}
+ return `<div class="dvh-aw" aria-hidden="true"><svg class="dvh-arc" viewBox="0 -8 ${W} ${H+4}" preserveAspectRatio="none"><defs><linearGradient id="dvG" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${Math.max(1,np[0]).toFixed(1)}" y2="0"><stop offset="0" style="stop-color:var(--a1)"/><stop offset=".55" style="stop-color:var(--a1)"/><stop offset="1" style="stop-color:${day?'#FBBF24':'#E8EAF2'}"/></linearGradient></defs><line class="hz" x1="0" y1="${hz}" x2="${W}" y2="${hz}"/><path class="ln" d="${pl(all)}"/><path class="lnd ${day?'sun':'moon'}" d="${pl(done)}" style="stroke:url(#dvG)"/></svg>${dots}<i class="now ${day?'sun':'moon'}" style="left:${L(np[0])}%;top:${T(np[1])}%"></i></div>`}
 function dvhFmt(to){const d=new Date(),s=Math.max(0,to*60-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+':'+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')}
 setInterval(()=>{if(document.hidden)return;const e=document.getElementById('dvhCd');if(!e)return;const to=+e.dataset.to;e.textContent=dvhFmt(to);const d=new Date();if(to*60-(d.getHours()*3600+d.getMinutes()*60+d.getSeconds())<=0&&!e._r){e._r=1;setTimeout(()=>{try{dvPaint()}catch(x){}},1500)}},1000);
 function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
@@ -6023,7 +6024,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=221;
+const APP_VERSION=222;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
