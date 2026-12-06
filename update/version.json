@@ -1,7 +1,7 @@
 {
- "v": 211,
- "note": "Focus timer: more space in the dial; «Focus on» lists only projects and targets (habits like chores are gone), in the same simple list style.",
- "note_ar": "مؤقت التركيز: مسافة أكتر في الدايرة، و«ركّز على» فيها المشاريع والأهداف بس (العادات زي شغل البيت اتشالت)، بنفس شكل القوايم البسيط.",
+ "v": 212,
+ "note": "Links in goals and steps: tap the pen to rename a link.",
+ "note_ar": "اللينكات في الأهداف والخطوات: دوس على القلم عشان تغيّر اسم اللينك.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
