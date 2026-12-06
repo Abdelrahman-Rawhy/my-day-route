@@ -1,7 +1,7 @@
 {
- "v": 204,
- "note": "Simpler menus: one clean list, no empty circles; the chosen item just has a check mark.",
- "note_ar": "القوايم بقت أبسط: ليستة واحدة نضيفة من غير دواير فاضية، واللي مختار عليه علامة صح بس.",
+ "v": 205,
+ "note": "The + button stays on screen while you scroll, and today's reminder (ayah, hadith or quote) is back at the bottom of Today.",
+ "note_ar": "زرار + بقى ثابت وانت بتنزل في الصفحة، وتذكير النهارده (آية أو حديث أو حكمة) رجع تحت في الرئيسية.",
  "apk": 252,
  "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
  "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",

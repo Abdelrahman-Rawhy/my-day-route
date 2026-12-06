@@ -1599,7 +1599,7 @@ html.black:not(.acc-on) .aurora i:nth-child(3){background:radial-gradient(circle
 html.black:not(.acc-on) .aurora i:nth-child(4){background:radial-gradient(circle,rgba(232,199,122,.05),transparent 68%)!important}
 html.black:not(.acc-on) .aurora i:nth-child(5){background:radial-gradient(circle,rgba(255,255,255,.04),transparent 68%)!important}
 /* ===== v180 Simple mode ===== */
-body.simple :is(#dzNmt,#tShortH,#tShort,#projChip,#calCard,#obDay,#guide,#quote,#review,#skipped){display:none!important}
+body.simple :is(#dzNmt,#tShortH,#tShort,#projChip,#calCard,#obDay,#guide,#review,#skipped){display:none!important}
 body.simple .dz-pill{display:none!important}
 body.simple.noown #route,body.simple.noown .sec:has(#routeH){display:none!important}
 .nav button[data-v=more]{display:none}body.simple .nav button[data-v=more]{display:flex}
@@ -5979,7 +5979,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=204;
+const APP_VERSION=205;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6642,7 +6642,7 @@ document.querySelectorAll('.view:not(#v-settings) .top').forEach(top=>{if(top.qu
 
 // hide the mic button while scrolling down so it never covers the list
 (()=>{let ly=scrollY,t;addEventListener('scroll',()=>{const f=document.getElementById('micFab');if(!f)return;const y=scrollY,dy=y-ly;ly=y;
- if(dy>4&&y>60)f.classList.add('hid');else if(dy<-12||y<60)f.classList.remove('hid');},{passive:true})})();
+ f.classList.remove('hid');},{passive:true})})();
 // touch ripple: a soft circle expands where you touch a button
 (()=>{document.addEventListener('pointerdown',e=>{const el=e.target.closest&&e.target.closest('button,.btn,.chip,.gcard,.jcard,.chatrow,.lnk-o,.cd,.task,[onclick]');if(!el||el.closest('#qrStage'))return;
  const r=document.createElement('i');r.className='tch';const z=parseFloat(document.body.style.zoom)||1;r.style.left=e.clientX/z+'px';r.style.top=e.clientY/z+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),520)},{passive:true,capture:true})})();
