@@ -4703,7 +4703,7 @@ function dvPrHtml(list,rec){const P=PT||{},n=dvNowM(),ar=S.lang==='ar';
   return `<button class="dv-t ${x.cls}" ${x.t?`onclick="pathTap('${x.t.id}')"`:'disabled'} aria-label="${esc(lb)}"><span class="dv-dot">${dvhShape(x.cls,x.d)}</span><b>${dvPN(x.k)}</b><small>${x.cur?sub:(P[x.k]?fmt(P[x.k]).replace(/ (ص|م|AM|PM)$/,''):'')}</small></button>`}).join('');
  const soon=hi&&(hiNow||hi.at-n<=15);
  const _ni=hi?DV_K.indexOf(hi.k):-1,_w=hi&&hiNow&&typeof pcWin==='function'?pcWin(P,hi.k):null,cdTo=hi?(hiNow?(_ni<4?dvM(P[DV_K[_ni+1]]):(_w?_w[1]:-1)):hi.at):-1;
- const cdLbl=hi?(hiNow?(_ni<4?(ar?'باقي على '+dvPN(DV_K[_ni+1]):'Until '+dvPN(DV_K[_ni+1])):dzL('باقي على آخر الوقت','Time left')):(ar?'باقي على '+dvPN(hi.k):'Time to '+dvPN(hi.k))):'';
+ const cdLbl=hi?(hiNow?(_ni<4?(ar?'باقي على '+dvPN(DV_K[_ni+1]):'Until '+dvPN(DV_K[_ni+1])):dzL('باقي على آخر وقت العشاء','Isha time ends in')):(ar?'باقي على '+dvPN(hi.k):'Time to '+dvPN(hi.k))):'';
  const top=hi?`<div class="dvh-top"><div class="dvh-tx"><small>${hiNow?dzL('وقت الصلاة دلوقتي','Prayer time now'):dzL('الصلاة الجاية','Next prayer')}</small><h2>${dvPN(hi.k)}</h2><p>${hiNow?dzL('سجّلها لما تصلّي','Log it when you pray'):fmt(P[hi.k])}</p>${cdTo>=0?`<div class="dvh-cd"><span>${cdLbl}</span><b id="dvhCd" data-to="${cdTo}">${dvhFmt(cdTo)}</b></div>`:''}</div><button class="dvh-bell ${soon?'soon':''}" onclick="dvBell()" aria-label="${dzL('تنبيهات الصلاة','Prayer reminders')}" title="${dzL('تنبيهات الصلاة','Prayer reminders')}">${ic('bell',20)}</button></div>`
   :`<div class="dvh-top"><div class="dvh-tx"><small>${dzL('النهارده','Today')}</small><h2>${st.every(x=>x.d)?dzL('صلّيت الخمس صلوات','All 5 prayers done'):dzL('خلصت صلوات النهارده','Today\'s prayers are over')}</h2><p>${dzL('الفجر بكرة','Fajr is tomorrow')}${P.fajr?(ar?'، ':' · ')+fmt(P.fajr):''}</p></div><span class="dvh-bell">${ic('moon',20)}</span></div>`;
  const done=rec.done.filter(id=>list.some(t=>t.id===id)).length;
@@ -6076,7 +6076,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=240;
+const APP_VERSION=241;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
