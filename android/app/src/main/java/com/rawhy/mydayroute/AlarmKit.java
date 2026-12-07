@@ -24,7 +24,7 @@ import org.json.JSONObject;
  * Alarm JSON: {id, at (ms), title, body, link, stop, snooze, snz (snooze minutes)}.
  */
 public class AlarmKit {
-    static final String PREF = "yawmi_alarms", KEY = "list", CH = "yawmi_alarm_v1";
+    static final String PREF = "yawmi_alarms", KEY = "list", CH = "yawmi_alarm_v1", CHQ = "yawmi_alarm_quiet_v1";
     static final String A_FIRE = "com.rawhy.mydayroute.ALARM_FIRE", A_STOP = "com.rawhy.mydayroute.ALARM_STOP", A_SNOOZE = "com.rawhy.mydayroute.ALARM_SNOOZE";
     static final long RING_MS = 10 * 60 * 1000L, MISSION_MS = 30 * 60 * 1000L;
     /** Fajr missions (v247): id 49 = the «are you awake?» check made natively after a mission is solved. */
@@ -51,7 +51,18 @@ public class AlarmKit {
                 java.util.Collections.sort(ks);
                 for (int i = 0; i < ks.size() - 60; i++) log.remove(ks.get(i));
             }
-            sp(c).edit().putString("fjlog", log.toString()).putString("fjhow", how).apply();
+            // v251: seconds from ring to solved, per day
+            JSONObject dur = new JSONObject(sp(c).getString("fjdur", "{}"));
+            if (!day.isEmpty() && a.optLong("took", 0) > 0) dur.put(day, a.optLong("took"));
+            if (dur.length() > 60) {
+                java.util.List<String> ks = new java.util.ArrayList<>();
+                java.util.Iterator<String> it = dur.keys();
+                while (it.hasNext()) ks.add(it.next());
+                java.util.Collections.sort(ks);
+                for (int i = 0; i < ks.size() - 60; i++) dur.remove(ks.get(i));
+            }
+            sp(c).edit().putString("fjlog", log.toString()).putString("fjdur", dur.toString()).putString("fjhow", how)
+                .putLong("fjtook", a.optLong("took", 0)).apply();
         } catch (Exception ignored) {}
         int chk = a.optInt("chk", 0);
         if (chk > 0) {
@@ -194,6 +205,17 @@ public class AlarmKit {
         nm.createNotificationChannel(ch);
     }
 
+    static void quietChannel(Context c, boolean ar) {
+        if (Build.VERSION.SDK_INT < 26) return;
+        NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nm == null || nm.getNotificationChannel(CHQ) != null) return;
+        NotificationChannel ch = new NotificationChannel(CHQ, ar ? "المنبّه (شاشة المهمة)" : "Alarm (mission screen)", NotificationManager.IMPORTANCE_HIGH);
+        ch.setSound(null, null);
+        ch.enableVibration(false);
+        ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
+        nm.createNotificationChannel(ch);
+    }
+
     static boolean isAr(Context c) {
         try { return c.getResources().getConfiguration().locale.getLanguage().startsWith("ar"); } catch (Exception e) { return true; }
     }
@@ -205,18 +227,23 @@ public class AlarmKit {
         return i;
     }
 
-    static void ring(Context c, JSONObject a) {
+    static void ring(Context c, JSONObject a) { ring(c, a, false); }
+
+    /** v251: the mission screen plays the sound itself (volume keys can't silence it), so it re-posts the notification
+     *  on a silent channel. quiet = same notification, no sound, no opening the screen again. */
+    static void ring(Context c, JSONObject a, boolean quiet) {
         int id = a.optInt("id");
         forget(c, id);
         boolean ar = isAr(c);
         channel(c, ar);
+        if (quiet) quietChannel(c, ar);
         NotificationManager nm = (NotificationManager) c.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
         PendingIntent full = PendingIntent.getActivity(c, 7600 + id, actIntent(c, a), flags());
         Intent stop = new Intent(c, Receiver.class).setAction(A_STOP).putExtra("json", a.toString());
         Intent snz = new Intent(c, Receiver.class).setAction(A_SNOOZE).putExtra("json", a.toString());
         String sStop = a.optString("stop", ar ? "إيقاف" : "Stop"), sSnz = a.optString("snooze", ar ? "غفوة" : "Snooze");
-        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, CH) : new Notification.Builder(c);
+        Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(c, quiet ? CHQ : CH) : new Notification.Builder(c);
         b.setSmallIcon(R.drawable.ic_stat_route)
             .setContentTitle(a.optString("title", "⏰"))
             .setContentText(a.optString("body", ""))
@@ -235,14 +262,15 @@ public class AlarmKit {
             b.addAction(0, sStop, PendingIntent.getBroadcast(c, 7800 + id, stop, flags()));
         }
         if (Build.VERSION.SDK_INT >= 26) b.setTimeoutAfter(mission ? MISSION_MS : RING_MS);
-        else {
+        else if (!quiet) {
             b.setPriority(Notification.PRIORITY_MAX);
             b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), android.media.AudioManager.STREAM_ALARM);
             b.setVibrate(new long[]{0, 800, 600, 800, 600});
         }
         Notification n = b.build();
-        n.flags |= Notification.FLAG_INSISTENT | Notification.FLAG_NO_CLEAR;
+        n.flags |= quiet ? Notification.FLAG_NO_CLEAR : (Notification.FLAG_INSISTENT | Notification.FLAG_NO_CLEAR);
         try { nm.notify(91000 + id, n); } catch (Exception ignored) {}
+        if (quiet) return;
         // Screen already on and unlocked: open the alarm screen directly too (full-screen intents only show as a banner then).
         try { c.startActivity(actIntent(c, a)); } catch (Exception ignored) {}
     }

@@ -114,12 +114,35 @@ public class AlarmBridge extends Plugin {
         call.resolve(r);
     }
 
+    /** v251: register the prayer mat by photo. Opens PhotoActivity, resolves {code:"ph1:…"} or {cancel:true[, denied:true]}. */
+    @PluginMethod
+    public void photo(PluginCall call) {
+        Intent i = new Intent(getContext(), PhotoActivity.class);
+        for (String k : new String[]{"title", "hint", "shot", "torch", "cancel"}) i.putExtra(k, call.getString(k, null));
+        startActivityForResult(call, i, "photoDone");
+    }
+
+    @ActivityCallback
+    private void photoDone(PluginCall call, ActivityResult res) {
+        if (call == null) return;
+        JSObject r = new JSObject();
+        Intent d = res.getData();
+        if (res.getResultCode() == android.app.Activity.RESULT_OK && d != null && d.getStringExtra("code") != null) r.put("code", d.getStringExtra("code"));
+        else {
+            r.put("cancel", true);
+            if (d != null && d.getBooleanExtra("denied", false)) r.put("denied", true);
+        }
+        call.resolve(r);
+    }
+
     /** v247: days the Fajr mission was solved, {log:{"YYYY-MM-DD": ms}}, plus how the last one was solved (qr/math). */
     @PluginMethod
     public void fjLog(PluginCall call) {
         JSObject r = new JSObject();
         try { r.put("log", new JSObject(AlarmKit.sp(getContext()).getString("fjlog", "{}"))); } catch (Exception e) { r.put("log", new JSObject()); }
         r.put("how", AlarmKit.sp(getContext()).getString("fjhow", ""));
+        try { r.put("dur", new JSObject(AlarmKit.sp(getContext()).getString("fjdur", "{}"))); } catch (Exception e) { r.put("dur", new JSObject()); }
+        r.put("took", AlarmKit.sp(getContext()).getLong("fjtook", 0));
         call.resolve(r);
     }
 

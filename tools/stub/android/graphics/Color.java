@@ -1,1 +1,1 @@
-package android.graphics;public class Color{public static final int WHITE=-1;public static int parseColor(String s){return 0;}}
+package android.graphics;public class Color{public static final int WHITE=-1;public static int parseColor(String s){return 0;}public static void colorToHSV(int c,float[] h){}public static int red(int c){return 0;}public static int green(int c){return 0;}public static int blue(int c){return 0;}}
