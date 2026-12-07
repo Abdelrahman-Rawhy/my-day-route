@@ -1,7 +1,7 @@
 {
- "v": 254,
- "note": "Khatma: «A specific juz» is now a list of all 30 juz, each with its surah and the number of days. Page and ayah show the days too.",
- "note_ar": "الختمة: «جزء معيّن» بقى قايمة بالـ 30 جزء، وجنب كل جزء السورة وعدد الأيام. والصفحة والآية بيظهر فيهم عدد الأيام كمان.",
+ "v": 255,
+ "note": "Khatma like the Ayah app: «Start from» now lists every day of the plan (Day 1: Al-Fatihah 1 to Al-Baqarah 25 …). Pick the day you are on and the khatma continues from it today. Juz, page and ayah moved to «Another start».",
+ "note_ar": "الختمة زي تطبيق آية: «تبدأ من» بقى فيها كل أيام الخطة (اليوم 1: من الفاتحة 1 لـ البقرة 25 …). اختار اليوم اللي إنت واقف عنده والختمة تكمل منه النهارده. والجزء والصفحة والآية بقوا في «بداية تانية».",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",
