@@ -26,7 +26,48 @@ import org.json.JSONObject;
 public class AlarmKit {
     static final String PREF = "yawmi_alarms", KEY = "list", CH = "yawmi_alarm_v1";
     static final String A_FIRE = "com.rawhy.mydayroute.ALARM_FIRE", A_STOP = "com.rawhy.mydayroute.ALARM_STOP", A_SNOOZE = "com.rawhy.mydayroute.ALARM_SNOOZE";
-    static final long RING_MS = 10 * 60 * 1000L;
+    static final long RING_MS = 10 * 60 * 1000L, MISSION_MS = 30 * 60 * 1000L;
+    /** Fajr missions (v247): id 49 = the «are you awake?» check made natively after a mission is solved. */
+    static final int CHECK_ID = 49;
+
+    /** A mission alarm («qr» or «math») can only be stopped from AlarmActivity by solving it: no Stop / Snooze anywhere. */
+    static boolean isMission(JSONObject a) {
+        String m = a.optString("mission", "");
+        return "qr".equals(m) || "math".equals(m);
+    }
+
+    /** Mission solved: stop the alarm, log the day as done, and set the wake-up check N minutes later. */
+    static void missionDone(Context c, JSONObject a, String how) {
+        stop(c, a);
+        try {
+            JSONObject log = new JSONObject(sp(c).getString("fjlog", "{}"));
+            String day = a.optString("day", "");
+            if (!day.isEmpty()) log.put(day, System.currentTimeMillis());
+            // keep the newest 60 days only
+            if (log.length() > 60) {
+                java.util.List<String> ks = new java.util.ArrayList<>();
+                java.util.Iterator<String> it = log.keys();
+                while (it.hasNext()) ks.add(it.next());
+                java.util.Collections.sort(ks);
+                for (int i = 0; i < ks.size() - 60; i++) log.remove(ks.get(i));
+            }
+            sp(c).edit().putString("fjlog", log.toString()).putString("fjhow", how).apply();
+        } catch (Exception ignored) {}
+        int chk = a.optInt("chk", 0);
+        if (chk > 0) {
+            try {
+                JSONObject w = new JSONObject();
+                w.put("id", CHECK_ID);
+                w.put("at", System.currentTimeMillis() + chk * 60000L);
+                w.put("title", a.optString("chkT", isAr(c) ? "☀️ صاحي؟" : "☀️ Are you awake?"));
+                w.put("body", a.optString("chkB", ""));
+                w.put("stop", a.optString("chkS", isAr(c) ? "أنا صاحي" : "I’m awake"));
+                w.put("nosnz", true);
+                w.put("link", a.optString("chkL", ""));
+                put(c, w);
+            } catch (Exception ignored) {}
+        }
+    }
 
     static SharedPreferences sp(Context c) { return c.getSharedPreferences(PREF, Context.MODE_PRIVATE); }
 
@@ -95,12 +136,13 @@ public class AlarmKit {
         long now = System.currentTimeMillis();
         for (int i = 0; i < old.length(); i++) {
             JSONObject o = old.optJSONObject(i);
-            if (o.optInt("id") == 99 && o.optLong("at") > now) { keep.put(o); continue; } // test alarm stays
+            int oid = o.optInt("id");
+            if ((oid == 99 || oid == CHECK_ID) && o.optLong("at") > now) { keep.put(o); continue; } // test alarm + wake-up check stay
             disarm(c, o.optInt("id"));
         }
         for (int i = 0; i < in.length(); i++) {
             JSONObject a = in.optJSONObject(i);
-            if (a == null || a.optInt("id") == 99 || a.optLong("at") <= now + 5000) continue;
+            if (a == null || a.optInt("id") == 99 || a.optInt("id") == CHECK_ID || a.optLong("at") <= now + 5000) continue;
             arm(c, a);
             keep.put(a);
         }
@@ -132,7 +174,7 @@ public class AlarmKit {
             if (a == null) continue;
             long at = a.optLong("at");
             if (at > now) { arm(c, a); keep.put(a); }
-            else if (now - at < RING_MS) ring(c, a);
+            else if (now - at < (isMission(a) ? MISSION_MS : RING_MS)) ring(c, a);
         }
         store(c, keep);
     }
@@ -184,10 +226,15 @@ public class AlarmKit {
             .setShowWhen(true)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setContentIntent(full)
-            .setFullScreenIntent(full, true)
-            .addAction(0, sSnz, PendingIntent.getBroadcast(c, 7700 + id, snz, flags()))
-            .addAction(0, sStop, PendingIntent.getBroadcast(c, 7800 + id, stop, flags()));
-        if (Build.VERSION.SDK_INT >= 26) b.setTimeoutAfter(RING_MS);
+            .setFullScreenIntent(full, true);
+        boolean mission = isMission(a);
+        // Mission alarms: no Stop / Snooze in the notification, so the only way out is solving the mission on the alarm screen.
+        if (mission) b.addAction(0, a.optString("solve", ar ? "حلّ المهمة" : "Solve to stop"), full);
+        else {
+            if (!a.optBoolean("nosnz", false)) b.addAction(0, sSnz, PendingIntent.getBroadcast(c, 7700 + id, snz, flags()));
+            b.addAction(0, sStop, PendingIntent.getBroadcast(c, 7800 + id, stop, flags()));
+        }
+        if (Build.VERSION.SDK_INT >= 26) b.setTimeoutAfter(mission ? MISSION_MS : RING_MS);
         else {
             b.setPriority(Notification.PRIORITY_MAX);
             b.setSound(RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM), android.media.AudioManager.STREAM_ALARM);
@@ -235,6 +282,7 @@ public class AlarmKit {
             String act = i.getAction();
             JSONObject a = parse(i);
             if (A_FIRE.equals(act)) ring(c, a);
+            else if (isMission(a)) { try { c.startActivity(actIntent(c, a)); } catch (Exception ignored) {} } // old Stop/Snooze buttons can't skip a mission
             else if (A_STOP.equals(act)) stop(c, a);
             else if (A_SNOOZE.equals(act)) snooze(c, a);
         }

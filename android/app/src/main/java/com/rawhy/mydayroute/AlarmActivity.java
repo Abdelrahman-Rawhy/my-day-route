@@ -1,9 +1,11 @@
 package com.rawhy.mydayroute;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -12,24 +14,48 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import com.google.zxing.ResultPoint;
+import com.journeyapps.barcodescanner.BarcodeCallback;
+import com.journeyapps.barcodescanner.BarcodeResult;
+import com.journeyapps.barcodescanner.DecoratedBarcodeView;
 import java.lang.ref.WeakReference;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
+import java.util.Random;
+import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Full-screen alarm screen (over the lock screen): big clock, title, Snooze and Stop. Built in code, no layout XML. */
+/**
+ * Full-screen alarm screen (over the lock screen): big clock, title, Snooze and Stop. Built in code, no layout XML.
+ * v247 Fajr missions: when the alarm JSON has mission "qr" or "math" there is no Snooze and no Stop. The alarm only
+ * stops after scanning one of the registered codes (a.codes) or solving a.mn math questions (the backup, always offered).
+ */
 public class AlarmActivity extends Activity {
     static WeakReference<AlarmActivity> cur;
+    private static final int REQ_CAM = 5;
     private JSONObject a = new JSONObject();
     private final Handler h = new Handler(Looper.getMainLooper());
-    private TextView clock;
+    private final Random rnd = new Random();
+    private TextView clock, msg;
+    private FrameLayout box;
+    private Button alt;
+    private DecoratedBarcodeView scan;
+    private boolean ar, done, mathMode;
+    private int ans, solved, need;
+    private String lastBad = "";
 
     static void closeIfShowing(int id) {
         AlarmActivity x = cur == null ? null : cur.get();
@@ -37,6 +63,8 @@ public class AlarmActivity extends Activity {
     }
 
     private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    private String s(String k, String arT, String enT) { return a.optString(k, ar ? arT : enT); }
 
     private Button btn(String t, int bg, int fg) {
         Button b = new Button(this);
@@ -56,8 +84,8 @@ public class AlarmActivity extends Activity {
     }
 
     @Override
-    protected void onCreate(Bundle s) {
-        super.onCreate(s);
+    protected void onCreate(Bundle st) {
+        super.onCreate(st);
         if (Build.VERSION.SDK_INT >= 27) {
             setShowWhenLocked(true);
             setTurnScreenOn(true);
@@ -67,17 +95,18 @@ public class AlarmActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         a = AlarmKit.parse(getIntent());
         cur = new WeakReference<>(this);
-        boolean ar = AlarmKit.isAr(this);
+        ar = AlarmKit.isAr(this);
+        boolean mission = AlarmKit.isMission(a);
 
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setGravity(Gravity.CENTER);
-        root.setPadding(dp(28), dp(40), dp(28), dp(40));
+        root.setPadding(dp(28), dp(mission ? 28 : 40), dp(28), dp(mission ? 28 : 40));
         root.setBackgroundColor(Color.parseColor("#1E1610"));
         root.setLayoutDirection(ar ? View.LAYOUT_DIRECTION_RTL : View.LAYOUT_DIRECTION_LTR);
 
         clock = new TextView(this);
-        clock.setTextSize(72);
+        clock.setTextSize(mission ? 56 : 72);
         clock.setTextColor(Color.parseColor("#F6EFE2"));
         clock.setTypeface(Typeface.DEFAULT_BOLD);
         clock.setGravity(Gravity.CENTER);
@@ -85,34 +114,253 @@ public class AlarmActivity extends Activity {
 
         TextView t = new TextView(this);
         t.setText(a.optString("title", "⏰"));
-        t.setTextSize(26);
+        t.setTextSize(mission ? 22 : 26);
         t.setTextColor(Color.WHITE);
         t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setGravity(Gravity.CENTER);
-        t.setPadding(0, dp(18), 0, dp(8));
+        t.setPadding(0, dp(mission ? 10 : 18), 0, dp(8));
         root.addView(t);
 
         TextView b = new TextView(this);
         b.setText(a.optString("body", ""));
-        b.setTextSize(17);
+        b.setTextSize(mission ? 15 : 17);
         b.setTextColor(Color.parseColor("#E8D9C2"));
         b.setGravity(Gravity.CENTER);
         b.setLineSpacing(0, 1.25f);
         root.addView(b);
 
-        View gap = new View(this);
-        root.addView(gap, new LinearLayout.LayoutParams(1, dp(56)));
-
-        Button snz = btn(a.optString("snooze", ar ? "غفوة 5 دقايق" : "Snooze 5 min"), Color.parseColor("#3A2C1F"), Color.parseColor("#F6EFE2"));
-        Button stop = btn(a.optString("stop", ar ? "إيقاف" : "Stop"), Color.parseColor("#C9963F"), Color.parseColor("#1E1610"));
-        root.addView(snz);
-        root.addView(stop);
-        snz.setOnClickListener(v -> { AlarmKit.snooze(this, a); finish(); });
-        stop.setOnClickListener(v -> { AlarmKit.stop(this, a); openApp(); finish(); });
+        if (mission) {
+            buildMission(root);
+        } else {
+            View gap = new View(this);
+            root.addView(gap, new LinearLayout.LayoutParams(1, dp(56)));
+            Button stop = btn(a.optString("stop", ar ? "إيقاف" : "Stop"), Color.parseColor("#C9963F"), Color.parseColor("#1E1610"));
+            if (!a.optBoolean("nosnz", false)) {
+                Button snz = btn(a.optString("snooze", ar ? "غفوة 5 دقايق" : "Snooze 5 min"), Color.parseColor("#3A2C1F"), Color.parseColor("#F6EFE2"));
+                root.addView(snz);
+                snz.setOnClickListener(v -> { AlarmKit.snooze(this, a); finish(); });
+            }
+            root.addView(stop);
+            stop.setOnClickListener(v -> { AlarmKit.stop(this, a); openApp(); finish(); });
+            h.postDelayed(this::finish, AlarmKit.RING_MS);
+        }
 
         setContentView(root);
         tick();
-        h.postDelayed(this::finish, AlarmKit.RING_MS);
+    }
+
+    // ---------- mission mode ----------
+
+    private void buildMission(LinearLayout root) {
+        need = Math.max(1, Math.min(10, a.optInt("mn", 3)));
+        box = new FrameLayout(this);
+        GradientDrawable bg = new GradientDrawable();
+        bg.setColor(Color.parseColor("#2A1F15"));
+        bg.setCornerRadius(dp(24));
+        box.setBackground(bg);
+        box.setClipToOutline(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(300));
+        lp.topMargin = dp(18);
+        root.addView(box, lp);
+
+        msg = new TextView(this);
+        msg.setTextSize(15);
+        msg.setTextColor(Color.parseColor("#E8C98A"));
+        msg.setGravity(Gravity.CENTER);
+        msg.setPadding(0, dp(10), 0, 0);
+        root.addView(msg);
+
+        alt = btn("", Color.parseColor("#3A2C1F"), Color.parseColor("#F6EFE2"));
+        alt.setTextSize(17);
+        root.addView(alt);
+
+        boolean canScan = "qr".equals(a.optString("mission")) && codes().length() > 0;
+        if (canScan) startScan();
+        else startMath();
+    }
+
+    private JSONArray codes() {
+        JSONArray c = a.optJSONArray("codes");
+        return c == null ? new JSONArray() : c;
+    }
+
+    private boolean known(String text) {
+        String t = text == null ? "" : text.trim();
+        if (t.isEmpty()) return false;
+        JSONArray c = codes();
+        for (int i = 0; i < c.length(); i++) if (t.equals(c.optString(i, "").trim())) return true;
+        return false;
+    }
+
+    private void startScan() {
+        mathMode = false;
+        alt.setText(s("mathB", "مش لاقي الكود؟ حل مسائل بدل كده", "Can’t find the code? Solve math instead"));
+        alt.setOnClickListener(v -> startMath());
+        msg.setText(s("scanT", "روح امسح كود سجادة الصلاة عشان المنبّه يقف", "Go scan your prayer-mat code to stop the alarm"));
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAM);
+            return;
+        }
+        openCamera();
+    }
+
+    private void openCamera() {
+        box.removeAllViews();
+        try {
+            scan = new DecoratedBarcodeView(this);
+            scan.setStatusText("");
+            box.addView(scan, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+            scan.decodeContinuous(new BarcodeCallback() {
+                @Override
+                public void barcodeResult(BarcodeResult r) { onCode(r == null ? "" : r.getText()); }
+
+                @Override
+                public void possibleResultPoints(List<ResultPoint> pts) {}
+            });
+            scan.resume();
+        } catch (Throwable e) {
+            scan = null;
+            startMath();
+        }
+    }
+
+    private void onCode(String text) {
+        if (done || mathMode) return;
+        if (known(text)) { win("qr"); return; }
+        String tt = text == null ? "" : text;
+        if (tt.equals(lastBad)) return;
+        lastBad = tt;
+        msg.setText(s("badCode", "الكود ده مش من الأكواد المسجّلة. امسح كود سجادتك.", "That code isn’t one of yours. Scan your mat’s code."));
+        h.postDelayed(() -> lastBad = "", 2500);
+    }
+
+    private void stopCamera() {
+        if (scan != null) {
+            try { scan.pause(); } catch (Throwable ignored) {}
+            scan = null;
+        }
+    }
+
+    private void startMath() {
+        mathMode = true;
+        stopCamera();
+        box.removeAllViews();
+        boolean canScan = "qr".equals(a.optString("mission")) && codes().length() > 0;
+        if (canScan) {
+            alt.setVisibility(View.VISIBLE);
+            alt.setText(s("scanB", "ارجع لمسح الكود", "Back to scanning"));
+            alt.setOnClickListener(v -> startScan());
+        } else alt.setVisibility(View.GONE);
+
+        LinearLayout col = new LinearLayout(this);
+        col.setOrientation(LinearLayout.VERTICAL);
+        col.setGravity(Gravity.CENTER);
+        col.setPadding(dp(20), dp(16), dp(20), dp(16));
+        box.addView(col, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+
+        TextView q = new TextView(this);
+        q.setTextSize(40);
+        q.setTypeface(Typeface.DEFAULT_BOLD);
+        q.setTextColor(Color.WHITE);
+        q.setGravity(Gravity.CENTER);
+        q.setTextDirection(View.TEXT_DIRECTION_LTR);
+        col.addView(q);
+
+        EditText in = new EditText(this);
+        in.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED);
+        in.setTextSize(30);
+        in.setTextColor(Color.WHITE);
+        in.setGravity(Gravity.CENTER);
+        in.setTextDirection(View.TEXT_DIRECTION_LTR);
+        in.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        GradientDrawable ib = new GradientDrawable();
+        ib.setColor(Color.parseColor("#3A2C1F"));
+        ib.setCornerRadius(dp(16));
+        in.setBackground(ib);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(64));
+        ilp.topMargin = dp(12);
+        col.addView(in, ilp);
+
+        Button ok = btn(s("okB", "تأكيد", "Check"), Color.parseColor("#C9963F"), Color.parseColor("#1E1610"));
+        col.addView(ok);
+
+        Runnable check = () -> {
+            String v = in.getText().toString().trim();
+            int n;
+            try { n = Integer.parseInt(v); } catch (Exception e) { n = Integer.MIN_VALUE; }
+            if (n == ans) {
+                solved++;
+                if (solved >= need) { win("math"); return; }
+                msg.setText(s("goodT", "صح! كمان واحدة", "Right! One more") + "  (" + solved + "/" + need + ")");
+            } else {
+                msg.setText(s("wrongT", "مش صح، جرّب دي", "Not right, try this one") + "  (" + solved + "/" + need + ")");
+            }
+            in.setText("");
+            q.setText(newQuestion());
+        };
+        ok.setOnClickListener(v -> check.run());
+        in.setOnEditorActionListener((v, id, e) -> { check.run(); return true; });
+        q.setText(newQuestion());
+        msg.setText(s("mathT", "حل المسائل عشان المنبّه يقف", "Solve the questions to stop the alarm") + "  (" + solved + "/" + need + ")");
+        in.requestFocus();
+        h.postDelayed(() -> {
+            InputMethodManager im = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (im != null) try { im.showSoftInput(in, InputMethodManager.SHOW_IMPLICIT); } catch (Exception ignored) {}
+        }, 300);
+    }
+
+    /** Two-digit sums/differences or a times table, hard enough to wake the brain. */
+    private String newQuestion() {
+        int k = rnd.nextInt(3);
+        if (k == 0) {
+            int x = 12 + rnd.nextInt(78), y = 12 + rnd.nextInt(78);
+            ans = x + y;
+            return x + " + " + y + " = ?";
+        } else if (k == 1) {
+            int x = 40 + rnd.nextInt(60), y = 11 + rnd.nextInt(28);
+            ans = x - y;
+            return x + " − " + y + " = ?";
+        }
+        int x = 3 + rnd.nextInt(7), y = 6 + rnd.nextInt(8);
+        ans = x * y;
+        return x + " × " + y + " = ?";
+    }
+
+    private void win(String how) {
+        if (done) return;
+        done = true;
+        stopCamera();
+        AlarmKit.missionDone(this, a, how);
+        box.removeAllViews();
+        TextView ok = new TextView(this);
+        ok.setText("✓");
+        ok.setTextSize(96);
+        ok.setTextColor(Color.parseColor("#7BD389"));
+        ok.setGravity(Gravity.CENTER);
+        box.addView(ok, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        msg.setText(s("winT", "صباح الخير! قوم اتوضّى وصلّي الفجر", "Good morning! Go make wudu and pray Fajr"));
+        alt.setVisibility(View.GONE);
+        h.postDelayed(() -> { openApp(); finish(); }, 1800);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(code, perms, res);
+        if (code != REQ_CAM || done) return;
+        if (res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED && !mathMode) openCamera();
+        else startMath();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (scan != null) try { scan.resume(); } catch (Throwable ignored) {}
+    }
+
+    @Override
+    protected void onPause() {
+        if (scan != null) try { scan.pause(); } catch (Throwable ignored) {}
+        super.onPause();
     }
 
     private void tick() {
@@ -134,11 +382,12 @@ public class AlarmActivity extends Activity {
     }
 
     @Override
-    public void onBackPressed() { /* Back does nothing: choose Stop or Snooze. */ }
+    public void onBackPressed() { /* Back does nothing: choose Stop or Snooze (or solve the mission). */ }
 
     @Override
     protected void onDestroy() {
         h.removeCallbacksAndMessages(null);
+        stopCamera();
         if (cur != null && cur.get() == this) cur = null;
         super.onDestroy();
     }

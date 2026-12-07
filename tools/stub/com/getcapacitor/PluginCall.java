@@ -1,0 +1,1 @@
+package com.getcapacitor;public class PluginCall{public JSArray getArray(String n,JSArray d){return d;}public String getString(String n,String d){return d;}public Integer getInt(String n,Integer d){return d;}public JSObject getObject(String n,JSObject d){return d;}public void resolve(JSObject o){}public void resolve(){}public void reject(String m){}}

@@ -1,0 +1,3 @@
+package android.content;public class Intent{public static final int FLAG_ACTIVITY_NEW_TASK=1,FLAG_ACTIVITY_NO_USER_ACTION=2,FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS=4;public static final String ACTION_VIEW="";
+public Intent(){}public Intent(String a){}public Intent(String a,android.net.Uri u){}public Intent(Context c,Class<?> k){}public Intent(String a,android.net.Uri u,Context c,Class<?> k){}
+public Intent setAction(String a){return this;}public String getAction(){return null;}public Intent putExtra(String k,String v){return this;}public Intent putExtra(String k,boolean v){return this;}public String getStringExtra(String k){return null;}public boolean getBooleanExtra(String k,boolean d){return d;}public Intent addFlags(int f){return this;}}

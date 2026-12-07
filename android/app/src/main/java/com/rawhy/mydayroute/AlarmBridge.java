@@ -9,11 +9,13 @@ import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.ActivityCallback;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import androidx.activity.result.ActivityResult;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** JS side of the real alarms. sync({alarms}) replaces the whole set; status(); openSettings({which}); test({sec}); last(). */
+/** JS side of the real alarms. sync({alarms}) replaces the whole set; status(); openSettings({which}); test({sec}); last(); scan(); fjLog(). */
 @CapacitorPlugin(name = "AlarmBridge")
 public class AlarmBridge extends Plugin {
 
@@ -77,9 +79,48 @@ public class AlarmBridge extends Plugin {
             a.put("snooze", call.getString("snooze", "Snooze"));
             a.put("snz", 5);
             a.put("link", "");
+            // v247: extra fields (e.g. a Fajr mission test: mission, codes, mn and its labels)
+            JSObject ex = call.getObject("extra", null);
+            if (ex != null) {
+                java.util.Iterator<String> it = ex.keys();
+                while (it.hasNext()) { String k = it.next(); if (!"id".equals(k) && !"at".equals(k)) a.put(k, ex.get(k)); }
+            }
             AlarmKit.put(getContext(), a);
             call.resolve();
         } catch (Exception e) { call.reject("test failed"); }
+    }
+
+    /** v247 Fajr missions: register a code. Opens ScanActivity, resolves {text, format} or {cancel:true[, denied:true]}. */
+    @PluginMethod
+    public void scan(PluginCall call) {
+        Intent i = new Intent(getContext(), ScanActivity.class);
+        i.putExtra("title", call.getString("title", null));
+        i.putExtra("cancel", call.getString("cancel", null));
+        startActivityForResult(call, i, "scanDone");
+    }
+
+    @ActivityCallback
+    private void scanDone(PluginCall call, ActivityResult res) {
+        if (call == null) return;
+        JSObject r = new JSObject();
+        Intent d = res.getData();
+        if (res.getResultCode() == android.app.Activity.RESULT_OK && d != null && d.getStringExtra("text") != null) {
+            r.put("text", d.getStringExtra("text"));
+            r.put("format", d.getStringExtra("format"));
+        } else {
+            r.put("cancel", true);
+            if (d != null && d.getBooleanExtra("denied", false)) r.put("denied", true);
+        }
+        call.resolve(r);
+    }
+
+    /** v247: days the Fajr mission was solved, {log:{"YYYY-MM-DD": ms}}, plus how the last one was solved (qr/math). */
+    @PluginMethod
+    public void fjLog(PluginCall call) {
+        JSObject r = new JSObject();
+        try { r.put("log", new JSObject(AlarmKit.sp(getContext()).getString("fjlog", "{}"))); } catch (Exception e) { r.put("log", new JSObject()); }
+        r.put("how", AlarmKit.sp(getContext()).getString("fjhow", ""));
+        call.resolve(r);
     }
 
     /** The link of the alarm stopped last and when, so the app can react (e.g. ask «صحيت؟»). */

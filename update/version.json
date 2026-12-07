@@ -1,10 +1,10 @@
 {
- "v": 246,
- "note": "Phone updates download in the background: once the download starts, the button says «Hide», so you can keep using the app while a small pill at the top shows the progress. «Later» before downloading still means not now.",
- "note_ar": "تحديثات الموبايل بتتنزّل في الخلفية: أول ما التنزيل يبدأ الزرار بيبقى «إخفاء»، فتكمّل استخدام التطبيق وشريط صغير فوق بيبيّن التقدّم. و«لاحقاً» قبل التنزيل معناها مش دلوقتي.",
- "apk": 252,
- "apk_note": "Widgets: next prayer and Yawmi widgets fit at normal sizes (the countdown no longer gets cut), the clock shows the date, countdowns and tasks scroll, and a calmer look without the glowing colors.",
- "apk_note_ar": "الويدجت: الصلاة الجاية وويدجت يومي بقوا مظبوطين في المقاس العادي (العداد مبقاش بيتقص)، الساعة بتبين التاريخ، العدادات والمهام بتتمرر، وشكل أهدى من غير الألوان المنورة.",
+ "v": 247,
+ "note": "New: Fajr alarm with a mission. It won’t stop until you scan your prayer-mat code (or solve math), then asks «Are you awake?» 5 minutes later. You get a Fajr streak in Faith → Prayers. Needs the new app (APK).",
+ "note_ar": "جديد: منبّه الفجر بمهمة. مش هيقف غير لما تمسح كود سجادة الصلاة (أو تحل مسائل)، وبعدها بـ 5 دقايق يسألك «صاحي؟». وبقى عندك سلسلة للفجر في الإيمانيات ← الصلوات. محتاج التطبيق الجديد (APK).",
+ "apk": 296,
+ "apk_note": "Fajr alarm with a mission: the alarm screen has no Stop or Snooze. Scan one of your codes (QR or barcode, several allowed) or solve math to stop it. Also a scanner to register codes.",
+ "apk_note_ar": "منبّه الفجر بمهمة: شاشة المنبّه مفيهاش إيقاف ولا غفوة. امسح كود من أكوادك (QR أو باركود، وممكن أكتر من واحد) أو حل مسائل عشان يقف. وفيه ماسح لتسجيل الأكواد.",
  "desk": 6,
  "desk_note": "Updates now install from inside the app: tap «Update now» and Yawmi updates itself and reopens. The empty menu bar on Alt is gone too.",
  "desk_note_ar": "التحديثات بقت بتتثبّت من جوه التطبيق: دوس «حدّث دلوقتي» ويومي يحدّث نفسه ويفتح تاني. والشريط الفاضي اللي بيظهر بـ Alt اتشال كمان."

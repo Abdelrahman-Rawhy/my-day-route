@@ -1,0 +1,3 @@
+package android.view;public class View{public static final int LAYOUT_DIRECTION_RTL=1,LAYOUT_DIRECTION_LTR=0,VISIBLE=0,GONE=8,TEXT_DIRECTION_LTR=3;public View(android.content.Context c){}
+public void setLayoutDirection(int d){}public void setVisibility(int v){}public void setOnClickListener(OnClickListener l){}public void setPadding(int a,int b,int c,int d){}public void setBackground(android.graphics.drawable.Drawable d){}public void setBackgroundColor(int c){}public void setClipToOutline(boolean b){}public void setTextDirection(int d){}public final boolean requestFocus(){return true;}public void setLayoutParams(ViewGroup.LayoutParams p){}
+public interface OnClickListener{void onClick(View v);}}

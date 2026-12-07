@@ -1,0 +1,1 @@
+package com.journeyapps.barcodescanner;public class DecoratedBarcodeView extends android.widget.FrameLayout{public DecoratedBarcodeView(android.content.Context c){super(c);}public void setStatusText(String t){}public void decodeContinuous(BarcodeCallback cb){}public void decodeSingle(BarcodeCallback cb){}public void resume(){}public void pause(){}}

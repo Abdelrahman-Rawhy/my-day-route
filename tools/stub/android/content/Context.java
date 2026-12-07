@@ -1,0 +1,2 @@
+package android.content;public abstract class Context{public static final int MODE_PRIVATE=0;public static final String ALARM_SERVICE="",NOTIFICATION_SERVICE="",KEYGUARD_SERVICE="",INPUT_METHOD_SERVICE="";
+public Object getSystemService(String n){return null;}public SharedPreferences getSharedPreferences(String n,int m){return null;}public android.content.res.Resources getResources(){return null;}public void startActivity(Intent i){}public String getPackageName(){return "";}public int checkSelfPermission(String p){return 0;}}

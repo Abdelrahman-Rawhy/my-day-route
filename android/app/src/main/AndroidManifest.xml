@@ -132,7 +132,10 @@
         </receiver>
         <activity android:name=".AlarmActivity" android:exported="false" android:showWhenLocked="true" android:turnScreenOn="true"
             android:excludeFromRecents="true" android:launchMode="singleInstance" android:taskAffinity="com.rawhy.mydayroute.alarm"
-            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" />
+            android:theme="@android:style/Theme.DeviceDefault.NoActionBar.Fullscreen" android:hardwareAccelerated="true" />
+        <!-- v247 Fajr missions: register a QR / barcode -->
+        <activity android:name=".ScanActivity" android:exported="false" android:screenOrientation="portrait"
+            android:hardwareAccelerated="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
     </application>
 
     <!-- Permissions -->
