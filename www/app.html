@@ -5052,7 +5052,7 @@ function khatmaHtml(){const K=kh();if(!QD)quranData().then(()=>{if(fTab==='quran
  const st=P.late>1?`<div class="kh-st late">${dzL('عليك ورد '+arDays(P.late-1)+' متأخر','You are '+(P.late-1)+' day'+(P.late>2?'s':'')+' behind')}</div>`:todayDone?`<div class="kh-st ok">${P.done>P.due?dzL('متقدم '+arDays(P.done-P.due),'Ahead by '+(P.done-P.due)+' day'+(P.done-P.due>1?'s':'')):dzL('خلّصت ورد النهارده ✓','Today’s portion done ✓')}</div>`:`<div class="kh-st ok">${dzL('في الميعاد','On track')}</div>`;
  let card;
  if(P.done>=P.tot)card='';
- else if(todayDone)card=`<div class="card kh-day done"><h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('ورد النهارده خلص، ما شاء الله','Today’s portion is done, MashaAllah')}</span></h3><p class="sub">${dzL('ورد بكرة: ','Tomorrow: ')}${khRange(P.a(i0),P.end(i0))}</p><div class="kh-acts"><button class="btn ghost" onclick="khDay(1)">${ic('plus',15)}${dzL('اقرأ ورد بكرة دلوقتي','Read tomorrow’s now')}</button><button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('افتح ورد بكرة','Open tomorrow’s portion')}</button></div></div>`;
+ else if(todayDone)card=`<div class="card kh-day done"><h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('ورد النهارده خلص، ما شاء الله','Today’s portion is done, MashaAllah')}</span></h3><p class="sub">${dzL('ورد بكرة: ','Tomorrow: ')}${khRange(P.a(i0),P.end(i0))}</p><div class="kh-acts"><button class="btn ghost" onclick="khDay(1)">${ic('check',15)}${dzL('قريت ورد بكرة كمان','I read tomorrow’s too')}</button><button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('افتح ورد بكرة','Open tomorrow’s portion')}</button></div></div>`;
  else{const a=P.a(i0),b=P.end(i0),n=P.late;card=`<div class="card kh-day"><h3><span class="ico c-amber">${ic('book',18)}</span><span class="sp">${n>1?dzL('ورد اليوم '+(i0+1)+' (متأخر)','Day '+(i0+1)+' (late)'):dzL('ورد النهارده','Today’s portion')}</span><small>${dzL('اليوم ','Day ')+(i0+1)+dzL(' من ',' of ')+P.tot}</small></h3>
   ${khAy(a,b,P.ay&&P.ay(i0))||`<p class="kh-rg">${khRange(a,b)}</p>`}${n>1?`<p class="sub kh-late">${dzL('عليك كمان '+arDays(n-1)+' لحد النهارده: ','Also due up to today: ')+khRange(P.a(i0+1),P.end(Math.min(P.tot,P.due)-1))}</p>`:''}
   <button class="btn wide kh-big" onclick="khDay(1)">${ic('check',18)}${dzL('خلّصت الورد ده','I finished this portion')}</button>
@@ -6244,7 +6244,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=261;
+const APP_VERSION=262;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}

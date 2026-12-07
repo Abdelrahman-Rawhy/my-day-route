@@ -1,7 +1,7 @@
 {
- "v": 261,
- "note": "Khatma days: the grid now starts at a round number (1–30, 11–40 …), so the checks match the day count.",
- "note_ar": "أيام الختمة: المربعات بقت تبدأ من رقم مدوّر (1–30، 11–40 …)، فعدد العلامات يطابق عدد الأيام.",
+ "v": 262,
+ "note": "Khatma: «Read tomorrow’s now» is now «I read tomorrow’s too», because it marks tomorrow as done. «Open tomorrow’s portion» opens the Mushaf.",
+ "note_ar": "الختمة: زرار «اقرأ ورد بكرة دلوقتي» بقى اسمه «قريت ورد بكرة كمان» لأنه بيعلّم بكرة إنه خلص. و«افتح ورد بكرة» بيفتح المصحف.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",
