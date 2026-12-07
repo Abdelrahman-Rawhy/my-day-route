@@ -139,11 +139,14 @@ public class ApkUpdater extends Plugin {
         }).start();
     }
 
-    /** Background updates on/off (default on). */
+    /** Background updates on/off (default on); wifiOnly = only download on Wi-Fi. */
     @PluginMethod
     public void setAuto(PluginCall call) {
         boolean on = Boolean.TRUE.equals(call.getBoolean("on", true));
-        SelfUpdate.prefs(getContext()).edit().putBoolean("auto", on).apply();
+        android.content.SharedPreferences.Editor e = SelfUpdate.prefs(getContext()).edit().putBoolean("auto", on);
+        Boolean wifi = call.getBoolean("wifiOnly", null); // v248: «use mobile data for updates» off
+        if (wifi != null) e.putBoolean("wifiOnly", wifi);
+        e.apply();
         SelfUpdate.schedule(getContext());
         call.resolve();
     }

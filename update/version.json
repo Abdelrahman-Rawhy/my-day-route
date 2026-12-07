@@ -1,10 +1,10 @@
 {
- "v": 247,
- "note": "New: Fajr alarm with a mission. It won’t stop until you scan your prayer-mat code (or solve math), then asks «Are you awake?» 5 minutes later. You get a Fajr streak in Faith → Prayers. Needs the new app (APK).",
- "note_ar": "جديد: منبّه الفجر بمهمة. مش هيقف غير لما تمسح كود سجادة الصلاة (أو تحل مسائل)، وبعدها بـ 5 دقايق يسألك «صاحي؟». وبقى عندك سلسلة للفجر في الإيمانيات ← الصلوات. محتاج التطبيق الجديد (APK).",
- "apk": 296,
- "apk_note": "Fajr alarm with a mission: the alarm screen has no Stop or Snooze. Scan one of your codes (QR or barcode, several allowed) or solve math to stop it. Also a scanner to register codes.",
- "apk_note_ar": "منبّه الفجر بمهمة: شاشة المنبّه مفيهاش إيقاف ولا غفوة. امسح كود من أكوادك (QR أو باركود، وممكن أكتر من واحد) أو حل مسائل عشان يقف. وفيه ماسح لتسجيل الأكواد.",
+ "v": 248,
+ "note": "New in Settings → About: «Use mobile data for updates» and «Use mobile data for Quran audio». Turn them off and Yawmi only downloads updates on Wi-Fi, and asks before playing recitation on mobile data. If you update by hand on mobile data, it tells you the update size first.",
+ "note_ar": "جديد في الإعدادات ← حول التطبيق: «استخدم باقة النت للتحديثات» و«استخدم باقة النت لتلاوة القرآن». لو قفلتهم، يومي هينزّل التحديثات على الواي فاي بس، وهيسألك قبل ما يشغّل التلاوة على باقة النت. ولو حدّثت بإيدك وإنت على الباقة، هيقولك حجم التحديث الأول.",
+ "apk": 297,
+ "apk_note": "Background updates can now wait for Wi-Fi: turn off «Use mobile data for updates» in Settings → About. Also includes the Fajr alarm with a mission.",
+ "apk_note_ar": "التحديثات في الخلفية بقت ممكن تستنى الواي فاي: اقفل «استخدم باقة النت للتحديثات» من الإعدادات ← حول التطبيق. وفيها كمان منبّه الفجر بالمهمة.",
  "desk": 6,
  "desk_note": "Updates now install from inside the app: tap «Update now» and Yawmi updates itself and reopens. The empty menu bar on Alt is gone too.",
  "desk_note_ar": "التحديثات بقت بتتثبّت من جوه التطبيق: دوس «حدّث دلوقتي» ويومي يحدّث نفسه ويفتح تاني. والشريط الفاضي اللي بيظهر بـ Alt اتشال كمان."

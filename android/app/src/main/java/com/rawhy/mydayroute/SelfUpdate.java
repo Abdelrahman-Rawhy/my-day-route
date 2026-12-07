@@ -59,7 +59,21 @@ public final class SelfUpdate {
         return new File(dir, "Yawmi.apk");
     }
 
-    /** Every ~6 hours with a network connection; survives reboots. */
+    /** v248 (Rajol): «use mobile data for updates» off = background updates only on Wi-Fi (unmetered). */
+    static boolean wifiOnly(Context c) {
+        return prefs(c).getBoolean("wifiOnly", false);
+    }
+
+    static boolean metered(Context c) {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) c.getSystemService(Context.CONNECTIVITY_SERVICE);
+            return cm != null && cm.isActiveNetworkMetered();
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Every ~6 hours with a network connection (Wi-Fi only when set); survives reboots. */
     static void schedule(Context c) {
         JobScheduler js = (JobScheduler) c.getSystemService(Context.JOB_SCHEDULER_SERVICE);
         if (js == null) return;
@@ -67,9 +81,15 @@ public final class SelfUpdate {
             js.cancel(JOB_ID);
             return;
         }
-        for (JobInfo j : js.getAllPendingJobs()) if (j.getId() == JOB_ID) return;
+        boolean wifi = wifiOnly(c);
+        for (JobInfo j : js.getAllPendingJobs()) {
+            if (j.getId() != JOB_ID) continue;
+            // v248: keep the job only if its network rule still matches the «use mobile data» setting
+            if ((j.getNetworkType() == JobInfo.NETWORK_TYPE_UNMETERED) == wifi) return;
+            js.cancel(JOB_ID);
+        }
         JobInfo.Builder b = new JobInfo.Builder(JOB_ID, new ComponentName(c, UpdateJob.class))
-            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+            .setRequiredNetworkType(wifi ? JobInfo.NETWORK_TYPE_UNMETERED : JobInfo.NETWORK_TYPE_ANY)
             .setPeriodic(6 * 60 * 60 * 1000L)
             .setPersisted(true);
         if (Build.VERSION.SDK_INT >= 26) b.setRequiresBatteryNotLow(true);
@@ -171,6 +191,7 @@ public final class SelfUpdate {
     static void runCheck(Context c) {
         try {
             if (!autoOn(c)) return;
+            if (wifiOnly(c) && metered(c)) return; // v248: Wi-Fi only, and we're on mobile data now
             int want = latestApk();
             long have = installedCode(c);
             if (want <= 0 || have >= want) return;
