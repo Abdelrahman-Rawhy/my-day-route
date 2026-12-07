@@ -1,7 +1,7 @@
 {
- "v": 260,
- "note": "Windows app: voice notes now get written out on the computer (offline Whisper). Mushaf: smooth green bands on your portion's first and last verses.",
- "note_ar": "برنامج الويندوز: الملاحظات الصوتية بقت بتتكتب على الكمبيوتر (Whisper من غير نت). المصحف: شريط أخضر ناعم على أول وآخر آية في وردك.",
+ "v": 261,
+ "note": "Khatma days: the grid now starts at a round number (1–30, 11–40 …), so the checks match the day count.",
+ "note_ar": "أيام الختمة: المربعات بقت تبدأ من رقم مدوّر (1–30، 11–40 …)، فعدد العلامات يطابق عدد الأيام.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",
