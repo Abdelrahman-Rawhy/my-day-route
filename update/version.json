@@ -1,7 +1,7 @@
 {
- "v": 251,
- "note": "Fajr alarm: you can now set it 10, 20 or 30 minutes before the adhan. With the new app (APK), you can register your prayer mat with a photo instead of a code, and the volume buttons can’t silence the mission alarm anymore. The alarm screen now shows a stopwatch, and the Fajr card tells you how long you took to wake up.",
- "note_ar": "منبّه الفجر: ممكن دلوقتي تخليه قبل الأذان بـ 10 أو 20 أو 30 دقيقة. ومع التطبيق الجديد (APK) تقدر تسجّل المصلية بصورة بدل الكود، وزراير الصوت مابقتش تسكّت منبّه المهمة. وشاشة المنبّه بقى فيها ساعة إيقاف، وكارت الفجر بيقولك صحيت في قد إيه.",
+ "v": 252,
+ "note": "Khatma fix: starting from a juz, page or ayah now works when you type Arabic digits (٢ used to count as 1). Tap any day in Khatma days to read it, mark up to it as done, or move back, and see all days. The real number of days shows before you start.",
+ "note_ar": "إصلاح الختمة: البدء من جزء أو صفحة أو آية بقى شغال لو كتبت الأرقام بالعربي (٢ كانت بتتحسب 1). اضغط على أي يوم في «أيام الختمة» تقرأ ورده أو تسجّل لحد هناك أو ترجع له، وتقدر تعرض كل الأيام. وعدد الأيام الحقيقي بيظهر قبل ما تبدأ.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",
