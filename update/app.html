@@ -502,7 +502,7 @@ body.reading .nav,body.reading .fab{display:none!important}
 .qr-no{text-align:center;font-family:Amiri,serif;color:#8a6a2f;font-size:14px;padding-bottom:2px}
 .qr-sh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 2px;padding:4px 12px;border:2px solid #C9A45C;border-radius:10px;background:linear-gradient(180deg,#F3E6C4,#E9D6A6);font-family:Amiri,serif;color:#5b4416;font-size:.55em;line-height:1.6}.qr-sh b{font-size:1.5em}
 .qr-basm{text-align:center;margin:2px 0;color:#3a2c10}
-.qa{border-radius:6px;transition:background .25s}.qa .ano{color:#a0782a;font-size:.85em}.qa.qmark{background:rgba(52,211,153,.22)}.qa.qhl{background:rgba(201,164,92,.32)}.qkhs.ayn b,.qkhe.ayn b{outline:2px solid var(--gold,#C9A45C);border-radius:50%}
+.qa{border-radius:6px;transition:background .25s}.qa .ano{color:#a0782a;font-size:.85em}.qa.qmark{background:rgba(52,211,153,.22)}.qa.qhl{background:rgba(201,164,92,.32)}.qkhs.ayn b,.qkhe.ayn b{outline:2px solid var(--gold,#C9A45C);border-radius:50%}#qrInner .qa.qkhs,#qrInner .qa.qkhe{--khg:rgba(52,211,153,.26);background:var(--khg);box-shadow:5px 0 0 var(--khg),-5px 0 0 var(--khg);border-radius:0}html.light #qrInner .qa.qkhs,html.light #qrInner .qa.qkhe{--khg:rgba(22,163,74,.18)}
 .qr-bot{display:flex;gap:8px;margin-top:8px}.qr-bot .btn{flex:1;padding:10px 6px;font-size:13px}
 html.light .qreader{background:#efe9da}html.light .qr-t b{color:#3a2c10}
 .adk-x summary{font-size:14px!important;padding:12px 4px;min-height:44px;display:flex;align-items:center;gap:6px;margin:-4px -4px 0;border-radius:12px;-webkit-tap-highlight-color:transparent}.adk-x summary:active{background:rgba(34,211,238,.08)}.adk-x summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 4px;transition:transform .2s}.adk-x[open] summary::before{transform:rotate(-135deg);margin-bottom:-2px}
@@ -4507,8 +4507,9 @@ function ayahMenu(n,a){qFonts();if(!window._qvA||window._qvA[0]!==n||window._qvA
  P.innerHTML=`<div class="va-h"><h3>${qvRef(n,a)}</h3><button class="iconbtn va-star ${st?'on':''}" onclick="qvStar()" aria-label="${dzL('نجمة','Star')}">${ic('star',18)}</button><button class="iconbtn" onclick="qvShare()" aria-label="${dzL('مشاركة','Share')}">${ic('share',17)}</button></div>
  <div class="sub">${dzL('صفحة '+pg+' · الجزء '+QD.c[n-1][4][a-1],'Page '+pg+' · Juz '+QD.c[n-1][4][a-1])}</div>
  ${onPage?'':`<div class="va-tx selok" style="font-family:'${qvFont()}',serif">${esc(QD.c[n-1][2][a-1])} <span class="ano">﴿${a}﴾</span></div>`}
+ ${(()=>{const K=kh(),KPp=K.plan&&KP();if(!KPp||KPp.done>=KPp.tot)return'';const H=window._khHl,i=H&&H.i>=KPp.done?H.i:KPp.done;return `<button class="btn wide kh-big" style="margin-top:12px" onclick="closeAsk();khDay(${i-KPp.done+1})">${ic('check',18)}${dzL('خلّصت الورد ده (اليوم '+(i+1)+')','Complete this day (day '+(i+1)+')')}</button>`})()}
  <div class="va-grp" style="margin-top:12px">${bm}</div>${play}${tf}
- <div class="va-grp">${row('qvNote()','pen','c-amber',note?dzL('الملاحظة','Note'):dzL('ملاحظة','Notes'),note?esc(note.t).slice(0,80):dzL('اكتب حاجة عن الآية دي','Write something about this ayah'))}${row(`qSave(${n},${a})`,'book','c-green',dzL('احفظ مكاني هنا','Save my place here'),dzL('الختمة هتكمّل من هنا','Your khatma continues from here'))}${row(`qCopy(${n},${a})`,'clipboard','c-blue',T('Copy ayah'),'')}</div>`;
+ <div class="va-grp">${row('qvNote()','pen','c-amber',note?dzL('الملاحظة','Note'):dzL('ملاحظة','Notes'),note?esc(note.t).slice(0,80):dzL('اكتب حاجة عن الآية دي','Write something about this ayah'))}${row(`qSave(${n},${a})`,'book','c-green',dzL('احفظ مكاني هنا','Save my place here'),kh().plan?dzL('علامة بس، الورد بيتعلّم بزرار خلّصت','Just a mark. Days are marked with the finish button'):dzL('الختمة هتكمّل من هنا','Your khatma continues from here'))}${row(`qCopy(${n},${a})`,'clipboard','c-blue',T('Copy ayah'),'')}</div>`;
  document.getElementById('askSheet').classList.add('on')}
 function qvRepaint(){if(document.getElementById('qReader')&&document.getElementById('qReader').classList.contains('on'))qvMarks();if(fTab==='mushaf'&&typeof renderFaith==='function'&&!document.body.classList.contains('reading'))renderFaith()}
 function qvStar(){const [s,a]=window._qvA,L=qvStars(),i=L.findIndex(x=>x.s===s&&x.a===a);if(i>=0){L.splice(i,1);toast(dzL('اتشالت النجمة','Star removed'),'star')}else{L.push({s,a,at:today()});toast(dzL('اتحطت في المميّزة بنجمة','Added to starred'),'star')}save();buzz();ayahMenu(s,a);qvRepaint()}
@@ -6218,7 +6219,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=257;
+const APP_VERSION=258;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
