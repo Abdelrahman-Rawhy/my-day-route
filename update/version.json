@@ -5,7 +5,7 @@
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",
- "desk": 6,
- "desk_note": "Updates now install from inside the app: tap «Update now» and Yawmi updates itself and reopens. The empty menu bar on Alt is gone too.",
- "desk_note_ar": "التحديثات بقت بتتثبّت من جوه التطبيق: دوس «حدّث دلوقتي» ويومي يحدّث نفسه ويفتح تاني. والشريط الفاضي اللي بيظهر بـ Alt اتشال كمان."
+ "desk": 7,
+ "desk_note": "Voice notes now get written out on the computer, offline. The first time, it downloads the speech engine once (about 190 MB).",
+ "desk_note_ar": "الملاحظات الصوتية بقت بتتكتب على الكمبيوتر من غير نت. أول مرة بس هينزّل محرك الكتابة (حوالي 190 ميجا)."
 }
