@@ -1,7 +1,7 @@
 {
- "v": 262,
- "note": "Khatma: «Read tomorrow’s now» is now «I read tomorrow’s too», because it marks tomorrow as done. «Open tomorrow’s portion» opens the Mushaf.",
- "note_ar": "الختمة: زرار «اقرأ ورد بكرة دلوقتي» بقى اسمه «قريت ورد بكرة كمان» لأنه بيعلّم بكرة إنه خلص. و«افتح ورد بكرة» بيفتح المصحف.",
+ "v": 263,
+ "note": "Khatma: today’s day no longer shows as late (red) in the days grid, and the ring is on today. Tomorrow’s portion shows its verses, and the buttons are shorter: «Open in Mushaf» and «Read it, mark done».",
+ "note_ar": "الختمة: يوم النهارده مابقاش بيظهر متأخر (أحمر) في المربعات، والدايرة بقت على النهارده. ورد بكرة بيظهر بالآيات، والزراير بقت أقصر: «افتحه في المصحف» و«قريته، علّمه خلص».",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",

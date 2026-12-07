@@ -5052,13 +5052,13 @@ function khatmaHtml(){const K=kh();if(!QD)quranData().then(()=>{if(fTab==='quran
  const st=P.late>1?`<div class="kh-st late">${dzL('عليك ورد '+arDays(P.late-1)+' متأخر','You are '+(P.late-1)+' day'+(P.late>2?'s':'')+' behind')}</div>`:todayDone?`<div class="kh-st ok">${P.done>P.due?dzL('متقدم '+arDays(P.done-P.due),'Ahead by '+(P.done-P.due)+' day'+(P.done-P.due>1?'s':'')):dzL('خلّصت ورد النهارده ✓','Today’s portion done ✓')}</div>`:`<div class="kh-st ok">${dzL('في الميعاد','On track')}</div>`;
  let card;
  if(P.done>=P.tot)card='';
- else if(todayDone)card=`<div class="card kh-day done"><h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('ورد النهارده خلص، ما شاء الله','Today’s portion is done, MashaAllah')}</span></h3><p class="sub">${dzL('ورد بكرة: ','Tomorrow: ')}${khRange(P.a(i0),P.end(i0))}</p><div class="kh-acts"><button class="btn ghost" onclick="khDay(1)">${ic('check',15)}${dzL('قريت ورد بكرة كمان','I read tomorrow’s too')}</button><button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('افتح ورد بكرة','Open tomorrow’s portion')}</button></div></div>`;
+ else if(todayDone)card=`<div class="card kh-day done"><h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('ورد النهارده خلص، ما شاء الله','Today’s portion is done, MashaAllah')}</span></h3><p class="sub">${dzL('ورد بكرة: ','Tomorrow: ')}${khPortTxt(i0)}</p><div class="kh-acts"><button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('افتحه في المصحف','Open in Mushaf')}</button><button class="btn ghost" onclick="khDay(1)">${ic('check',15)}${dzL('قريته، علّمه خلص','Read it, mark done')}</button></div></div>`;
  else{const a=P.a(i0),b=P.end(i0),n=P.late;card=`<div class="card kh-day"><h3><span class="ico c-amber">${ic('book',18)}</span><span class="sp">${n>1?dzL('ورد اليوم '+(i0+1)+' (متأخر)','Day '+(i0+1)+' (late)'):dzL('ورد النهارده','Today’s portion')}</span><small>${dzL('اليوم ','Day ')+(i0+1)+dzL(' من ',' of ')+P.tot}</small></h3>
   ${khAy(a,b,P.ay&&P.ay(i0))||`<p class="kh-rg">${khRange(a,b)}</p>`}${n>1?`<p class="sub kh-late">${dzL('عليك كمان '+arDays(n-1)+' لحد النهارده: ','Also due up to today: ')+khRange(P.a(i0+1),P.end(Math.min(P.tot,P.due)-1))}</p>`:''}
   <button class="btn wide kh-big" onclick="khDay(1)">${ic('check',18)}${dzL('خلّصت الورد ده','I finished this portion')}</button>
   <div class="kh-acts">${n>1?`<button class="btn ghost" onclick="khDay(${n})">${ic('check',15)}${dzL('خلّصت كل المتأخر ('+n+')','Finished all '+n)}</button>`:''}<button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('اقرأ في المصحف','Read in the Mushaf')}</button></div></div>`}
  const all=window._khAll&&P.tot>30,lo=all?0:Math.max(0,Math.min(Math.floor(Math.max(0,i0-3)/10)*10,Math.ceil((P.tot-30)/10)*10)),hi=all?P.tot:Math.min(P.tot,lo+30);
- const chips=Array.from({length:hi-lo},(_,k)=>{const i=lo+k,c=i<P.done?'d':i<P.due?'l':i===P.due?'t':'';return `<button class="kh-dc ${c}" onclick="khDayOpen(${i})" title="${khRange(P.a(i),P.end(i))}">${i<P.done?'✓':i+1}</button>`}).join('');
+ const chips=Array.from({length:hi-lo},(_,k)=>{const i=lo+k,c=i<P.done?'d':i<P.el?'l':i===Math.max(P.el,P.done)?'t':'';return `<button class="kh-dc ${c}" onclick="khDayOpen(${i})" title="${khRange(P.a(i),P.end(i))}">${i<P.done?'✓':i+1}</button>`}).join('');
  return `<div class="hero"><div class="ring"><svg width="92" height="92"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,.1)" stroke-width="9" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#rg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${238.8*(1-pc)}" transform="rotate(-90 46 46)"/></svg><div class="pct" style="font-size:${String(pTxt).length>3?18:22}px">${pTxt}%</div></div>
  <div style="min-width:0"><h2>${dzL('الختمة رقم ','Khatma #')+((K.done||0)+1)}</h2><p>${khWhere(K.page)}</p>${st}</div></div>
  ${card}
@@ -5107,6 +5107,7 @@ function khBands(){const box=document.querySelector('#qrInner .qlines');if(!box)
   const L=[...box.querySelectorAll('.qkb')];L.forEach((d,i)=>{const pv=L[i-1],nx=L[i+1],near=(a,b)=>a&&b&&Math.abs((parseFloat(a.style.top)+parseFloat(a.style.height))-parseFloat(b.style.top))<2;d.classList.toggle('jt',near(pv,d));d.classList.toggle('jb',near(d,nx))})};
  draw();requestAnimationFrame(draw);try{document.fonts&&document.fonts.ready.then(draw)}catch(e){}}
 window.addEventListener('resize',()=>{clearTimeout(window._kbT);window._kbT=setTimeout(()=>{try{khBands()}catch(e){}},150)});
+function khPortTxt(i){try{if(!QD)throw 0;const r=khPortion(i),nm=x=>S.lang==='ar'?SURAH_AR[x-1]:KH_SEN[x-1];return dzL(nm(r.a[0])+' '+r.a[1]+' لـ '+nm(r.b[0])+' '+r.b[1]+' (صفحة '+r.pa+(r.pb!==r.pa?' لـ '+r.pb:'')+')',nm(r.a[0])+' '+r.a[1]+' to '+nm(r.b[0])+' '+r.b[1]+' (p. '+r.pa+(r.pb!==r.pa?'–'+r.pb:'')+')')}catch(e){const P=KP();return khRange(P.a(i),P.end(i))}}
 function khPortion(i){const P=KP();if(!P)return null;i=Math.max(0,Math.min(P.tot-1,i));const Q=qPages();let a,b;
  if(P.ay){const y=P.ay(i);a=[y[0][0],y[0][1]];b=y[1]?khPrevAy(y[1]):[114,6]}else{a=Q[P.a(i)][0];b=Q[P.end(i)].slice(-1)[0]}
  return{i,a,b,pa:pageOf(a[0],a[1]),pb:pageOf(b[0],b[1])}}
@@ -6244,7 +6245,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=262;
+const APP_VERSION=263;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
