@@ -1,7 +1,7 @@
 {
- "v": 253,
- "note": "Khatma: after you pick a juz, page or ayah, you now see how many days the khatma takes and the finish date before it starts. Arabic digits work in every number box.",
- "note_ar": "الختمة: بعد ما تختار الجزء أو الصفحة أو الآية، هيظهرلك عدد أيام الختمة ويوم ما تخلص قبل ما تبدأ. والأرقام العربي بقت شغالة في كل خانات الأرقام.",
+ "v": 254,
+ "note": "Khatma: «A specific juz» is now a list of all 30 juz, each with its surah and the number of days. Page and ayah show the days too.",
+ "note_ar": "الختمة: «جزء معيّن» بقى قايمة بالـ 30 جزء، وجنب كل جزء السورة وعدد الأيام. والصفحة والآية بيظهر فيهم عدد الأيام كمان.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",
