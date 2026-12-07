@@ -37,6 +37,9 @@ public class ApkUpdater extends Plugin {
             r.put("code", code);
             r.put("name", p.versionName);
             r.put("canInstall", Build.VERSION.SDK_INT < 26 || c.getPackageManager().canRequestPackageInstalls());
+            // v249: result of the last install session (e.g. cancelled by Play Protect), so the app can explain it
+            r.put("lastStatus", SelfUpdate.prefs(c).getInt("lastStatus", -999));
+            r.put("lastMsg", SelfUpdate.prefs(c).getString("lastMsg", ""));
         } catch (Exception e) {
             r.put("code", 0);
         }
