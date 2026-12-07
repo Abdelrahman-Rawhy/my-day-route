@@ -502,7 +502,7 @@ body.reading .nav,body.reading .fab{display:none!important}
 .qr-no{text-align:center;font-family:Amiri,serif;color:#8a6a2f;font-size:14px;padding-bottom:2px}
 .qr-sh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 2px;padding:4px 12px;border:2px solid #C9A45C;border-radius:10px;background:linear-gradient(180deg,#F3E6C4,#E9D6A6);font-family:Amiri,serif;color:#5b4416;font-size:.55em;line-height:1.6}.qr-sh b{font-size:1.5em}
 .qr-basm{text-align:center;margin:2px 0;color:#3a2c10}
-.qa{border-radius:6px;transition:background .25s}.qa .ano{color:#a0782a;font-size:.85em}.qa.qmark{background:rgba(52,211,153,.22)}.qa.qhl{background:rgba(201,164,92,.32)}
+.qa{border-radius:6px;transition:background .25s}.qa .ano{color:#a0782a;font-size:.85em}.qa.qmark{background:rgba(52,211,153,.22)}.qa.qhl{background:rgba(201,164,92,.32)}.qkhs.ayn b,.qkhe.ayn b{outline:2px solid var(--gold,#C9A45C);border-radius:50%}
 .qr-bot{display:flex;gap:8px;margin-top:8px}.qr-bot .btn{flex:1;padding:10px 6px;font-size:13px}
 html.light .qreader{background:#efe9da}html.light .qr-t b{color:#3a2c10}
 .adk-x summary{font-size:14px!important;padding:12px 4px;min-height:44px;display:flex;align-items:center;gap:6px;margin:-4px -4px 0;border-radius:12px;-webkit-tap-highlight-color:transparent}.adk-x summary:active{background:rgba(34,211,238,.08)}.adk-x summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 4px;transition:transform .2s}.adk-x[open] summary::before{transform:rotate(-135deg);margin-bottom:-2px}
@@ -4310,7 +4310,7 @@ function qListHtml(){const q=qSearch.trim();if(!q){let h='';for(let j=1;j<=30;j+
   SURAH_AR.forEach((n,i)=>{if(QD.c[i][4][0]===j)h+=qRowHtml(i+1,n)})}return h}
  return SURAH_AR.map((n,i)=>[i+1,n]).filter(([i,n])=>n.includes(q)||String(i)===q).map(([i,n])=>qRowHtml(i,n)).join('')}
 function qWirdHtml(){const K=kh();if(K.page>=604)return '';const qp=dayRec().qp||0,tg=khTarget(),a=Math.max(1,K.page-qp+1),b=Math.min(604,K.page-qp+tg),done=qp>=tg,nx=Math.min(604,K.page+1);
- return `<button class="card q-cont q-wird" onclick="openPage(${nx})"><span class="ico c-amber">${ic('target',20)}</span><span style="flex:1;text-align:start;min-width:0"><b>${done?dzL('خلّصت ورد النهارده','Today’s wird is done'):dzL('ورد النهارده','Today’s wird')}</b><i>${dzL('من صفحة '+a+' لصفحة '+b,'Pages '+a+' to '+b)} · ${dzL('قرأت '+Math.min(qp,tg)+' من '+tg,'read '+Math.min(qp,tg)+' of '+tg)}</i><span class="q-wbar"><span style="width:${Math.min(100,qp/tg*100)}%"></span></span></span>${ic('chevron',16)}</button>`}
+ return `<button class="card q-cont q-wird" onclick="${K.plan?'khRead(KP().done>=KP().tot?KP().tot-1:KP().done)':'openPage('+nx+')'}"><span class="ico c-amber">${ic('target',20)}</span><span style="flex:1;text-align:start;min-width:0"><b>${done?dzL('خلّصت ورد النهارده','Today’s wird is done'):dzL('ورد النهارده','Today’s wird')}</b><i>${dzL('من صفحة '+a+' لصفحة '+b,'Pages '+a+' to '+b)} · ${dzL('قرأت '+Math.min(qp,tg)+' من '+tg,'read '+Math.min(qp,tg)+' of '+tg)}</i><span class="q-wbar"><span style="width:${Math.min(100,qp/tg*100)}%"></span></span></span>${ic('chevron',16)}</button>`}
 function qBM(){const P=qPos();P.bm=P.bm||[];return P.bm}
 function qBmHtml(){const L=qBM();if(!L.length)return '';return `<div class="card q-bms"><div class="q-bmh"><span class="ico c-pink">${ic('heart',16)}</span><b>${dzL('أماكن محفوظة','Saved places')}</b></div>${L.slice().reverse().map(x=>`<div class="q-bm"><button class="q-bmo" onclick="openPage(${x.pg})"><b>${dzL('صفحة '+x.pg,'Page '+x.pg)}</b><i>${SURAH_AR[x.s-1]}، ${dzL('آية '+x.a,'ayah '+x.a)}</i></button><button class="iconbtn sm" onclick="qBmDel(${x.pg})" aria-label="remove">${ic('x',15)}</button></div>`).join('')}</div>`}
 function qBmAdd(s,a,pg){const L=qBM(),i=L.findIndex(x=>x.pg===pg);if(i>=0)L.splice(i,1);L.push({s,a,pg,at:today()});if(L.length>30)L.shift()}
@@ -4331,7 +4331,7 @@ async function openPage(p,hl){qFonts();try{await quranData()}catch(e){toast(T('C
   <div class="qa-bar" id="qaBar" onclick="qrChromeKeep()"></div><div class="qr-bot qr-nav" onclick="qrChromeKeep()"><button class="qb" id="qrBackB" onclick="qrBackGo()" disabled aria-label="${dzL('ارجع للصفحة اللي كنت فيها','Back to where you were')}">${ic('rotate',18)}<i></i></button><div class="qr-sl"><span class="qr-sltip" id="qrSlTip"></span><input type="range" id="qrSl" min="1" max="604" step="1" aria-label="${dzL('الصفحة','Page')}" oninput="qrSlide(this.value)" onchange="qrJump(this.value)"></div><button class="qb save" onclick="qrSaveHere()" aria-label="${T('Save page')}">${ic('bookmark',18)}<i>${dzL('احفظ','Save')}</i></button></div>`;
   document.body.appendChild(R);qrSwipe(document.getElementById('qrStage'));window._smoothReg&&window._smoothReg(R)}
  const _wasOn=R.classList.contains('on'),_from=qrCur0;if(!_wasOn){SFX('up');window._qrBack=null}R.classList.add('on');document.body.classList.add('reading');qrApplyFace();qrTheme();drawPage(hl);if(_wasOn)qrBackPush(_from);else qrBackPaint();trNode&&trNode(R)}
-function closeReader(){try{quStop()}catch(e){}const R=document.getElementById('qReader');if(R&&R.classList.contains('on'))SFX('down');if(R)R.classList.remove('on');document.body.classList.remove('reading');if(fTab==='mushaf')renderFaith()}
+function closeReader(){window._khHl=null;try{quStop()}catch(e){}const R=document.getElementById('qReader');if(R&&R.classList.contains('on'))SFX('down');if(R)R.classList.remove('on');document.body.classList.remove('reading');if(fTab==='mushaf')renderFaith()}
 function pageHtml(p){const L=qPages()[p];let h='';L.forEach(([s,a])=>{const c=QD.c[s-1];
   if(a===1){h+=`<div class="qr-sh"><span>${c[1]===1?'مكية':'مدنية'}</span><b>سُورَةُ ${SURAH_AR[s-1]}</b><span>${arNum(c[2].length)} آية</span></div>`;if(s!==1&&s!==9)h+=`<div class="qr-basm">بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ</div>`}
   h+=`<span class="qa" data-s="${s}" data-a="${a}">${esc(c[2][a-1])}<span class="ano">﴿${arNum(a)}﴾</span></span> `});return h}
@@ -4347,7 +4347,7 @@ function drawPage(hl){const p=qrCur,P=qPos(),Lp=QD.L&&QD.L[p-1];const L=qPages()
   h+=`<div class="ql ql-${kind}">${row}</div>`});
  inner.innerHTML=`<div class="qlines ${p<=2?'first':''}">${h}</div>`;document.getElementById('qrNo').innerHTML=`<span class="qhz">${qxRubTxt(qxRub(s0,a0))}</span><span class="qpn">${arNum(p)}</span>`;{const sl=document.getElementById('qrSl');if(sl)sl.value=p}if(qPos().sec){const RC={};inner.querySelectorAll('.qa').forEach(x=>{const k=x.dataset.s+':'+x.dataset.a;if(!(k in RC))RC[k]=qxRub(+x.dataset.s,+x.dataset.a)%2;if(RC[k])x.classList.add('qsec')})}
  const mark=(s,a,c)=>inner.querySelectorAll(`.qa[data-s="${s}"][data-a="${a}"]`).forEach(x=>x.classList.add(c));
- if(P.saved&&P.s&&pageOf(P.s,P.a)===p)mark(P.s,P.a,'qmark');if(hl)mark(hl[0],hl[1],'qhl');
+ if(P.saved&&P.s&&pageOf(P.s,P.a)===p)mark(P.s,P.a,'qmark');if(hl)mark(hl[0],hl[1],'qhl');{const KH=window._khHl;if(KH){mark(KH.a[0],KH.a[1],'qhl');mark(KH.a[0],KH.a[1],'qkhs');mark(KH.b[0],KH.b[1],'qhl');mark(KH.b[0],KH.b[1],'qkhe')}}
  qrFit2(p);P.lp=p;save();qrProg();try{qvMarks();quMark();quBarPaint()}catch(e){}}
 function qrFit2(p){const inner=document.getElementById('qrInner'),box=inner.querySelector('.qlines');if(!box)return;const W=inner.clientWidth-4,H=inner.clientHeight,lh=H/15;
  box.style.setProperty('--lh',lh+'px');let fs=Math.min(lh*.6,(qPos().rfs||26)*1.3);box.style.fontSize=fs+'px';box.classList.add('measure');
@@ -5051,11 +5051,11 @@ function khatmaHtml(){const K=kh();if(!QD)quranData().then(()=>{if(fTab==='quran
  const st=P.late>1?`<div class="kh-st late">${dzL('عليك ورد '+arDays(P.late-1)+' متأخر','You are '+(P.late-1)+' day'+(P.late>2?'s':'')+' behind')}</div>`:todayDone?`<div class="kh-st ok">${P.done>P.due?dzL('متقدم '+arDays(P.done-P.due),'Ahead by '+(P.done-P.due)+' day'+(P.done-P.due>1?'s':'')):dzL('خلّصت ورد النهارده ✓','Today’s portion done ✓')}</div>`:`<div class="kh-st ok">${dzL('في الميعاد','On track')}</div>`;
  let card;
  if(P.done>=P.tot)card='';
- else if(todayDone)card=`<div class="card kh-day done"><h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('ورد النهارده خلص، ما شاء الله','Today’s portion is done, MashaAllah')}</span></h3><p class="sub">${dzL('ورد بكرة: ','Tomorrow: ')}${khRange(P.a(i0),P.end(i0))}</p><div class="kh-acts"><button class="btn ghost" onclick="khDay(1)">${ic('plus',15)}${dzL('اقرأ ورد بكرة دلوقتي','Read tomorrow’s now')}</button><button class="btn ghost" onclick="openPage(${Math.min(604,K.page+1)})">${ic('book',15)}${dzL('افتح المصحف','Open Mushaf')}</button></div></div>`;
+ else if(todayDone)card=`<div class="card kh-day done"><h3><span class="ico c-green">${ic('check',18)}</span><span class="sp">${dzL('ورد النهارده خلص، ما شاء الله','Today’s portion is done, MashaAllah')}</span></h3><p class="sub">${dzL('ورد بكرة: ','Tomorrow: ')}${khRange(P.a(i0),P.end(i0))}</p><div class="kh-acts"><button class="btn ghost" onclick="khDay(1)">${ic('plus',15)}${dzL('اقرأ ورد بكرة دلوقتي','Read tomorrow’s now')}</button><button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('افتح ورد بكرة','Open tomorrow’s portion')}</button></div></div>`;
  else{const a=P.a(i0),b=P.end(i0),n=P.late;card=`<div class="card kh-day"><h3><span class="ico c-amber">${ic('book',18)}</span><span class="sp">${n>1?dzL('ورد اليوم '+(i0+1)+' (متأخر)','Day '+(i0+1)+' (late)'):dzL('ورد النهارده','Today’s portion')}</span><small>${dzL('اليوم ','Day ')+(i0+1)+dzL(' من ',' of ')+P.tot}</small></h3>
   ${khAy(a,b,P.ay&&P.ay(i0))||`<p class="kh-rg">${khRange(a,b)}</p>`}${n>1?`<p class="sub kh-late">${dzL('عليك كمان '+arDays(n-1)+' لحد النهارده: ','Also due up to today: ')+khRange(P.a(i0+1),P.end(Math.min(P.tot,P.due)-1))}</p>`:''}
   <button class="btn wide kh-big" onclick="khDay(1)">${ic('check',18)}${dzL('خلّصت الورد ده','I finished this portion')}</button>
-  <div class="kh-acts">${n>1?`<button class="btn ghost" onclick="khDay(${n})">${ic('check',15)}${dzL('خلّصت كل المتأخر ('+n+')','Finished all '+n)}</button>`:''}<button class="btn ghost" onclick="openPage(${a})">${ic('book',15)}${dzL('اقرأ في المصحف','Read in the Mushaf')}</button></div></div>`}
+  <div class="kh-acts">${n>1?`<button class="btn ghost" onclick="khDay(${n})">${ic('check',15)}${dzL('خلّصت كل المتأخر ('+n+')','Finished all '+n)}</button>`:''}<button class="btn ghost" onclick="khRead(${i0})">${ic('book',15)}${dzL('اقرأ في المصحف','Read in the Mushaf')}</button></div></div>`}
  const all=window._khAll&&P.tot>30,lo=all?0:Math.max(0,Math.min(i0-7,P.tot-30)),hi=all?P.tot:Math.min(P.tot,lo+30);
  const chips=Array.from({length:hi-lo},(_,k)=>{const i=lo+k,c=i<P.done?'d':i<P.due?'l':i===P.due?'t':'';return `<button class="kh-dc ${c}" onclick="khDayOpen(${i})" title="${khRange(P.a(i),P.end(i))}">${i<P.done?'✓':i+1}</button>`}).join('');
  return `<div class="hero"><div class="ring"><svg width="92" height="92"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,.1)" stroke-width="9" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#rg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${238.8*(1-pc)}" transform="rotate(-90 46 46)"/></svg><div class="pct" style="font-size:${String(pTxt).length>3?18:22}px">${pTxt}%</div></div>
@@ -5073,7 +5073,7 @@ function khDayOpen(i){const P=KP();if(!P)return;const a=P.a(i),b=P.end(i),dn=i<P
  const it=[{k:'read',label:dzL('اقرأ ورد اليوم ده في المصحف','Read this day in the Mushaf'),icon:'book',c:'amber'}];
  if(!dn)it.push({k:'done',label:i===P.done?dzL('خلّصت الورد ده','I finished this portion'):dzL('خلّصت لحد اليوم ده','Done up to this day'),sub:i===P.done?'':dzL('هيتسجّل '+arDays(i-P.done+1)+' مرة واحدة','Marks '+(i-P.done+1)+' days at once'),icon:'check',c:'green'});
  else it.push({k:'back',label:dzL('رجّع الختمة لأول اليوم ده','Move back to the start of this day'),sub:dzL('اليوم ده واللي بعده هيرجعوا مش متعلّمين','This day and the ones after it become not done'),icon:'rotate',c:'red'});
- openMenu(ttl,it,k=>{if(k==='read')openPage(Math.max(1,a));else if(k==='done')khDay(i-P.done+1);else if(k==='back')khSlideSet(i===0?P.from:P.end(i-1),1)})}
+ openMenu(ttl,it,k=>{if(k==='read')khRead(i);else if(k==='done')khDay(i-P.done+1);else if(k==='back')khSlideSet(i===0?P.from:P.end(i-1),1)})}
 window._khD=window._khD||null;
 function khR0(D){if(D.ay){const k=D.ay[0]*1000+D.ay[1];let r=0;while(r<239&&KH_RUB[r+1][0]*1000+KH_RUB[r+1][1]<=k)r++;return r}if(D.pg!=null){let r=0;while(r<239&&KH_RUB[r+1][2]<=D.pg+1)r++;return r}return (D.sj-1)*8}
 function khFrom(D){return D.pg!=null?D.pg:D.sj>1?KH_RUB[(D.sj-1)*8][2]-1:0}
@@ -5099,6 +5099,11 @@ function khSetupHtml(){const K=kh(),D=khDi(),cont=K.page>0&&K.page<604;
   <div class="kh-lh">${dzL('بالأجزاء والأرباع','By juz and quarters')}</div><div class="kh-ls">${RB.filter(x=>x[0]!==8).map(x=>rbRow(x[0])).join('')}</div>
   <div class="kh-lh">${dzL('بالمدة','By time')}</div><div class="kh-ls">${dRow(60,dzL('ختمة شهرين (60 يوم)','2-month khatma (60 days)'))}${dRow(29,dzL('ختمة شهر (29 يوم)','1-month khatma (29 days)'))}${dRow(7,dzL('ختمة أسبوع (7 أيام)','1-week khatma (7 days)'))}</div>
   <div class="kh-lh">${dzL('غير كده','Other')}</div><div class="kh-ls">${row(0,dzL('عدد أيام تختاره','Your own number of days'),'',"khPick({mode:'days'},1)")}${row(0,dzL('عدد صفحات في اليوم','Pages a day'),'',"khPick({mode:'pages'},1)")}${row(0,dzL('أرباع في اليوم تختارها','Your own quarters a day'),'',"khPick({mode:'rb'},2)")}</div>${back}</div>`}
+function khPortion(i){const P=KP();if(!P)return null;i=Math.max(0,Math.min(P.tot-1,i));const Q=qPages();let a,b;
+ if(P.ay){const y=P.ay(i);a=[y[0][0],y[0][1]];b=y[1]?khPrevAy(y[1]):[114,6]}else{a=Q[P.a(i)][0];b=Q[P.end(i)].slice(-1)[0]}
+ return{i,a,b,pa:pageOf(a[0],a[1]),pb:pageOf(b[0],b[1])}}
+async function khRead(i){try{await quranData()}catch(e){return openPage(kh().page+1)}const r=khPortion(i);if(!r)return openPage(kh().page+1);window._khHl=r;await openPage(r.pa,r.a);
+ toast(dzL('الورد من '+SURAH_AR[r.a[0]-1]+' '+r.a[1]+' لـ '+SURAH_AR[r.b[0]-1]+' '+r.b[1]+'، من صفحة '+r.pa+(r.pb!==r.pa?' لـ '+r.pb:''),'Portion: '+KH_SEN[r.a[0]-1]+' '+r.a[1]+' to '+KH_SEN[r.b[0]-1]+' '+r.b[1]+' (p. '+r.pa+(r.pb!==r.pa?'–'+r.pb:'')+')'),'book')}
 function khPrevAy(x){if(x[1]>1)return[x[0],x[1]-1];try{return[x[0]-1,QD.c[x[0]-2][2].length]}catch(e){return[x[0]-1,0]}}
 function khDayList(D){const nm=s=>S.lang==='ar'?SURAH_AR[s-1]:KH_SEN[s-1],f=(a,b)=>dzL('من '+nm(a[0])+': '+a[1]+' لـ '+nm(b[0])+': '+(b[1]||''),'From '+nm(a[0])+': '+a[1]+' to '+nm(b[0])+': '+(b[1]||''));
  if(D.mode==='rb'){const n=D.n,t=Math.ceil(240/n);return Array.from({length:t},(_,i)=>{const a=KH_RUB[i*n],nx=(i+1)*n<240?KH_RUB[(i+1)*n]:null;return f(a,nx?khPrevAy(nx):[114,6])})}
@@ -6213,7 +6218,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=255;
+const APP_VERSION=256;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
