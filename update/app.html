@@ -502,7 +502,7 @@ body.reading .nav,body.reading .fab{display:none!important}
 .qr-no{text-align:center;font-family:Amiri,serif;color:#8a6a2f;font-size:14px;padding-bottom:2px}
 .qr-sh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:4px 0 2px;padding:4px 12px;border:2px solid #C9A45C;border-radius:10px;background:linear-gradient(180deg,#F3E6C4,#E9D6A6);font-family:Amiri,serif;color:#5b4416;font-size:.55em;line-height:1.6}.qr-sh b{font-size:1.5em}
 .qr-basm{text-align:center;margin:2px 0;color:#3a2c10}
-.qa{border-radius:6px;transition:background .25s}.qa .ano{color:#a0782a;font-size:.85em}.qa.qmark{background:rgba(52,211,153,.22)}.qa.qhl{background:rgba(201,164,92,.32)}.qkhs.ayn b,.qkhe.ayn b{outline:2px solid var(--gold,#C9A45C);border-radius:50%}#qrInner .qa.qkhs,#qrInner .qa.qkhe{--khg:rgba(52,211,153,.26);background:var(--khg);box-shadow:5px 0 0 var(--khg),-5px 0 0 var(--khg);border-radius:0}html.light #qrInner .qa.qkhs,html.light #qrInner .qa.qkhe{--khg:rgba(22,163,74,.18)}
+.qa{border-radius:6px;transition:background .25s}.qa .ano{color:#a0782a;font-size:.85em}.qa.qmark{background:rgba(52,211,153,.22)}.qa.qhl{background:rgba(201,164,92,.32)}#qrInner .qa.qkhs,#qrInner .qa.qkhe{background:none!important;box-shadow:none!important}.qlines{position:relative}.qlines .ql{position:relative;z-index:1}.qkb{position:absolute;z-index:0;pointer-events:none;background:rgba(52,211,153,.2);border-radius:10px;animation:qkbIn .45s ease both}.qkb.jt{border-top-left-radius:0;border-top-right-radius:0}.qkb.jb{border-bottom-left-radius:0;border-bottom-right-radius:0}html.light .qkb{background:rgba(34,160,90,.16)}@keyframes qkbIn{from{opacity:0}to{opacity:1}}
 .qr-bot{display:flex;gap:8px;margin-top:8px}.qr-bot .btn{flex:1;padding:10px 6px;font-size:13px}
 html.light .qreader{background:#efe9da}html.light .qr-t b{color:#3a2c10}
 .adk-x summary{font-size:14px!important;padding:12px 4px;min-height:44px;display:flex;align-items:center;gap:6px;margin:-4px -4px 0;border-radius:12px;-webkit-tap-highlight-color:transparent}.adk-x summary:active{background:rgba(34,211,238,.08)}.adk-x summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 4px;transition:transform .2s}.adk-x[open] summary::before{transform:rotate(-135deg);margin-bottom:-2px}
@@ -4347,13 +4347,13 @@ function drawPage(hl){const p=qrCur,P=qPos(),Lp=QD.L&&QD.L[p-1];const L=qPages()
   h+=`<div class="ql ql-${kind}">${row}</div>`});
  inner.innerHTML=`<div class="qlines ${p<=2?'first':''}">${h}</div>`;document.getElementById('qrNo').innerHTML=`<span class="qhz">${qxRubTxt(qxRub(s0,a0))}</span><span class="qpn">${arNum(p)}</span>`;{const sl=document.getElementById('qrSl');if(sl)sl.value=p}if(qPos().sec){const RC={};inner.querySelectorAll('.qa').forEach(x=>{const k=x.dataset.s+':'+x.dataset.a;if(!(k in RC))RC[k]=qxRub(+x.dataset.s,+x.dataset.a)%2;if(RC[k])x.classList.add('qsec')})}
  const mark=(s,a,c)=>inner.querySelectorAll(`.qa[data-s="${s}"][data-a="${a}"]`).forEach(x=>x.classList.add(c));
- if(P.saved&&P.s&&pageOf(P.s,P.a)===p)mark(P.s,P.a,'qmark');if(hl)mark(hl[0],hl[1],'qhl');{const KH=window._khHl;if(KH){mark(KH.a[0],KH.a[1],'qhl');mark(KH.a[0],KH.a[1],'qkhs');mark(KH.b[0],KH.b[1],'qhl');mark(KH.b[0],KH.b[1],'qkhe')}}
+ if(P.saved&&P.s&&pageOf(P.s,P.a)===p)mark(P.s,P.a,'qmark');if(hl)mark(hl[0],hl[1],'qhl');{const KH=window._khHl;if(KH){mark(KH.a[0],KH.a[1],'qkhs');mark(KH.b[0],KH.b[1],'qkhe')}}
  qrFit2(p);P.lp=p;save();qrProg();try{qvMarks();quMark();quBarPaint()}catch(e){}}
 function qrFit2(p){const inner=document.getElementById('qrInner'),box=inner.querySelector('.qlines');if(!box)return;const W=inner.clientWidth-4,H=inner.clientHeight,lh=H/15;
  box.style.setProperty('--lh',lh+'px');let fs=Math.min(lh*.6,(qPos().rfs||26)*1.3);box.style.fontSize=fs+'px';box.classList.add('measure');
  let maxW=0;box.querySelectorAll('.ql-w').forEach(r=>{maxW=Math.max(maxW,r.scrollWidth)});if(maxW>W*.985){fs=fs*W*.985/maxW;box.style.fontSize=fs+'px'}
  const rows=[...box.querySelectorAll('.ql-w')],ws=rows.map(r=>r.scrollWidth);box.classList.remove('measure');
- rows.forEach((r,i)=>{r.classList.toggle('short',p<=2||ws[i]<W*.78)})}
+ rows.forEach((r,i)=>{r.classList.toggle('short',p<=2||ws[i]<W*.78)});khBands()}
 function qrFit(){const inner=document.getElementById('qrInner'),t=inner.querySelector('.qr-txt'),P=qPos();const max=(P.rfs||26);let lo=14,hi=max;t.style.fontSize=hi+'px';
  if(inner.scrollHeight<=inner.clientHeight+1)return;for(let k=0;k<9;k++){const mid=(lo+hi)/2;t.style.fontSize=mid+'px';if(inner.scrollHeight<=inner.clientHeight+1)lo=mid;else hi=mid}t.style.fontSize=lo+'px'}
 function qrFont(d){const P=qPos();P.rfs=Math.max(18,Math.min(40,(P.rfs||26)+d*2));save();if(QD.L)qrFit2(qrCur);else qrFit()}
@@ -5100,6 +5100,13 @@ function khSetupHtml(){const K=kh(),D=khDi(),cont=K.page>0&&K.page<604;
   <div class="kh-lh">${dzL('بالأجزاء والأرباع','By juz and quarters')}</div><div class="kh-ls">${RB.filter(x=>x[0]!==8).map(x=>rbRow(x[0])).join('')}</div>
   <div class="kh-lh">${dzL('بالمدة','By time')}</div><div class="kh-ls">${dRow(60,dzL('ختمة شهرين (60 يوم)','2-month khatma (60 days)'))}${dRow(29,dzL('ختمة شهر (29 يوم)','1-month khatma (29 days)'))}${dRow(7,dzL('ختمة أسبوع (7 أيام)','1-week khatma (7 days)'))}</div>
   <div class="kh-lh">${dzL('غير كده','Other')}</div><div class="kh-ls">${row(0,dzL('عدد أيام تختاره','Your own number of days'),'',"khPick({mode:'days'},1)")}${row(0,dzL('عدد صفحات في اليوم','Pages a day'),'',"khPick({mode:'pages'},1)")}${row(0,dzL('أرباع في اليوم تختارها','Your own quarters a day'),'',"khPick({mode:'rb'},2)")}</div>${back}</div>`}
+function khBands(){const box=document.querySelector('#qrInner .qlines');if(!box)return;box.querySelectorAll('.qkb').forEach(x=>x.remove());if(!box.querySelector('.qkhs,.qkhe'))return;
+ const draw=()=>{box.querySelectorAll('.qkb').forEach(x=>x.remove());const B=box.getBoundingClientRect(),pad=Math.max(4,B.width*.012);
+  box.querySelectorAll('.ql').forEach(row=>{['qkhs','qkhe'].forEach(c=>{const els=[...row.querySelectorAll('.'+c)];if(!els.length)return;let l=1e9,r=-1e9;els.forEach(e=>{const q=e.getBoundingClientRect();l=Math.min(l,q.left);r=Math.max(r,q.right)});
+   const R=row.getBoundingClientRect(),d=document.createElement('i');d.className='qkb';d.style.cssText=`left:${Math.max(0,l-B.left-pad)}px;width:${Math.min(B.width,r-l+pad*2)}px;top:${R.top-B.top}px;height:${R.height}px`;box.appendChild(d)})});
+  const L=[...box.querySelectorAll('.qkb')];L.forEach((d,i)=>{const pv=L[i-1],nx=L[i+1],near=(a,b)=>a&&b&&Math.abs((parseFloat(a.style.top)+parseFloat(a.style.height))-parseFloat(b.style.top))<2;d.classList.toggle('jt',near(pv,d));d.classList.toggle('jb',near(d,nx))})};
+ draw();requestAnimationFrame(draw);try{document.fonts&&document.fonts.ready.then(draw)}catch(e){}}
+window.addEventListener('resize',()=>{clearTimeout(window._kbT);window._kbT=setTimeout(()=>{try{khBands()}catch(e){}},150)});
 function khPortion(i){const P=KP();if(!P)return null;i=Math.max(0,Math.min(P.tot-1,i));const Q=qPages();let a,b;
  if(P.ay){const y=P.ay(i);a=[y[0][0],y[0][1]];b=y[1]?khPrevAy(y[1]):[114,6]}else{a=Q[P.a(i)][0];b=Q[P.end(i)].slice(-1)[0]}
  return{i,a,b,pa:pageOf(a[0],a[1]),pb:pageOf(b[0],b[1])}}
@@ -6219,7 +6226,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=258;
+const APP_VERSION=259;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
