@@ -5086,7 +5086,7 @@ function khSetupHtml(){const K=kh(),D=khDi(),cont=K.page>0&&K.page<604;
  if(D.step===1){const perTxt=D.mode==='rb'?rbL(D.n):khPg(khPerPg(D)),tFor=o=>khTot(Object.assign({},D,o)),dd=o=>(S.lang==='ar'?'، ':' · ')+day(tFor(o));
   return `<div class="card kh-setup"><h3><button class="iconbtn kh-bk" onclick="khD({step:0})" aria-label="${dzL('رجوع','Back')}">${ic('chevron',18)}</button><span class="sp">${dzL('تبدأ من','Start from')}</span></h3>
   <p class="sub">${dzL('الورد: '+perTxt+' في اليوم','Daily reading: '+perTxt)}</p>
-  <div class="kh-ls">${row(0,dzL('أول المصحف','Beginning of the Quran'),dzL('الفاتحة','Al-Fatihah')+dd({sj:1,pg:null,ay:null}),"khGo({sj:1,pg:null,ay:null})")}${row(0,dzL('جزء معيّن…','A specific juz…'),dzL('اختار رقم الجزء من 1 لـ 30','Pick a juz from 1 to 30'),'khDJuz()')}${row(0,dzL('صفحة معيّنة…','A specific page…'),dzL('من 1 لـ 604','From 1 to 604'),'khDPage()')}${row(0,dzL('آية معيّنة…','A specific ayah…'),dzL('اختار السورة وبعدين رقم الآية','Pick the surah, then the ayah number'),'khDAyah()')}${cont?row(0,dzL('كمّل من مكاني','Continue from my place'),dzL('بعد صفحة '+K.page,'After page '+K.page)+dd({pg:K.page,ay:null}),"khGo({pg:"+K.page+",ay:null})"):''}</div>${back}</div>`}
+  <div class="kh-ls">${row(0,dzL('أول المصحف','Beginning of the Quran'),dzL('الفاتحة','Al-Fatihah')+dd({sj:1,pg:null,ay:null}),"khGo({sj:1,pg:null,ay:null})")}${row(0,dzL('جزء معيّن…','A specific juz…'),dzL('اختار رقم الجزء من 1 لـ 30، وهيقولك عدد الأيام','Pick a juz from 1 to 30, you will see the days'),'khDJuz()')}${row(0,dzL('صفحة معيّنة…','A specific page…'),dzL('من 1 لـ 604، وهيقولك عدد الأيام','From 1 to 604, you will see the days'),'khDPage()')}${row(0,dzL('آية معيّنة…','A specific ayah…'),dzL('اختار السورة والآية، وهيقولك عدد الأيام','Pick the surah and ayah, you will see the days'),'khDAyah()')}${cont?row(0,dzL('كمّل من مكاني','Continue from my place'),dzL('بعد صفحة '+K.page,'After page '+K.page)+dd({pg:K.page,ay:null}),"khGo({pg:"+K.page+",ay:null})"):''}</div>${back}</div>`}
  const P=K.plan,cur=(m,v)=>P&&P.mode===m&&P.v===v;
  const RB=[[1],[2],[3],[4],[6],[8],[12],[16],[24],[40],[80]];
  const rbRow=n=>{const t=Math.ceil(240/n);return row(cur('rb',n),dzL('ختمة '+day(t),t+'-day khatma'),dzL('الورد: ','Daily reading: ')+rbL(n),`khPick({mode:'rb',n:${n}})`)};
@@ -5101,12 +5101,13 @@ function khPick(o,ask){const D=khDi();Object.assign(D,o);const go=()=>khD({step:
  if(ask===1)return askNumber(o.mode==='days'?dzL('تختم في كام يوم؟','Finish in how many days?'):dzL('كام صفحة في اليوم؟','How many pages a day?'),o.mode==='days'?30:5,v=>{D.v=v;go()},1,o.mode==='days'?365:604,1);
  if(ask===2)return askNumber(dzL('كام ربع في اليوم؟ (8 أرباع = جزء)','How many quarters a day? (8 = one juz)'),8,v=>{D.n=v;go()},1,240,1);
  go()}
-function khDPage(){askNumber(dzL('تبدأ من صفحة كام؟','Start from which page?'),1,v=>khGo({pg:Math.max(0,Math.min(603,v-1)),ay:null}),1,604,1)}
-function khDAyah(){const go=()=>openMenu(dzL('اختار السورة','Choose the surah'),SURAH_AR.map((n,i)=>({k:i+1,label:(i+1)+'. '+(S.lang==='ar'?n:KH_SEN[i]),sub:QD.c[i][2].length+' '+dzL('آية','ayahs')})),s=>setTimeout(()=>askNumber(dzL('من آية رقم كام في '+SURAH_AR[s-1]+'؟','From which ayah of '+KH_SEN[s-1]+'?'),1,a=>{a=Math.max(1,Math.min(QD.c[s-1][2].length,a));khGo({ay:[s,a],pg:QD.c[s-1][3][a-1]-1})},1,QD.c[s-1][2].length,1),150));if(QD)go();else quranData().then(go).catch(()=>toast(dzL('محتاج نت مرة واحدة عشان يحمّل المصحف','Connect once to load the Quran'),'alert'))}
-function khGo(o){Object.assign(khDi(),o);khStart()}
+function khDPage(){askNumber(dzL('تبدأ من صفحة كام؟','Start from which page?'),1,v=>khGo({pg:Math.max(0,Math.min(603,v-1)),ay:null},1),1,604,1)}
+function khDAyah(){const go=()=>openMenu(dzL('اختار السورة','Choose the surah'),SURAH_AR.map((n,i)=>({k:i+1,label:(i+1)+'. '+(S.lang==='ar'?n:KH_SEN[i]),sub:QD.c[i][2].length+' '+dzL('آية','ayahs')})),s=>setTimeout(()=>askNumber(dzL('من آية رقم كام في '+SURAH_AR[s-1]+'؟','From which ayah of '+KH_SEN[s-1]+'?'),1,a=>{a=Math.max(1,Math.min(QD.c[s-1][2].length,a));khGo({ay:[s,a],pg:QD.c[s-1][3][a-1]-1},1)},1,QD.c[s-1][2].length,1),150));if(QD)go();else quranData().then(go).catch(()=>toast(dzL('محتاج نت مرة واحدة عشان يحمّل المصحف','Connect once to load the Quran'),'alert'))}
+function khGo(o,ask){const D=khDi();Object.assign(D,o);if(!ask)return khStart();const t=khTot(D),f=new Date(today()+'T12:00');f.setDate(f.getDate()+t-1);const pg=khFrom(D)+1,ar=S.lang==='ar';
+ askConfirm(dzL('الختمة دي هتاخد '+arDays(t)+'\nتبدأ من صفحة '+pg+(khSur(pg)?' (سورة '+khSur(pg)+')':'')+'\nوتخلص يوم '+f.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'}),'This khatma takes '+t+' days\nStarts at page '+pg+'\nFinishes on '+f.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})),dzL('ابدأ الختمة','Start the khatma'),()=>khStart())}
 function khDi(){return window._khD||(window._khD={mode:'rb',n:8,v:30,sj:1,pg:null,step:0})}
 function khD(o){Object.assign(khDi(),o);renderFaith()}
-function khDJuz(){askNumber(dzL('تبدأ من الجزء رقم كام؟','Start from which juz?'),2,v=>khGo({sj:Math.max(1,Math.min(30,v)),pg:null,ay:null}),1,30,1)}
+function khDJuz(){askNumber(dzL('تبدأ من الجزء رقم كام؟','Start from which juz?'),2,v=>khGo({sj:Math.max(1,Math.min(30,v)),pg:null,ay:null},1),1,30,1)}
 function khStart(){const D=khDi(),K=kh(),was=!!K.plan;
  if(D.mode==='rb'){const r0=khR0(D),tot=Math.ceil((240-r0)/D.n),from=D.pg!=null?D.pg:KH_RUB[r0][2]-1;K.plan={rb:D.n,r0,from,sa:D.ay?[D.ay[0],D.ay[1],from+1]:null,per:Math.max(1,Math.round((604-from)/tot)),start:today(),mode:'rb',v:D.n};K.page=from;K.days=tot}
  else{const from=khFrom(D),per=khPerPg(D);K.plan={from,per,start:today(),mode:D.mode,v:D.v};K.page=from;K.days=Math.ceil((604-from)/per)}
@@ -6204,7 +6205,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=252;
+const APP_VERSION=253;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
