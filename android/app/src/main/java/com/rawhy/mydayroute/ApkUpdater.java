@@ -53,56 +53,23 @@ public class ApkUpdater extends Plugin {
             call.reject("bad url");
             return;
         }
+        // v250: one shared, locked downloader (SelfUpdate) — the button and the background job used to write the same file at once
         new Thread(() -> {
-            HttpURLConnection con = null;
             try {
-                String u = url;
-                // follow redirects by hand (GitHub sends the file from another host)
-                for (int hop = 0; hop < 6; hop++) {
-                    con = (HttpURLConnection) new URL(u).openConnection();
-                    con.setInstanceFollowRedirects(false);
-                    con.setConnectTimeout(20000);
-                    con.setReadTimeout(60000);
-                    int st = con.getResponseCode();
-                    if (st >= 300 && st < 400 && con.getHeaderField("Location") != null) {
-                        u = new URL(new URL(u), con.getHeaderField("Location")).toString();
-                        con.disconnect();
-                        continue;
-                    }
-                    if (st != 200) throw new Exception("HTTP " + st);
-                    break;
-                }
-                long total = con.getContentLengthLong();
-                File out = apkFile();
-                File tmp = new File(out.getPath() + ".part");
-                long got = 0;
-                int lastPct = -1;
-                try (InputStream in = con.getInputStream(); FileOutputStream fo = new FileOutputStream(tmp)) {
-                    byte[] buf = new byte[64 * 1024];
-                    int n;
-                    while ((n = in.read(buf)) > 0) {
-                        fo.write(buf, 0, n);
-                        got += n;
-                        int pct = total > 0 ? (int) (got * 100 / total) : -1;
-                        if (pct != lastPct) {
-                            lastPct = pct;
-                            JSObject ev = new JSObject();
-                            ev.put("pct", pct);
-                            ev.put("got", got);
-                            notifyListeners("progress", ev);
-                        }
-                    }
-                }
-                if (got < 1000000 || (total > 0 && got != total)) throw new Exception("incomplete download");
-                if (out.exists()) out.delete();
-                if (!tmp.renameTo(out)) throw new Exception("could not save");
+                final int[] last = {-2};
+                long got = SelfUpdate.download(getContext(), url, (pct, g) -> {
+                    if (pct == last[0]) return;
+                    last[0] = pct;
+                    JSObject ev = new JSObject();
+                    ev.put("pct", pct);
+                    ev.put("got", g);
+                    notifyListeners("progress", ev);
+                });
                 JSObject r = new JSObject();
                 r.put("size", got);
                 call.resolve(r);
             } catch (Exception e) {
                 call.reject(e.getMessage() == null ? "download failed" : e.getMessage());
-            } finally {
-                if (con != null) con.disconnect();
             }
         }).start();
     }
@@ -126,6 +93,8 @@ public class ApkUpdater extends Plugin {
                 r.put("started", true);
                 call.resolve(r);
             } catch (Exception e) {
+                // v250: a broken file was deleted — ask the app to download again instead of opening the installer on it
+                if ("bad apk file".equals(e.getMessage()) || "no file".equals(e.getMessage())) { call.reject("bad apk file"); return; }
                 // fall back to the classic installer screen
                 try {
                     Uri uri = FileProvider.getUriForFile(c, c.getPackageName() + ".fileprovider", apkFile());

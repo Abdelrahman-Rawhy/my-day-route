@@ -120,8 +120,25 @@ public final class SelfUpdate {
         void on(int pct, long got);
     }
 
-    /** Downloads the APK (following GitHub's redirect by hand). */
-    static void download(Context c, String url, Progress p) throws Exception {
+    /** v250: only one download/install at a time (manual button + background job shared one file and broke it). */
+    static final Object LOCK = new Object();
+
+    /** True when the file is a whole APK of this app with a newer build than the installed one. */
+    static boolean validApk(Context c, File f) {
+        try {
+            if (f == null || !f.exists() || f.length() < 1000000) return false;
+            PackageInfo pi = c.getPackageManager().getPackageArchiveInfo(f.getPath(), 0);
+            if (pi == null || !c.getPackageName().equals(pi.packageName)) return false;
+            long code = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+            return code > installedCode(c);
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Downloads the APK (following GitHub's redirect by hand), checks it is a valid APK, returns its size. */
+    static long download(Context c, String url, Progress p) throws Exception {
+      synchronized (LOCK) {
         HttpURLConnection con = null;
         try {
             String u = url;
@@ -140,7 +157,7 @@ public final class SelfUpdate {
                 break;
             }
             long total = con.getContentLengthLong(), got = 0;
-            File out = apkFile(c), tmp = new File(out.getPath() + ".part");
+            File out = apkFile(c), tmp = new File(out.getParent(), "dl-" + System.nanoTime() + ".apk"); // unique name, ends in .apk so Android can check it
             int last = -1;
             try (InputStream in = con.getInputStream(); FileOutputStream fo = new FileOutputStream(tmp)) {
                 byte[] buf = new byte[64 * 1024];
@@ -155,18 +172,23 @@ public final class SelfUpdate {
                     }
                 }
             }
-            if (got < 1000000 || (total > 0 && got != total)) throw new Exception("incomplete download");
+            if (got < 1000000 || (total > 0 && got != total)) { tmp.delete(); throw new Exception("incomplete download"); }
+            if (!validApk(c, tmp)) { tmp.delete(); throw new Exception("bad apk file"); }
             if (out.exists()) out.delete();
             if (!tmp.renameTo(out)) throw new Exception("could not save");
+            return got;
         } finally {
             if (con != null) con.disconnect();
         }
+      }
     }
 
     /** Hands the downloaded APK to Android's installer as an update of this app. */
     static void install(Context c) throws Exception {
+      synchronized (LOCK) {
         File f = apkFile(c);
         if (!f.exists()) throw new Exception("no file");
+        if (!validApk(c, f)) { f.delete(); throw new Exception("bad apk file"); } // v250: never hand a broken file to Android
         PackageInstaller pi = c.getPackageManager().getPackageInstaller();
         PackageInstaller.SessionParams sp = new PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL);
         sp.setAppPackageName(c.getPackageName());
@@ -185,6 +207,7 @@ public final class SelfUpdate {
             s.commit(PendingIntent.getBroadcast(c, id, done, fl).getIntentSender());
         }
         prefs(c).edit().putLong("lastInstallAt", System.currentTimeMillis()).apply();
+      }
     }
 
     /** Background check: download and install when version.json asks for a newer build. Max one try per build per day. */

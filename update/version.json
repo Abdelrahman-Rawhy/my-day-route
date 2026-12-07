@@ -1,7 +1,7 @@
 {
- "v": 249,
- "note": "Phone updates: if an install gets cancelled (for example when Play Protect asks for a security check and you close it), Yawmi now tells you and shows «Install again» instead of staying on «Installing…».",
- "note_ar": "تحديثات الموبايل: لو التثبيت اتلغى (مثلاً لما Play Protect يسأل عن فحص أمان وتقفله)، يومي دلوقتي بيقولك ويظهر «ثبّت تاني» بدل ما يفضل على «بيتثبّت…».",
+ "v": 250,
+ "note": "Phone updates: fixed «Can’t install app: there’s a problem with the app file». If an install doesn’t finish, Yawmi now throws the saved file away and downloads a fresh copy.",
+ "note_ar": "تحديثات الموبايل: اتصلحت مشكلة «Can’t install app: there’s a problem with the app file». لو التثبيت ماكملش، يومي دلوقتي بيمسح الملف القديم وينزّل نسخة جديدة سليمة.",
  "apk": 297,
  "apk_note": "Background updates can now wait for Wi-Fi: turn off «Use mobile data for updates» in Settings → About. Also includes the Fajr alarm with a mission.",
  "apk_note_ar": "التحديثات في الخلفية بقت ممكن تستنى الواي فاي: اقفل «استخدم باقة النت للتحديثات» من الإعدادات ← حول التطبيق. وفيها كمان منبّه الفجر بالمهمة.",

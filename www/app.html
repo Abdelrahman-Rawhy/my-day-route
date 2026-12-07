@@ -6182,7 +6182,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=249;
+const APP_VERSION=250;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6242,16 +6242,17 @@ async function apkGo(asked){if(apkBusy)return;if(asked!==true&&updWifiOnly()&&aw
  await apkInstall()}
 async function apkInstall(){const go=document.getElementById('apkGo');
  try{const r=await APKU.install();if(r&&r.needPermission){apkWaitPerm=true;toast(L('فعّل «السماح من هذا المصدر» ليومي، وارجع للتطبيق','Allow «install from this source» for Yawmi, then come back'),'lock');return}
-  if(go){go.innerHTML=ic('rotate',16)+L('بيتثبّت…','Installing…')}const t=document.getElementById('apkPct');if(t)t.textContent=L('لو ظهرت شاشة «تحديث» اضغط عليها','If an «Update» screen shows, tap it');apkTryAt=Date.now()}
- catch(e){const m=String(e&&e.message||e);if(/no file/i.test(m)){localStorage.removeItem('apkFile');if(go){go.onclick=apkGo;go.innerHTML=L('نزّل التحديث','Download update')}return apkGo()}
+  if(go){go.innerHTML=ic('rotate',16)+L('بيتثبّت…','Installing…')}const t=document.getElementById('apkPct');if(t)t.textContent=L('لو ظهرت شاشة «تحديث» اضغط عليها','If an «Update» screen shows, tap it');apkTryAt=Date.now();[25e3,6e4].forEach(d=>setTimeout(apkStuck,d))}
+ catch(e){const m=String(e&&e.message||e);if(/no file|bad apk/i.test(m)){localStorage.removeItem('apkFile');if(go){go.onclick=apkGo;go.innerHTML=L('نزّل التحديث','Download update')}return apkGo()}
   toast(L('مقدرناش نفتح التثبيت. نزّل من الرابط.','Could not open the installer. Use the link instead.'),'alert');openExt(APK_URL)}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&apkWaitPerm){apkWaitPerm=false;setTimeout(apkInstall,600)}else if(!document.hidden&&apkTryAt)setTimeout(apkStuck,1500)});
 // v249 (Rajol's video): the install was cancelled (e.g. Play Protect's «security check?» closed without a choice) and the button
 // stayed on «Installing…» forever. Coming back with the old version still installed → say so and offer «Install» again.
 let apkTryAt=0;
 async function apkStuck(){if(!apkTryAt||Date.now()-apkTryAt<4000)return;const inf=await apkInfo();if(!inf||!apkWant||+inf.code>=apkWant)return;apkTryAt=0;
- const go=document.getElementById('apkGo'),t=document.getElementById('apkPct');if(go){go.disabled=false;go.onclick=apkInstall;go.innerHTML=ic('rotate',16)+L('ثبّت تاني','Install again')}
- const m=String(inf.lastMsg||'');if(t)t.textContent=L('التثبيت ماكملش. لو ظهر «Play Protect» دوس «Send this time» أو «Don’t send»، وبعدين «تحديث».','The install didn’t finish. If Play Protect shows up, tap «Send this time» or «Don’t send», then «Update».')+(m&&m!=='null'?' ('+m.slice(0,80)+')':'');
+ localStorage.removeItem('apkFile'); // v250: the saved file may be broken («There's a problem with the app file») → fresh download
+ const go=document.getElementById('apkGo'),t=document.getElementById('apkPct');if(go){go.disabled=false;go.onclick=apkGo;go.innerHTML=ic('rotate',16)+L('نزّله تاني','Download again')}
+ const m=String(inf.lastMsg||'');if(t)t.textContent=L('التثبيت ماكملش. هننزّل نسخة جديدة سليمة. لو ظهر «Play Protect» دوس «Don’t send»، وبعدين «تحديث».','The install didn’t finish. We’ll download a fresh copy. If Play Protect shows up, tap «Don’t send», then «Update».')+(m&&m!=='null'?' ('+m.slice(0,80)+')':'');
  toast(L('التحديث ماتثبّتش. جرّب تاني.','The update didn’t install. Try again.'),'alert')}
 async function apkManual(){const b=document.getElementById('apkBtn');if(b){b.disabled=true;b.innerHTML=ic('rotate',16)+L('بنفحص…','Checking…')}
  try{const j=await (await updFetch('version.json')).json();const shown=await apkCheck(j,true);if(b){b.disabled=false;b.innerHTML=shown?L('متاح تحديث','Update available'):ic('check',16)+L('محدّث','Up to date')}if(!shown)toast(L('نسخة التطبيق محدّثة','The app version is up to date'),'check')}
