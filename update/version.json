@@ -1,7 +1,7 @@
 {
- "v": 256,
- "note": "Khatma: «Read» opens the Mushaf at the exact start of your portion, with the first and last verses highlighted, like the Ayah app.",
- "note_ar": "الختمة: «اقرأ» بيفتح المصحف عند أول آية في وردك بالظبط، وأول آية وآخر آية في الورد متعلّمين، زي تطبيق آية.",
+ "v": 257,
+ "note": "Khatma: «Read» opens your exact portion with the first and last verses highlighted. With a khatma plan, turning pages or saving a page no longer marks the day done. Only «I finished this portion» does.",
+ "note_ar": "الختمة: «اقرأ» بيفتح وردك بالظبط وأول وآخر آية متعلّمين. ومع خطة الختمة، تقليب الصفحات أو حفظ صفحة مابقاش بيعلّم اليوم إنه خلص. بس زرار «خلّصت الورد ده» هو اللي بيعلّم.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",

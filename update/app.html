@@ -4365,7 +4365,7 @@ function qrProg(gain){const K=kh(),r=dayRec(),tg=khTarget(),qp=r.qp||0,f=documen
  t.innerHTML=`<b>${T('Khatma')} ${arNum(Math.round(pc*100))}٪</b><span>${T('Today')} ${arNum(Math.min(qp,999))}/${arNum(tg)}</span><span>${arNum(K.page)}/${arNum(604)}</span>`;
  const pr=document.getElementById('qrProg');pr.classList.toggle('done',qp>=tg);pr.classList.toggle('off',!nextK&&!gain);
  if(gain){pr.classList.remove('pulse');void pr.offsetWidth;pr.classList.add('pulse')}}
-function qrTurn(d){const n=qrCur+d;if(n<1||n>604)return;const K=kh();SFX('swipe');let gain=0;if(d>0&&qrCur===K.page+1){try{khAdd(1);gain=1}catch(e){}}
+function qrTurn(d){const n=qrCur+d;if(n<1||n>604)return;const K=kh();SFX('swipe');let gain=0;if(d>0&&!K.plan&&qrCur===K.page+1){try{khAdd(1);gain=1}catch(e){}}
  const pg=document.getElementById('qrPage');pg.style.transition='transform .18s ease,opacity .18s';pg.style.transform=`translateX(${d>0?40:-40}px)`;pg.style.opacity='0';
  setTimeout(()=>{qrCur=n;drawPage();if(gain)qrProg(1);pg.style.transition='none';pg.style.transform=`translateX(${d>0?-40:40}px)`;requestAnimationFrame(()=>{pg.style.transition='transform .2s ease,opacity .2s';pg.style.transform='';pg.style.opacity='1'})},170);try{const H=HAP();if(H)H.impact({style:'LIGHT'})}catch(e){}}
 function qrSwipe(el){let x0=0,y0=0,t0=0,lp=null,moved=false,lpf=0;
@@ -4560,7 +4560,7 @@ async function qsImage(){const Q=window._qs,c=QD.c[Q.s-1],face=qvFont();qFonts()
  x.textAlign='center';x.fillStyle='#7A5A2A';x.font='34px Amiri, sans-serif';x.fillText('['+SURAH_AR[Q.s-1]+': '+(Q.a===Q.b?Q.a:Q.a+'–'+Q.b)+']',W/2,y+20);
  if(Q.tag){x.font='28px sans-serif';x.fillStyle='#9A7D4E';x.fillText('من تطبيق يومي',W/2,y+80)}
  cv.toBlob(b=>{if(b)shareBlob(b,'quran-'+Q.s+'-'+Q.a+'.png',dzL('مشاركة آية','Share verse'));else toast(dzL('معرفناش نعمل الصورة','Could not make the image'),'alert')},'image/png')}
-function qSave(n,a){const P=qPos();P.s=n;P.a=a;P.saved=1;const pg=QD.c[n-1][3][a-1],K=kh();qBmAdd(n,a,pg);if(pg>K.page)khAdd(pg-K.page);save();closeAsk();document.querySelectorAll('.ayah.qmark').forEach(x=>x.classList.remove('qmark'));const e=document.getElementById('ay'+a);if(e)e.classList.add('qmark');document.querySelectorAll('.qa.qmark').forEach(x=>x.classList.remove('qmark'));const e2=document.querySelector(`.qa[data-s="${n}"][data-a="${a}"]`);if(e2)e2.classList.add('qmark');toast(T('Place saved')+' – '+T('Page')+' '+arNum(pg),'book')}
+function qSave(n,a){const P=qPos();P.s=n;P.a=a;P.saved=1;const pg=QD.c[n-1][3][a-1],K=kh();qBmAdd(n,a,pg);if(!K.plan&&pg>K.page)khAdd(pg-K.page);save();closeAsk();document.querySelectorAll('.ayah.qmark').forEach(x=>x.classList.remove('qmark'));const e=document.getElementById('ay'+a);if(e)e.classList.add('qmark');document.querySelectorAll('.qa.qmark').forEach(x=>x.classList.remove('qmark'));const e2=document.querySelector(`.qa[data-s="${n}"][data-a="${a}"]`);if(e2)e2.classList.add('qmark');toast(T('Place saved')+' – '+T('Page')+' '+arNum(pg),'book')}
 function qCopy(n,a){const t=QD.c[n-1][2][a-1]+' ﴿'+arNum(a)+'﴾ ['+SURAH_AR[n-1]+']';closeAsk();try{navigator.clipboard.writeText(t).then(()=>toast(T('Copied'),'check'))}catch(e){toast(T('Copied'),'check')}}
 const FTABS=[['home','Faith home','grid','amber'],['adhkar','Adhkar','sunrise','blue'],['mushaf','Mushaf','book','green'],['quran','Khatma','target','amber'],['tasbih','Tasbih','beads','violet'],['prayers','Prayers','mosque','teal'],['qibla','Qibla','pin','orange']];
 function openMenu(title,items,cb,stay){window._mItems=items;window._mCb=cb;window._mStay=stay||null;window._mTitle=title;const P=document.getElementById('pickPanel');
@@ -6218,7 +6218,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=256;
+const APP_VERSION=257;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
