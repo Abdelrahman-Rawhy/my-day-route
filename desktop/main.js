@@ -122,6 +122,33 @@ ipcMain.handle('self-update',e=>new Promise((resolve)=>{const os=require('os'),c
   res.on('end',()=>{out.end(()=>{send(100);try{cp.spawn(f,['/S','--force-run'],{detached:true,stdio:'ignore'}).unref()}catch(x){resolve({ok:false,err:String(x)});return}resolve({ok:true});setTimeout(()=>{quitting=true;app.quit()},800)})});
   res.on('error',x=>resolve({ok:false,err:String(x)}))});
  req.on('error',x=>resolve({ok:false,err:String(x)}));req.end()}));
+// ---- Offline speech to text for voice notes: whisper.cpp (built in CI, shipped in resources/whisper) + a model downloaded once ----
+// Electron can't use Chrome's Google speech service, so the web app sends a 16 kHz mono WAV here and gets text back.
+const W_MODEL='ggml-small-q5_1.bin',W_URL='https://huggingface.co/ggerganov/whisper.cpp/resolve/main/'+W_MODEL;
+const wDir=()=>path.join(app.getPath('userData'),'whisper'),wModel=()=>path.join(wDir(),W_MODEL);
+const wExe=()=>app.isPackaged?path.join(process.resourcesPath,'whisper','whisper-cli.exe'):path.join(__dirname,'bin','whisper','whisper-cli.exe');
+const wHave=()=>{try{return fs.statSync(wModel()).size>100e6}catch(e){return false}};
+let wDl=null;
+function wFetch(send){if(wHave())return Promise.resolve(true);if(wDl)return wDl;
+ wDl=new Promise(resolve=>{try{fs.mkdirSync(wDir(),{recursive:true})}catch(e){}const tmp=wModel()+'.part';
+  const req=net.request({url:W_URL,redirect:'follow'});
+  req.on('response',res=>{if(res.statusCode!==200){resolve(false);return}const tot=+(res.headers['content-length']||0);let got=0,last=-1;const out=fs.createWriteStream(tmp);
+   res.on('data',c=>{got+=c.length;out.write(c);const p=tot?Math.floor(got/tot*100):0;if(p!==last){last=p;send(p)}});
+   res.on('end',()=>out.end(()=>{try{if(fs.statSync(tmp).size<100e6)throw 0;fs.renameSync(tmp,wModel());resolve(true)}catch(e){try{fs.unlinkSync(tmp)}catch(x){}resolve(false)}}));
+   res.on('error',()=>resolve(false))});
+  req.on('error',()=>resolve(false));req.end()}).finally(()=>{wDl=null});return wDl}
+ipcMain.handle('stt-ready',()=>({exe:fs.existsSync(wExe()),model:wHave()}));
+ipcMain.handle('stt',async(e,wav,lang)=>{const os=require('os'),cp=require('child_process');
+ if(!fs.existsSync(wExe()))return {ok:false,err:'noexe'};
+ const send=p=>{try{e.sender.send('stt-prog',p)}catch(x){}};
+ if(!(await wFetch(send)))return {ok:false,err:'download'};
+ const f=path.join(os.tmpdir(),'yawmi-stt-'+Date.now()+'.wav');try{fs.writeFileSync(f,Buffer.from(wav))}catch(x){return {ok:false,err:'write'}}
+ const L=['ar','en'].includes(lang)?lang:'auto',th=String(Math.max(2,Math.min(8,(os.cpus()||[]).length-1)));
+ return await new Promise(resolve=>{let out='',err='';const p=cp.spawn(wExe(),['-m',wModel(),'-f',f,'-l',L,'-nt','-np','-t',th],{windowsHide:true});
+  const kill=setTimeout(()=>{try{p.kill()}catch(x){}},10*60*1000);
+  p.stdout.on('data',d=>out+=d);p.stderr.on('data',d=>err+=d);
+  p.on('error',x=>{clearTimeout(kill);resolve({ok:false,err:String(x)})});
+  p.on('close',code=>{clearTimeout(kill);try{fs.unlinkSync(f)}catch(x){}const text=out.split(/\r?\n/).map(x=>x.replace(/^\s*\[[^\]]*\]\s*/,'').trim()).filter(x=>x&&!/^\[(BLANK_AUDIO|MUSIC|Music)\]$/i.test(x)).join(' ').trim();resolve(code===0?{ok:true,text}:{ok:false,err:'exit '+code+' '+err.slice(-300)})})})});
 ipcMain.handle('login',(e,op,v)=>{if(op==='set')setLogin(v);return loginOn()});
 
 app.whenReady().then(async()=>{if(!gotLock)return;

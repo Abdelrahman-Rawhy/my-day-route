@@ -24,5 +24,9 @@ contextBridge.exposeInMainWorld('yawmiDesk',{
  addWidget:t=>ipcRenderer.invoke('w-add',t),
  onWidgetAction:cb=>ipcRenderer.on('w-act',(e,x)=>{try{cb(x)}catch(err){}}),
  getLogin:()=>ipcRenderer.invoke('login','get'),
- setLogin:v=>ipcRenderer.invoke('login','set',!!v)
+ setLogin:v=>ipcRenderer.invoke('login','set',!!v),
+ // v1.0.x: offline speech to text (Whisper). stt(wavBytes, 'ar'|'en'|'auto') -> {ok,text} ; onSttProg(p) gets the one-time model download %.
+ stt:(wav,lang)=>ipcRenderer.invoke('stt',wav,lang),
+ sttReady:()=>ipcRenderer.invoke('stt-ready'),
+ onSttProg:cb=>{if(typeof cb==='function')ipcRenderer.on('stt-prog',(e,p)=>cb(p))}
 });

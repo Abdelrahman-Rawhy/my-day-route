@@ -1,7 +1,7 @@
 {
- "v": 259,
- "note": "Khatma: the first and last verses of your portion now have a smooth green band across each line, like the Ayah app.",
- "note_ar": "الختمة: أول وآخر آية في الورد بقى عليهم شريط أخضر ناعم على طول السطر، زي تطبيق آية.",
+ "v": 260,
+ "note": "Windows app: voice notes now get written out on the computer (offline Whisper). Mushaf: smooth green bands on your portion's first and last verses.",
+ "note_ar": "برنامج الويندوز: الملاحظات الصوتية بقت بتتكتب على الكمبيوتر (Whisper من غير نت). المصحف: شريط أخضر ناعم على أول وآخر آية في وردك.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",

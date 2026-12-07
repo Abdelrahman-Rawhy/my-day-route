@@ -38,6 +38,21 @@ jobs:
           mv pinhelper.exe ../bin/pinhelper.exe
           ls -la ../bin
 
+      - name: Build Whisper (offline speech to text for the voice notes)
+        shell: bash
+        run: |
+          git clone --depth 1 --branch v1.9.5 https://github.com/ggml-org/whisper.cpp /c/wcpp
+          cd /c/wcpp
+          cmake -B build -DBUILD_SHARED_LIBS=OFF -DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_SERVER=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          cmake --build build --config Release -j 4 --target whisper-cli
+          EXE=$(find build -name whisper-cli.exe | head -1)
+          echo "built: $EXE"
+          mkdir -p "$GITHUB_WORKSPACE/desktop/bin/whisper"
+          cp "$EXE" "$GITHUB_WORKSPACE/desktop/bin/whisper/whisper-cli.exe"
+          find "$(dirname "$EXE")" -maxdepth 1 -name '*.dll' -exec cp {} "$GITHUB_WORKSPACE/desktop/bin/whisper/" \;
+          ls -la "$GITHUB_WORKSPACE/desktop/bin/whisper"
+          "$GITHUB_WORKSPACE/desktop/bin/whisper/whisper-cli.exe" --help | head -5
+
       - name: Build installer
         working-directory: desktop
         shell: bash

@@ -5206,6 +5206,7 @@ function recLangBtns(){return `<div class="daychips" style="max-width:260px;marg
 function setVLang(l){S.vLang=l;save();document.getElementById('recLang').innerHTML=recLangBtns();if(rec_||recSR!==null||window._sbOn){stopSTT();startSTT()}}
 function showRecText(t,err){recText=t;const e=document.getElementById('recTxt');if(!e)return;e.textContent=t||'';e.style.display=t||err?'block':'none';if(err&&!t){e.textContent=err;e.style.color='var(--mu)'}else e.style.color=''}
 async function startSTT(){const lang=S.vLang||'ar-EG';const base=recText?recText+' ':'';
+ if(IS_DESK){showRecText('',dzL('اتكلم براحتك. أول ما تضغط حفظ، الكمبيوتر هيكتب كلامك.','Talk freely. When you tap save, the computer writes out what you said.'));return}
  const N=SB();if(N){try{window._sbOn=true;if(sbL){sbL.remove&&sbL.remove();sbL=null}sbL=await N.addListener('partial',d=>{if(d.error&&!d.text){showRecText(base,'Live text isn’t available while recording on this phone. Turn off 🔊 Audio for text-only notes.');window._sbOn=false;return}showRecText((base+(d.text||'')).trim())});await N.start({lang})}catch(e){window._sbOn=false}return}
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showRecText('','Live text needs Chrome. Your voice is still saved.');return}
  try{const r=recSR=new SR();r.lang=lang;r.continuous=true;r.interimResults=true;let keep=base;
@@ -5216,7 +5217,7 @@ async function startRec(){if(rec_||window._recTextOnly)return;closeSheets();recT
  const media=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);
  if(!media){toast('Microphone not available here','mic');return}
  try{recStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast('Allow the microphone to record ideas','mic');return}
- const keepAudio=S.vAudio!==false&&typeof MediaRecorder!=='undefined';
+ const keepAudio=(S.vAudio!==false||IS_DESK)&&typeof MediaRecorder!=='undefined';
  document.getElementById('recPanel').innerHTML=`<h3 style="text-align:center">Listening…</h3><div class="sub" style="text-align:center;margin:0">Say anything: ideas, worries, to-dos. Sort them later.</div>
   <div class="rect" id="recTm">0:00</div><div class="wave" id="recWave">${'<i></i>'.repeat(24)}</div>
   <button class="recb" onclick="stopRec()">${ic('check',44,'',2.4)}</button><div style="text-align:center;font-size:12px;color:var(--mu)">Tap to save</div>
@@ -5241,7 +5242,24 @@ async function finishRec(){const r=rec_,dur=Math.round((Date.now()-recT0)/1000);
  if(blob.size){try{await kvSet('aud:'+aid,blob)}catch(e){}}
  if(!blob.size&&!txt.trim()){window._recFocus=0;toast('Nothing was captured','mic');return}
  const it={id,at:Date.now(),text:txt.trim(),aud:blob.size?[aid]:[],dur};S.ideas.push(it);buzz(true);if(awCap('idea',10))addPts(2,'Idea captured','mic');else save();
+ if(IS_DESK&&blob.size&&!it.text)deskSTT(it.id,blob);
  if(document.getElementById('v-ideas').classList.contains('on'))renderIdeas();if(window._recFocus){window._recFocus=0;toast(dzL('اتحفظت في تفريغ الأفكار. ارجع ركّز','Saved to Brain dump. Back to focus'),'mic');return}openIdea(id)}
+// ---- PC voice notes: Whisper in the Windows app (desktop/main.js 'stt'). Decode the recording to 16 kHz mono WAV and send it. ----
+async function blobToWav16k(blob){const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();const buf=await ac.decodeAudioData(await blob.arrayBuffer());try{ac.close()}catch(e){}
+ const n=Math.max(1,Math.ceil(buf.duration*16000)),oc=new OfflineAudioContext(1,n,16000),src=oc.createBufferSource();src.buffer=buf;src.connect(oc.destination);src.start();const r=await oc.startRendering(),d=r.getChannelData(0);
+ const out=new DataView(new ArrayBuffer(44+d.length*2)),w=(o,t)=>{for(let i=0;i<t.length;i++)out.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');out.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');out.setUint32(16,16,true);out.setUint16(20,1,true);out.setUint16(22,1,true);out.setUint32(24,16000,true);out.setUint32(28,32000,true);out.setUint16(32,2,true);out.setUint16(34,16,true);w(36,'data');out.setUint32(40,d.length*2,true);
+ for(let i=0;i<d.length;i++){const v=Math.max(-1,Math.min(1,d[i]));out.setInt16(44+i*2,v<0?v*0x8000:v*0x7FFF,true)}return new Uint8Array(out.buffer)}
+async function deskSTT(id,blob){const D=window.yawmiDesk;if(!D||!D.stt){toast(dzL('الصوت اتحفظ. حدّث برنامج الويندوز عشان يكتب كلامك','Voice saved. Update the Windows app to get the text'),'mic');return}
+ if(!window._sttProgOn){window._sttProgOn=1;D.onSttProg(p=>{if(p<100&&p%5===0)toast(dzL('بنزّل محرك الكتابة مرة واحدة بس… '+p+'%','Downloading the speech engine (one time)… '+p+'%'),'mic')})}
+ toast(dzL('بكتب كلامك…','Writing out what you said…'),'mic');let r;
+ try{r=await D.stt(await blobToWav16k(blob),(S.vLang||'ar-EG').slice(0,2))}catch(e){r={ok:false,err:String(e)}}
+ const it=S.ideas.find(x=>x.id===id);if(!it)return;
+ if(!r||!r.ok){toast(r&&r.err==='download'?dzL('محتاج نت مرة واحدة عشان ينزّل محرك الكتابة. الصوت متحفظ','Needs internet once to download the speech engine. Your voice is saved'):r&&r.err==='noexe'?dzL('حدّث برنامج الويندوز عشان يكتب كلامك. الصوت متحفظ','Update the Windows app to get the text. Your voice is saved'):dzL('ماعرفتش أكتب الكلام ده. الصوت متحفظ','Couldn’t write this one out. Your voice is saved'),'alert');return}
+ if(!r.text){toast(dzL('ماسمعتش كلام واضح. الصوت متحفظ','No clear speech heard. Your voice is saved'),'mic');return}
+ if(!it.text)it.text=r.text;save();toast(dzL('اتكتب كلامك ✓','Written out ✓'),'check');
+ if(document.getElementById('v-ideas')&&document.getElementById('v-ideas').classList.contains('on'))renderIdeas();
+ const ip=document.getElementById('ideaSheet');if(ideaId===id&&ip&&ip.classList.contains('on'))openIdea(id,ideaMode)}
 let ideaId=null,ideaMode=null;
 async function openIdea(id,mode){ideaId=id;ideaMode=mode||null;const it=S.ideas.find(x=>x.id===id);if(!it)return;closeSheets();
  const auds=[];for(const a of it.aud||[]){try{const b=await kvGet('aud:'+a);if(b)auds.push(URL.createObjectURL(b))}catch(e){}}
@@ -6226,7 +6244,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=259;
+const APP_VERSION=260;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
