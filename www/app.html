@@ -347,7 +347,7 @@ select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--bd);color:va
 .hab{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .hab .hring{width:46px;height:46px;position:relative;flex:none}.hab .hring svg{transform:rotate(-90deg)}.hab .hring span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800}
 .hab .plus{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(124,92,255,.3)}
-.hab.full .plus{background:var(--ok);box-shadow:none}
+.hab.full .plus{background:var(--ok);box-shadow:none}.hab{-webkit-touch-callout:none;transition:transform .2s}.hab.lp{transform:scale(.97)}
 .typecard{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:8px}
 .typecard .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
 .typecard p{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.45}
@@ -3439,7 +3439,7 @@ function renderGoals(){
  const act=S.goals.filter(g=>!g.archived);
  const hab=act.filter(g=>g.type==='habit');
  document.getElementById('gHabits').innerHTML=hab.length?`<div class="sec" style="margin-top:0"><h3>${ic('rotate',18)}Habits</h3><span class="meta">${hab.filter(h=>habitCount(h)>=h.target).length}/${hab.length} done</span></div>`+hab.map(h=>{const c=habitCount(h),pc=Math.min(1,c/h.target),full=c>=h.target,st=habitStreak(h);
-  return `<div class="hab ${full?'full':''}"><div class="hring" onclick="openGoal('${h.id}')"><svg width="46" height="46"><circle cx="23" cy="23" r="19" stroke="rgba(255,255,255,.08)" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="19" stroke="${full?'#34D399':'#7C5CFF'}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="${119.4*(1-pc)}" style="transition:stroke-dashoffset .5s"/></svg><span>${c}/${h.target}</span></div>
+  return `<div class="hab ${full?'full':''}" data-id="${h.id}"><div class="hring" onclick="openGoal('${h.id}')"><svg width="46" height="46"><circle cx="23" cy="23" r="19" stroke="rgba(255,255,255,.08)" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="19" stroke="${full?'#34D399':'#7C5CFF'}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="${119.4*(1-pc)}" style="transition:stroke-dashoffset .5s"/></svg><span>${c}/${h.target}</span></div>
    <div class="info" style="flex:1;min-width:0" onclick="openGoal('${h.id}')"><b style="font-size:14px">${esc(h.title)}</b><div class="meta">${h.period==='day'?'Today':'This week'} · ${h.unit}${st?' · 🔥 '+st+(h.period==='day'?' day':' week')+(st>1?'s':''):''}</div></div>
    <button class="plus" onclick="habitAdd('${h.id}',1)">${full?ic('check',20,'',2.6):ic('plus',20,'',2.4)}</button></div>`}).join(''):'';
  const F=[['all','All'],['project','Projects'],['habit','Habits'],['number','Numbers'],['life','Life']];
@@ -3454,9 +3454,31 @@ function renderGoals(){
  drawTimer();const rec=dayRec(),nn=v=>S.lang==='ar'?arNum(v):v,ss=rec.sessions||0,mf=Math.round(sumF(rec.focus));
  {const z=document.getElementById('dzFocus');if(z)z.innerHTML=dzFocusHtml()}document.getElementById('tToday').textContent=ss?L(`النهارده: ${nn(ss)} ${ss===1?'جلسة':ss===2?'جلستين':'جلسات'}، ${mf>=60?nn(Math.floor(mf/60))+' س ':''}${mf%60?nn(mf%60)+' د':''} تركيز`,`Today: ${ss} session${ss>1?'s':''} · ${mf>=60?Math.floor(mf/60)+'h ':''}${mf%60?mf%60+'m':''} focused`):L('لسه مفيش جلسات النهارده','No sessions yet today');
 }
-function habitAdd(id,d){const g=S.goals.find(x=>x.id===id);if(!g)return;g.log=g.log||{};const k=keyOf(new Date()),before=habitCount(g);g.log[k]=Math.max(0,(g.log[k]||0)+d);if(!g.log[k])delete g.log[k];const after=habitCount(g);
- if(d>0){if(before<g.target&&after>=g.target){addPts(15,S.lang==='ar'?trS(g.title)+': خلصت '+(g.period==='day'?'النهارده':'الأسبوع ده')+'!':g.title+': done '+(g.period==='day'?'today':'this week')+'!','check');burst(80)}else addPts(3,g.title+' +1',gIcon(g))}else{subPts(before>=g.target&&after<g.target?15:3);save();render()}
+function habitAdd(id,d,quiet){const g=S.goals.find(x=>x.id===id);if(!g)return;g.log=g.log||{};const k=keyOf(new Date()),before=habitCount(g);
+ if(d>0&&before>=g.target){buzz(false);toast(dzL('خلصتها خلاص ✓، دوس مطوّل عشان تعدّل','Already done ✓ Long-press to change it'),'check');return}
+ if(d<0&&!(g.log[k]>0)){toast(dzL('مفيش حاجة تتشال النهارده','Nothing to remove today'),'alert');return}
+ g.log[k]=Math.max(0,(g.log[k]||0)+d);if(!g.log[k])delete g.log[k];const after=habitCount(g);
+ if(d>0){const fin=before<g.target&&after>=g.target,n=fin?15:3,m=fin?(S.lang==='ar'?trS(g.title)+': خلصت '+(g.period==='day'?'النهارده':'الأسبوع ده')+'!':g.title+': done '+(g.period==='day'?'today':'this week')+'!'):g.title+' +1';
+  addPts(n,quiet?null:m,fin?'check':gIcon(g));if(fin)burst(80);if(!quiet)toastUndo(T(m)+'  +'+n,fin?'check':gIcon(g),()=>habitAdd(id,-1,1))}
+ else{subPts(before>=g.target&&after<g.target?15:3);save();render();if(!quiet)toast(dzL('اتشالت مرة','Removed one')+' · '+(S.lang==='ar'?arNum(after):after)+'/'+(S.lang==='ar'?arNum(g.target):g.target),'rotate')}
  if(document.getElementById('goalSheet').classList.contains('on'))openGoal(id);checkBadges()}
+function habitReset(id){const g=S.goals.find(x=>x.id===id);if(!g)return;const k=keyOf(new Date()),c=(g.log||{})[k]||0;if(!c){toast(dzL('مفيش حاجة تتشال النهارده','Nothing to remove today'),'alert');return}
+ const before=habitCount(g);delete g.log[k];const after=habitCount(g),fin=before>=g.target&&after<g.target,lost=(fin?15:0)+3*Math.max(0,c-(fin?1:0));subPts(lost,1);save();render();if(document.getElementById('goalSheet').classList.contains('on'))openGoal(id);
+ toastUndo(dzL('اتصفّرت النهارده','Reset for today'),'rotate',()=>{g.log=g.log||{};g.log[k]=c;addPtsQuiet(lost);render();if(document.getElementById('goalSheet').classList.contains('on'))openGoal(id)})}
+function habOpts(id){const g=S.goals.find(x=>x.id===id);if(!g)return;const c=habitCount(g),tc=(g.log||{})[keyOf(new Date())]||0,nn=v=>S.lang==='ar'?arNum(v):v;
+ const B=(ic_,cl,label,fn,cls='')=>`<button class="${cls}" onclick="closeSheets();${fn}"><span class="ico c-${cl}">${ic(ic_,18)}</span>${label}</button>`;
+ const o=[];if(c<g.target)o.push(B('plus','green','+1',`habitAdd('${id}',1)`));if(tc>0){o.push(B('rotate','amber',dzL('شيل مرة (−1)','Remove one (−1)'),`habitAdd('${id}',-1)`));o.push(B('x','rose',dzL('صفّر النهارده','Reset today'),`habitReset('${id}')`))}
+ o.push(B('clipboard','violet',dzL('التفاصيل','Details'),`openGoal('${id}')`));
+ document.getElementById('optPanel').innerHTML=`<div style="display:flex;gap:12px;align-items:center"><span class="ico c-${gColor(g)}" style="width:46px;height:46px;border-radius:15px;display:grid;place-items:center">${ic(gIcon(g),24,'draw')}</span><div style="flex:1;min-width:0"><h3 style="margin:0">${esc(trS(g.title))}</h3><div class="meta">${nn(c)}/${nn(g.target)} · ${g.period==='day'?dzL('النهارده','Today'):dzL('الأسبوع ده','This week')}</div></div></div><div class="opts">${o.join('')}</div>`;
+ document.getElementById('optSheet').classList.add('on');if(S.lang==='ar')trNode(document.getElementById('optPanel'))}
+(function(){const R=document.getElementById('gHabits');if(!R)return;let tm=null,sx=0,sy=0,el=null;
+ const cancel=()=>{clearTimeout(tm);tm=null;if(el)el.classList.remove('lp');el=null};
+ R.addEventListener('pointerdown',e=>{const h=e.target.closest('.hab[data-id]');if(!h)return;el=h;sx=e.clientX;sy=e.clientY;h.classList.add('lp');
+  tm=setTimeout(()=>{window._habLP=true;setTimeout(()=>window._habLP=false,700);buzz(false);const id=h.dataset.id;cancel();habOpts(id)},480)});
+ R.addEventListener('pointermove',e=>{if(tm&&(Math.abs(e.clientX-sx)>10||Math.abs(e.clientY-sy)>10))cancel()});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>R.addEventListener(ev,()=>{if(tm)cancel()}));
+ R.addEventListener('click',e=>{if(window._habLP&&e.target.closest('.hab')){e.stopPropagation();e.preventDefault()}},true);
+ R.addEventListener('contextmenu',e=>{const h=e.target.closest('.hab[data-id]');if(h){e.preventDefault();habOpts(h.dataset.id)}})})();
 function stepToggle(gid,sid){const g=S.goals.find(x=>x.id===gid),st=g.steps.find(x=>x.id===sid);st.done=!st.done;st.doneAt=st.done?Date.now():null;
  if(st.done){addPts(20,'Step done: '+st.name,'check');goalDoneCheck(g)}else{if(g.done&&g.dpa){g.dpa=0;subPts(100,1)}g.done=false;subPts(20)}openGoal(gid)}
 function goalDoneCheck(g){if(!g.done&&gProg(g)>=100&&g.type!=='habit'){g.done=true;g.doneAt=Date.now();save();const fresh=!g.dpaEver;g.dpaEver=1;setTimeout(()=>{celebrate(gIcon(g),'Goal achieved!',g.title+'. MashaAllah!'+(fresh?' +100 points':''));burst(160)},400);if(fresh){g.dpa=1;addPts(100,null)}}
@@ -6245,7 +6267,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=263;
+const APP_VERSION=264;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -6882,7 +6904,7 @@ const DW_TYPES=()=>[['tasks',L('المهام (زي TickTick)','Tasks (TickTick s
 function deskWAct(x){try{if(!x)return;
  if(x.k==='step'){const t=S.tasks.find(k=>k.id===x.id);if(t&&!dayRec().done.includes(t.id)){window._lpFired=false;toggle(t.id)}}
  else if(x.k==='task'){const it=TD().items.find(y=>y.id===x.id);if(it&&it.status!=='done')tdToggle(it.id)}
- else if(x.k==='habit'){const g=(S.goals||[]).find(y=>y.id===x.id);if(g){g.log=g.log||{};const kk=today();g.log[kk]=(g.log[kk]||0)+1;if(awCap('whabit',10)){S.points+=3;S.earned+=3}save();render()}}
+ else if(x.k==='habit'){const g=(S.goals||[]).find(y=>y.id===x.id);if(g){g.log=g.log||{};const kk=today();if(habitCount(g)<g.target){g.log[kk]=(g.log[kk]||0)+1;if(awCap('whabit',10)){S.points+=3;S.earned+=3}}save();render()}}
  else if(x.k==='untask'){const it=TD().items.find(y=>y.id===x.id);if(it&&it.status==='done')tdToggle(it.id)}
  else if(x.k==='add'){const v=String(x.t||'').trim().slice(0,300);if(v){const P=tdParse(v);if(P.t){const V=x.v||'inbox';if(!P.list&&V.startsWith('l:'))P.list=V.slice(2);if(!P.due&&V==='today')P.due=today();TD().items.push({id:uid(),ph:P.ph||undefined,t:P.t,list:P.list,pri:P.pri,due:P.due,time:P.time,rem:P.time?0:null,rep:P.rep,tags:P.tags,notes:'',subs:[],status:'todo',created:Date.now()});save();try{renderTasks()}catch(e){}try{scheduleNative()}catch(e){}}}}
  else if(x.k==='open'){openFromLink('com.rawhy.mydayroute://open/'+(x.v||'today'))}
