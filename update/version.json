@@ -1,7 +1,7 @@
 {
- "v": 264,
- "note": "Habits: after each +1 you get an «Undo» button for 6 seconds. Long-press a habit for −1, «Reset today» or Details. A habit stops at its goal (no more 2/1).",
- "note_ar": "العادات: بعد كل +1 بيظهر زرار «تراجع» لمدة 6 ثواني. دوس مطوّل على العادة عشان «شيل مرة (−1)» أو «صفّر النهارده» أو التفاصيل. والعادة بتقف عند هدفها (مفيش 2/1 تاني).",
+ "v": 265,
+ "note": "Medicines: each dose time now has a clear check box. Tap it when you take the medicine, and a line under it tells you if today's dose is taken.",
+ "note_ar": "الأدوية: كل ميعاد جرعة بقى فيه مربع واضح. دوس عليه لما تاخد الدوا، وتحته سطر بيقولك خدت جرعة النهارده ولا لأ.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",

@@ -1118,6 +1118,7 @@ body.lifeon #pcPill{display:none!important}
 .life-sec{margin-bottom:12px}.life-sec .dz-ph .link{font-size:14px}
 .life-chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.life-chips button{display:inline-flex;align-items:center;gap:5px;padding:8px 12px;border-radius:12px;border:1px solid var(--bd2);font-size:14px;color:var(--tx);min-height:40px}
 .life-chips button.on{background:#047857;border-color:#047857;color:white}
+.life-chips .med-ck{gap:8px}.mbox{width:20px;height:20px;border-radius:6px;border:2px solid var(--mu);display:inline-grid;place-items:center;flex:none;font-style:normal}.med-ck.on .mbox{border-color:currentColor;background:rgba(255,255,255,.18)}.med-hint{font-size:12.5px;color:var(--mu);margin:2px 0 4px}
 .life-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0;font-size:15px;flex-wrap:wrap}
 .life-step{display:flex;align-items:center;gap:10px}.life-step button{width:40px;height:40px;border-radius:12px;border:1px solid var(--bd2);font-size:20px;color:var(--tx)}.life-step b{min-width:70px;text-align:center}
 .life-mini small{color:var(--mu);font-size:12px}.life-7{grid-template-columns:repeat(7,1fr)!important}
@@ -2990,9 +2991,9 @@ function medNext(m,k){for(let i=0;i<=60;i++){const q=tdAdd(k,i);if(medDue(m,q))r
 function medEvTxt(n){n=+n||1;if(n<=1)return lL('كل يوم','Every day');if(n===2)return lL('كل يومين','Every 2 days');return S.lang==='ar'?'كل '+n+' '+(n<=10?'أيام':'يوم'):'Every '+n+' days'}
 function medDayTxt(k){const t=today();if(k===t)return lL('النهارده','Today');if(k===tdAdd(t,1))return lL('بكرة','Tomorrow');return tdD(k).toLocaleDateString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{weekday:'long',day:'numeric',month:'short'})}
 function medRowHtml(m,H,k){const due=medDue(m,k),ev=+m.ev||1,nx=medNext(m,tdAdd(k,1));
- const chips=due?m.times.map(t=>{const on=((H.mlog[k]||{})[m.id+'@'+t]);return `<button class="${on?'on':''}" onclick="heMedTake('${m.id}','${t}')">${on?ic('check',13,'',3):''}${fmt(t)}</button>`}).join(''):'';
+ const chips=due?m.times.map(t=>{const on=((H.mlog[k]||{})[m.id+'@'+t]);return `<button class="med-ck${on?' on':''}" onclick="heMedTake('${m.id}','${t}')" aria-pressed="${on?'true':'false'}"><i class="mbox">${on?ic('check',13,'',3):''}</i>${fmt(t)}</button>`}).join(''):'';
  return `<div class="life-med"><button class="med-h" onclick="heMedEdit('${m.id}')"><b>${esc(m.name)}</b><small>${medEvTxt(ev)}${ev>1?(due?lL('، النهارده يوم جرعة','، today is a dose day'):lL('، مفيش جرعة النهارده','، no dose today')):''}</small><span class="med-e">${ic('pen',14)}</span></button>
- ${due?`<div class="life-chips">${chips}</div>`:''}${ev>1?`<div class="med-nx">${lL('الجرعة الجاية: ','Next dose: ')}<b>${medDayTxt(nx)}</b>، ${m.times.map(fmt).join(lL(' و',' & '))}</div>`:''}</div>`}
+ ${due?`<div class="life-chips">${chips}</div><div class="med-hint">${m.times.every(t=>(H.mlog[k]||{})[m.id+'@'+t])?lL('خدت جرعة النهارده ✓','Today\'s dose taken ✓'):lL('دوس على الميعاد لما تاخد الدوا','Tap the time when you take it')}</div>`:''}${ev>1?`<div class="med-nx">${lL('الجرعة الجاية: ','Next dose: ')}<b>${medDayTxt(nx)}</b>، ${m.times.map(fmt).join(lL(' و',' & '))}</div>`:''}</div>`}
 function heMedEdit(id){const m=LF().he.meds.find(x=>x.id===id);if(!m)return;const P=document.getElementById('askPanel'),ev=+m.ev||1,t=today();
  P.innerHTML=`<h3>${lL('الدوا','Medicine')}</h3><input id="medN" class="notr" value="${esc(m.name)}" onchange="heMedName('${id}',this.value)">
  <label style="margin-top:14px">${lL('بتاخده كل قد إيه؟','How often?')}</label><button class="fsel" onclick="heMedEv('${id}')"><span class="fs-t"><b>${medEvTxt(ev)}</b></span>${ic('chevron',16)}</button>
@@ -6267,7 +6268,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=264;
+const APP_VERSION=265;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
