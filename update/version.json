@@ -1,7 +1,7 @@
 {
- "v": 265,
- "note": "Medicines: each dose time now has a clear check box. Tap it when you take the medicine, and a line under it tells you if today's dose is taken.",
- "note_ar": "الأدوية: كل ميعاد جرعة بقى فيه مربع واضح. دوس عليه لما تاخد الدوا، وتحته سطر بيقولك خدت جرعة النهارده ولا لأ.",
+ "v": 266,
+ "note": "Achievements: a new «Your achievements» card (Goals tab and Review) lists the goals, project steps, tasks and habits you finished each week, month or year. Add your own wins with «Add a win». Last month's achievements open on the 1st of each month.",
+ "note_ar": "الإنجازات: كارت جديد «إنجازاتك» (في الأهداف والمراجعة) بيعرض الأهداف وخطوات المشاريع والمهام والعادات اللي خلصتها كل أسبوع أو شهر أو سنة. وتقدر تضيف إنجازاتك بنفسك من «ضيف إنجاز». وإنجازات الشهر اللي فات بتفتح لوحدها أول كل شهر.",
  "apk": 300,
  "apk_note": "Fajr alarm: register your prayer mat with a photo (no code needed), and the volume buttons no longer silence the mission alarm. Also safer update downloads. Plus a wake-up stopwatch.",
  "apk_note_ar": "منبّه الفجر: سجّل المصلية بصورة (من غير كود)، وزراير الصوت مابقتش تسكّت منبّه المهمة. وكمان تنزيل التحديثات بقى أأمن. وكمان ساعة إيقاف للاستيقاظ.",

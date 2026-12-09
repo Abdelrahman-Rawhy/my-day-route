@@ -347,7 +347,7 @@ select{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--bd);color:va
 .hab{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .hab .hring{width:46px;height:46px;position:relative;flex:none}.hab .hring svg{transform:rotate(-90deg)}.hab .hring span{position:absolute;inset:0;display:grid;place-items:center;font-size:11px;font-weight:800}
 .hab .plus{width:44px;height:44px;border-radius:14px;background:var(--grad);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 16px rgba(124,92,255,.3)}
-.hab.full .plus{background:var(--ok);box-shadow:none}.hab{-webkit-touch-callout:none;transition:transform .2s}.hab.lp{transform:scale(.97)}
+.hab.full .plus{background:var(--ok);box-shadow:none}.ach-r,.ach-w{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--bd)}.ach-r:first-of-type{border-top:0}.ach-r .ico,.ach-w .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none}.ach-t{flex:1;min-width:0}.ach-t b{display:block;font-size:14px}.ach-t small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px;line-height:1.45}.ach-sh{font-size:12.5px;font-weight:800;color:var(--mu);margin:12px 0 2px}.ach-x{width:32px;height:32px;flex:none}.ach-add{margin-top:12px}.ach-btn{display:flex;align-items:center;gap:12px;width:100%;text-align:start;background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:12px;margin-bottom:14px;color:var(--tx);font:inherit}.ach-btn .ico{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}html[dir=rtl] .ach-btn>svg:last-child{transform:rotate(180deg)}.hab{-webkit-touch-callout:none;transition:transform .2s}.hab.lp{transform:scale(.97)}
 .typecard{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:8px}
 .typecard .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}
 .typecard p{font-size:12px;color:var(--mu);margin-top:3px;line-height:1.45}
@@ -3439,10 +3439,10 @@ function goalCard(g,small){const p=gProg(g),dl=gDays(g),a=AREAS[g.area]||AREAS.p
 function renderGoals(){
  const act=S.goals.filter(g=>!g.archived);
  const hab=act.filter(g=>g.type==='habit');
- document.getElementById('gHabits').innerHTML=hab.length?`<div class="sec" style="margin-top:0"><h3>${ic('rotate',18)}Habits</h3><span class="meta">${hab.filter(h=>habitCount(h)>=h.target).length}/${hab.length} done</span></div>`+hab.map(h=>{const c=habitCount(h),pc=Math.min(1,c/h.target),full=c>=h.target,st=habitStreak(h);
+ document.getElementById('gHabits').innerHTML=achBtnHtml()+(hab.length?`<div class="sec" style="margin-top:0"><h3>${ic('rotate',18)}Habits</h3><span class="meta">${hab.filter(h=>habitCount(h)>=h.target).length}/${hab.length} done</span></div>`+hab.map(h=>{const c=habitCount(h),pc=Math.min(1,c/h.target),full=c>=h.target,st=habitStreak(h);
   return `<div class="hab ${full?'full':''}" data-id="${h.id}"><div class="hring" onclick="openGoal('${h.id}')"><svg width="46" height="46"><circle cx="23" cy="23" r="19" stroke="rgba(255,255,255,.08)" stroke-width="5" fill="none"/><circle cx="23" cy="23" r="19" stroke="${full?'#34D399':'#7C5CFF'}" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="${119.4*(1-pc)}" style="transition:stroke-dashoffset .5s"/></svg><span>${c}/${h.target}</span></div>
    <div class="info" style="flex:1;min-width:0" onclick="openGoal('${h.id}')"><b style="font-size:14px">${esc(h.title)}</b><div class="meta">${h.period==='day'?'Today':'This week'} · ${h.unit}${st?' · 🔥 '+st+(h.period==='day'?' day':' week')+(st>1?'s':''):''}</div></div>
-   <button class="plus" onclick="habitAdd('${h.id}',1)">${full?ic('check',20,'',2.6):ic('plus',20,'',2.4)}</button></div>`}).join(''):'';
+   <button class="plus" onclick="habitAdd('${h.id}',1)">${full?ic('check',20,'',2.6):ic('plus',20,'',2.4)}</button></div>`}).join(''):'');
  const F=[['all','All'],['project','Projects'],['habit','Habits'],['number','Numbers'],['life','Life']];
  document.getElementById('gFilter').innerHTML=F.map(([k,n])=>`<button class="${gFilter===k?'on':''}" onclick="gFilter='${k}';renderGoals()">${n}</button>`).join('');
  let list=act.filter(g=>gFilter==='all'?(g.type!=='habit'&&!g.parent):g.type===gFilter);
@@ -6123,6 +6123,30 @@ function acctCardHtml(){if(!FB_CONFIG||!window.firebase)return`<div class="sub" 
 // ================= REVIEW (week / month / year / all) =================
 let revMode='week',revOff=0;
 function openReview(mode){revMode=mode||revMode;revOff=0;go('review')}
+// ===== v266 ACHIEVEMENTS (Rajol Dec 9: «add achievements… week or month… see what I achieved») =====
+function achCollect(ka,kb){const inR=ms=>{if(!ms)return false;const k=keyOf(new Date(ms));return k>=ka&&k<=kb},tk=today(),out={tasks:[],steps:[],goals:[],habits:[],wins:[]};
+ try{(TD().items||[]).forEach(x=>{if(x.status==='done'&&inR(x.doneAt))out.tasks.push(x.t||x.name||x.title||'')})}catch(e){}
+ (S.goals||[]).forEach(g=>{if(g.type==='habit'){let n=0;const L=g.log||{};if(g.period==='day'){for(const k in L)if(k>=ka&&k<=kb&&k<=tk&&L[k]>=g.target)n++}else{let tot=0;for(const k in L)if(k>=ka&&k<=kb)tot+=L[k];n=tot}if(n)out.habits.push([g.title,n,g.period==='day',g.unit])}
+  else{(g.steps||[]).forEach(st=>{if(st.done&&inR(st.doneAt))out.steps.push([st.name,g.title])});if(g.done&&inR(g.doneAt))out.goals.push(g.title)}});
+ out.wins=(S.wins||[]).filter(w=>w.d>=ka&&w.d<=kb).sort((x,y)=>x.d<y.d?1:-1);return out}
+function achHtml(ka,kb){const A=achCollect(ka,kb),nn=v=>S.lang==='ar'?arNum(v):v,tot=A.tasks.length+A.steps.length+A.goals.length+A.habits.reduce((x,h)=>x+h[1],0)+A.wins.length;
+ const row=(i,c,t,sub)=>`<div class="ach-r"><span class="ico c-${c}">${ic(i,15)}</span><div class="ach-t"><b>${t}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+ const list=(arr,max)=>{const u={};arr.forEach(x=>{x=String(x||'').trim();if(x)u[x]=(u[x]||0)+1});const e=Object.entries(u);return e.slice(0,max).map(([t,n])=>esc(trS(t))+(n>1?' ×'+nn(n):'')).join('، ')+(e.length>max?' …':'')};
+ let h='';
+ if(A.goals.length)h+=row('target','violet',dzL('أهداف خلصت: ','Goals achieved: ')+nn(A.goals.length),list(A.goals,4));
+ if(A.steps.length)h+=row('check','green',dzL('خطوات مشاريع: ','Project steps done: ')+nn(A.steps.length),list(A.steps.map(x=>x[0]),4));
+ if(A.tasks.length)h+=row('clipboard','blue',dzL('مهام خلصت: ','Tasks finished: ')+nn(A.tasks.length),list(A.tasks,5));
+ A.habits.forEach(([t,n,daily,u])=>{h+=row('rotate','teal',esc(trS(t)),daily?dzL('كمّلتها '+nn(n)+(n===1?' يوم':n===2?' يومين':' أيام'),'Goal met on '+n+' day'+(n>1?'s':'')):nn(n)+' '+esc(u||''))});
+ const wins=A.wins.map(w=>`<div class="ach-w"><span class="ico c-amber">${ic('star',14)}</span><div class="ach-t"><b class="selok">${esc(w.t)}</b><small>${tdD(w.d).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'})}</small></div><button class="iconbtn ach-x" onclick="achDel('${w.id}')" aria-label="${dzL('امسح','Delete')}">${ic('x',14)}</button></div>`).join('');
+ return `<div class="card ach"><h3><span class="ico c-amber">${ic('trophy',18)}</span><span class="sp">${dzL('إنجازاتك','Your achievements')}</span><span class="meta">${tot?nn(tot):''}</span></h3>
+  ${h||wins?h:`<div class="sub">${dzL('لسه مفيش إنجازات في الفترة دي. كل مهمة وعادة وخطوة بتخلصها هتظهر هنا.','Nothing here yet for this period. Every task, habit and step you finish shows up here.')}</div>`}
+  ${wins?`<div class="ach-sh">${dzL('حاجات حلوة كتبتها','Good things you wrote down')}</div>${wins}`:''}
+  <button class="btn ghost wide ach-add" onclick="achAdd()">${ic('plus',16)}${dzL('ضيف إنجاز','Add a win')}</button></div>`}
+function achAdd(){askText(dzL('إيه الحاجة الحلوة اللي عملتها؟','What good thing did you do?'),'',v=>{v=String(v||'').trim();if(!v)return;S.wins=S.wins||[];S.wins.push({id:uid(),d:today(),t:v.slice(0,200)});save();buzz();toast(dzL('اتسجّل ✓ ربنا يزيدك','Saved ✓ Keep it up'),'star');if(document.getElementById('v-review').classList.contains('on'))renderReview()})}
+function achDel(id){const w=(S.wins||[]).find(x=>x.id===id);if(!w)return;S.wins=S.wins.filter(x=>x.id!==id);save();renderReview();toastUndo(dzL('اتمسح','Deleted'),'x',()=>{S.wins.push(w);save();renderReview()})}
+function achBtnHtml(){const n=new Date(),dow=(n.getDay()+1)%7,st=new Date(n);st.setDate(n.getDate()-dow);const A=achCollect(keyOf(st),today()),t=A.tasks.length+A.steps.length+A.goals.length+A.habits.reduce((x,h)=>x+h[1],0)+A.wins.length,nn=v=>S.lang==='ar'?arNum(v):v;
+ return `<button class="ach-btn" onclick="openAch('week')"><span class="ico c-amber">${ic('trophy',18)}</span><span class="ach-t"><b>${dzL('إنجازاتك','Your achievements')}</b><small>${t?dzL('الأسبوع ده: '+nn(t)+' إنجاز','This week: '+t+' win'+(t>1?'s':'')):dzL('شوف اللي عملته كل أسبوع وشهر','See what you did each week and month')}</small></span>${ic('chevron',16)}</button>`}
+function openAch(mode){revMode=mode||'week';revOff=0;go('review')}
 function revRange(){const n=new Date();n.setHours(0,0,0,0);let a,b,label;
  if(revMode==='week'){const d=new Date(n);const dow=(d.getDay()+1)%7;d.setDate(d.getDate()-dow+revOff*7);a=new Date(d);b=new Date(d);b.setDate(b.getDate()+6);label=a.toLocaleDateString(LOC(),{month:'short',day:'numeric'})+' – '+b.toLocaleDateString(LOC(),{month:'short',day:'numeric',year:'numeric'})}
  else if(revMode==='month'){a=new Date(n.getFullYear(),n.getMonth()+revOff,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);label=a.toLocaleDateString(LOC(),{month:'long',year:'numeric'})}
@@ -6157,6 +6181,7 @@ async function renderReview(){const el=document.getElementById('revBody');if(!el
   <div class="hero" style="margin-bottom:14px"><div class="ring"><svg width="92" height="92"><circle cx="46" cy="46" r="38" stroke="rgba(255,255,255,.1)" stroke-width="9" fill="none"/><circle cx="46" cy="46" r="38" stroke="url(#rg)" stroke-width="9" fill="none" stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="${238.8*(1-avg/100)}"/></svg><div class="pct">${avg}%</div></div>
    <div><h2>${avg>=80?'Excellent, MashaAllah':avg>=50?'Good progress':act?'Keep building':'No data yet'}</h2><p>${act} active day${act===1?'':'s'} · ${perfect} perfect · best streak ${maxRun}${best&&bestP>0?'<br>Best day: '+new Date(best+'T12:00').toLocaleDateString(LOC(),{weekday:'short',month:'short',day:'numeric'})+' ('+bestP+'%)':''}</p></div></div>
   <div class="card">${heat}</div>
+  ${achHtml(keyOf(a),keyOf(b))}
   <div class="rep" style="margin-top:0">${cell((prT?Math.round(pr/prT*100):0)+'%','mosque','amber','Prayers on route')}${cell(qd+' days','book','green','Quran read')}${cell(jm,'users','amber',"Prayers in jama'ah")}
    ${cell(fh.toFixed(1)+' h','clock','teal','Focus time')}${cell(pts,'star','violet','Points earned')}
    ${cell(deeds,'heart','pink','Family good deeds')}${cell(fam,'users','rose','Family tasks done')}
@@ -6268,7 +6293,7 @@ async function autoHomeBackup(){const H=S.home;if(!IS_NATIVE||!H||!H.key||H.auto
  if(onWifi)homeBackupNow(true);else if(H.mobile)homeBackupNow(true,H.vids!==false&&!!H.mobileVids)}
 
 // ================= AUTO-UPDATE =================
-const APP_VERSION=265;
+const APP_VERSION=266;
 const UPD='https://raw.githubusercontent.com/Abdelrahman-Rawhy/yawmi/main/update/';
 // fresh update files: GitHub API (no CDN cache) first, raw.githubusercontent as fallback
 async function updFetch(f){try{const r=await fetch('https://api.github.com/repos/Abdelrahman-Rawhy/yawmi/contents/update/'+f+'?ref=main&t='+Date.now(),{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}});if(r.ok)return r}catch(e){}
@@ -7003,7 +7028,7 @@ applyWidgetChecks();render();applyLang();checkBadges();
 // v219: after an update restart, open the same page right away (the page stays hidden until then, no flash of Today)
 try{const ra=JSON.parse(localStorage.getItem('resumeAt')||'null');localStorage.removeItem('resumeAt');if(ra&&Date.now()-ra.t<120000){if(ra.v&&ra.v!=='today'){if(ra.f&&typeof fTab!=='undefined')fTab=ra.f;go(ra.v)}requestAnimationFrame(()=>{scrollTo(0,ra.y||0);document.documentElement.classList.remove('resuming')})}}catch(e){}document.documentElement.classList.remove('resuming');
 if(IS_APP)scheduleNative();bioInit();setTimeout(fbInit,50);setTimeout(autoHomeBackup,15000);
-if(new Date().getDay()===5&&new Date().getHours()>=12&&S.lastReport!==today())setTimeout(()=>{S.lastReport=today();save();openReview('week');toast('Your weekly review is ready','chart')},1500);
+if(new Date().getDate()===1&&new Date().getHours()>=10&&S.lastMonthRep!==today()){setTimeout(()=>{S.lastMonthRep=today();S.lastReport=today();save();revMode='month';revOff=-1;go('review');toast(dzL('إنجازات الشهر اللي فات جاهزة','Last month\'s achievements are ready'),'trophy')},1500)}else if(new Date().getDay()===5&&new Date().getHours()>=12&&S.lastReport!==today())setTimeout(()=>{S.lastReport=today();save();openReview('week');toast('Your weekly review is ready','chart')},1500);
 </script>
 </body>
 </html>
